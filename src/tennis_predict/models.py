@@ -89,19 +89,22 @@ class WeightedEstimatorSpec:
 
 
 @dataclass(frozen=True)
-class SurfaceBlendSpec:
-    """Surface-specific specialist blended with the global model."""
+class SegmentBlendSpec:
+    """Ordered segment specialist blended against the global model."""
 
-    surface: str
+    column: str
+    value: str
     global_weight: float
     params: dict[str, float | int]
 
 
-SURFACE_BLEND_SPECS_BY_TOUR: dict[str, tuple[SurfaceBlendSpec, ...]] = {
-    # A modest clay specialist lifts the weaker clay slice in early-2026 ATP.
+SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
+    # A clay specialist plus a lighter recent-ATP-250 specialist helps the weaker
+    # early-season ATP slices without disturbing the stronger global stack.
     "atp": (
-        SurfaceBlendSpec(
-            surface="Clay",
+        SegmentBlendSpec(
+            column="surface",
+            value="Clay",
             global_weight=0.7,
             params={
                 "n_estimators": 1200,
@@ -114,13 +117,29 @@ SURFACE_BLEND_SPECS_BY_TOUR: dict[str, tuple[SurfaceBlendSpec, ...]] = {
                 "gamma": 0.1,
             },
         ),
+        SegmentBlendSpec(
+            column="tourney_level",
+            value="250",
+            global_weight=0.7,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "gamma": 0.05,
+            },
+        ),
     ),
-    # The 2026 WTA validation slice is hard-court only. A shallow hard specialist
-    # blended against the stronger single global model improves AUC while keeping
-    # runtime below the heavier three-model stack.
+    # The 2026 WTA validation slice is hard-court only. Layering lower-tier
+    # specialists after the hard-court specialist lifts I/P events without
+    # sacrificing the stronger PM/hard baseline.
     "wta": (
-        SurfaceBlendSpec(
-            surface="Hard",
+        SegmentBlendSpec(
+            column="surface",
+            value="Hard",
             global_weight=0.425,
             params={
                 "n_estimators": 1200,
@@ -130,6 +149,38 @@ SURFACE_BLEND_SPECS_BY_TOUR: dict[str, tuple[SurfaceBlendSpec, ...]] = {
                 "colsample_bytree": 0.9,
                 "reg_lambda": 1.5,
                 "reg_alpha": 0.15,
+                "min_child_weight": 4,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec(
+            column="tourney_level",
+            value="I",
+            global_weight=0.65,
+            params={
+                "n_estimators": 900,
+                "max_depth": 3,
+                "learning_rate": 0.035,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "reg_alpha": 0.2,
+                "min_child_weight": 4,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec(
+            column="tourney_level",
+            value="P",
+            global_weight=0.65,
+            params={
+                "n_estimators": 900,
+                "max_depth": 3,
+                "learning_rate": 0.035,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "reg_alpha": 0.2,
                 "min_child_weight": 4,
                 "gamma": 0.0,
             },
@@ -188,58 +239,58 @@ class WeightedXGBoostEnsemble(BaseEstimator, ClassifierMixin):
         return self.estimators_[int(np.argmax(self.weights_))]
 
 
-class SurfaceBlendModel(BaseEstimator, ClassifierMixin):
-    """Blend a global model with surface-specific single-model specialists."""
+class SegmentBlendModel(BaseEstimator, ClassifierMixin):
+    """Blend a global model with ordered segment-specific specialists."""
 
     def __init__(
         self,
         tour: str,
-        specs: tuple[SurfaceBlendSpec, ...],
+        specs: tuple[SegmentBlendSpec, ...],
         random_state: int = DEFAULT_RANDOM_STATE,
     ) -> None:
         self.tour = tour
         self.specs = specs
         self.random_state = random_state
 
-    def fit(self, x: pd.DataFrame, y: pd.Series) -> SurfaceBlendModel:
-        """Fit the shared global model plus any surface specialists."""
+    def fit(self, x: pd.DataFrame, y: pd.Series) -> SegmentBlendModel:
+        """Fit the shared global model plus any configured segment specialists."""
         self.global_model_ = build_global_model(
             x,
             tour=self.tour,
             random_state=self.random_state,
         )
         self.global_model_.fit(x, y)
-        self.surface_models_: dict[str, tuple[float, Pipeline]] = {}
+        self.segment_models_: list[tuple[SegmentBlendSpec, Pipeline]] = []
 
         for spec in self.specs:
-            surface_mask = x["surface"] == spec.surface
-            if not surface_mask.any():
+            segment_mask = x[spec.column] == spec.value
+            if not segment_mask.any():
                 continue
-            surface_x = x.loc[surface_mask]
-            surface_y = y.loc[surface_mask]
+            segment_x = x.loc[segment_mask]
+            segment_y = y.loc[segment_mask]
             specialist = build_single_xgboost_pipeline(
-                surface_x,
+                segment_x,
                 self.random_state,
                 params_override=spec.params,
                 tour=self.tour,
             )
-            specialist.fit(surface_x, surface_y)
-            self.surface_models_[spec.surface] = (spec.global_weight, specialist)
+            specialist.fit(segment_x, segment_y)
+            self.segment_models_.append((spec, specialist))
         return self
 
     def predict_proba(self, x: pd.DataFrame) -> np.ndarray:
-        """Blend global probabilities with matching surface specialists."""
+        """Blend global probabilities with matching segment specialists."""
         probabilities = self.global_model_.predict_proba(x).astype(float, copy=True)
-        for surface, (global_weight, model) in self.surface_models_.items():
-            surface_mask = (x["surface"] == surface).to_numpy()
-            if not surface_mask.any():
+        for spec, model in self.segment_models_:
+            segment_mask = (x[spec.column] == spec.value).to_numpy()
+            if not segment_mask.any():
                 continue
-            surface_probs = model.predict_proba(x.loc[surface_mask])[:, 1].astype(float)
-            probabilities[surface_mask, 1] = (
-                global_weight * probabilities[surface_mask, 1]
-                + (1.0 - global_weight) * surface_probs
+            segment_probs = model.predict_proba(x.loc[segment_mask])[:, 1].astype(float)
+            probabilities[segment_mask, 1] = (
+                spec.global_weight * probabilities[segment_mask, 1]
+                + (1.0 - spec.global_weight) * segment_probs
             )
-            probabilities[surface_mask, 0] = 1.0 - probabilities[surface_mask, 1]
+            probabilities[segment_mask, 0] = 1.0 - probabilities[segment_mask, 1]
         return probabilities
 
     def predict(self, x: pd.DataFrame) -> np.ndarray:
@@ -403,14 +454,14 @@ def build_model(
     frame: pd.DataFrame,
     tour: str | None = None,
     random_state: int = DEFAULT_RANDOM_STATE,
-) -> Pipeline | WeightedXGBoostEnsemble | SurfaceBlendModel:
+) -> Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel:
     """Build the configured model stack for a tour."""
     if tour is not None:
-        surface_specs = SURFACE_BLEND_SPECS_BY_TOUR.get(tour.lower(), ())
-        if surface_specs:
-            return SurfaceBlendModel(
+        segment_specs = SEGMENT_BLEND_SPECS_BY_TOUR.get(tour.lower(), ())
+        if segment_specs:
+            return SegmentBlendModel(
                 tour=tour,
-                specs=surface_specs,
+                specs=segment_specs,
                 random_state=random_state,
             )
     return build_global_model(frame, tour=tour, random_state=random_state)
@@ -454,7 +505,7 @@ def split_frame(
 
 
 def evaluate_model(
-    model: Pipeline | WeightedXGBoostEnsemble,
+    model: Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel,
     x_train: pd.DataFrame,
     y_train: pd.Series,
     x_test: pd.DataFrame,
@@ -476,10 +527,10 @@ def evaluate_model(
 
 
 def extract_feature_importances(
-    model: Pipeline | WeightedXGBoostEnsemble | SurfaceBlendModel,
+    model: Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel,
 ) -> pd.DataFrame | None:
     """Extract feature importance from fitted XGBoost model."""
-    if isinstance(model, SurfaceBlendModel):
+    if isinstance(model, SegmentBlendModel):
         return extract_feature_importances(model.primary_model_)
     if isinstance(model, WeightedXGBoostEnsemble):
         estimator = model.primary_estimator_
