@@ -99,8 +99,8 @@ class SegmentBlendSpec:
 
 
 SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
-    # A clay specialist plus a lighter recent-ATP-250 specialist helps the weaker
-    # early-season ATP slices without disturbing the stronger global stack.
+    # A clay specialist plus targeted low-tier specialists lift the weakest
+    # early-season ATP slices without perturbing the stronger baseline elsewhere.
     "atp": (
         SegmentBlendSpec(
             column="surface",
@@ -132,17 +132,48 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.05,
             },
         ),
+        SegmentBlendSpec(
+            column="tourney_level",
+            value="A",
+            global_weight=0.0,
+            params={
+                "n_estimators": 800,
+                "max_depth": 3,
+                "learning_rate": 0.04,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "min_child_weight": 3,
+                "gamma": 0.0,
+            },
+        ),
     ),
-    # The 2026 WTA validation slice is hard-court only. Layering lower-tier
-    # specialists after the hard-court specialist lifts I/P events without
-    # sacrificing the stronger PM/hard baseline.
+    # The 2026 WTA validation slice is hard-court only. A stronger hard specialist
+    # plus lower-tier and early-round specialists improves weaker I/P and R32
+    # pockets without sacrificing the stronger PM/hard baseline.
     "wta": (
         SegmentBlendSpec(
             column="surface",
             value="Hard",
-            global_weight=0.425,
+            global_weight=0.3,
             params={
                 "n_estimators": 1200,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "reg_alpha": 0.15,
+                "min_child_weight": 4,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec(
+            column="round",
+            value="R32",
+            global_weight=0.7,
+            params={
+                "n_estimators": 1000,
                 "max_depth": 3,
                 "learning_rate": 0.03,
                 "subsample": 0.9,
