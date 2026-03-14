@@ -420,6 +420,69 @@ def recent_activity_snapshot(
     return snapshot
 
 
+def season_snapshot(
+    state: PlayerState,
+    surface: str,
+    match_date: pd.Timestamp,
+) -> dict[str, float]:
+    """Compute current-season form features up to the pre-match snapshot."""
+    season_history = [
+        record for record in state.history
+        if record.match_date.year == match_date.year
+    ]
+    surface_season_history = [
+        record for record in season_history if record.surface == surface
+    ]
+    season_matches = float(len(season_history))
+    season_surface_matches = float(len(surface_season_history))
+    return {
+        "season_matches": season_matches,
+        "season_win_rate": mean_attribute(season_history, "won"),
+        "season_service_points_won_rate": mean_attribute(
+            season_history, "service_points_won_rate"
+        ),
+        "season_return_points_won_rate": mean_attribute(
+            season_history, "return_points_won_rate"
+        ),
+        "season_point_win_rate": mean_attribute(season_history, "point_win_rate"),
+        "season_performance_vs_expectation": mean_attribute(
+            season_history, "performance_vs_expectation"
+        ),
+        "season_opponent_elo_avg": mean_attribute(season_history, "opponent_elo"),
+        "season_surface_matches": season_surface_matches,
+        "season_surface_share": safe_ratio(season_surface_matches, season_matches),
+        "season_surface_win_rate": mean_attribute(surface_season_history, "won"),
+        "season_surface_point_win_rate": mean_attribute(
+            surface_season_history, "point_win_rate"
+        ),
+        "season_surface_performance_vs_expectation": mean_attribute(
+            surface_season_history, "performance_vs_expectation"
+        ),
+    }
+
+
+def signed_streak(records: list[MatchStats]) -> float:
+    """Signed consecutive-result streak: wins are positive, losses negative."""
+    if not records:
+        return 0.0
+    last_result = int(records[-1].won)
+    streak = 0
+    for record in reversed(records):
+        if int(record.won) != last_result:
+            break
+        streak += 1
+    return float(streak if last_result == 1 else -streak)
+
+
+def streak_snapshot(state: PlayerState, surface: str) -> dict[str, float]:
+    """Compute overall and surface-specific signed streak features."""
+    surface_history = [record for record in state.history if record.surface == surface]
+    return {
+        "current_streak": signed_streak(state.history),
+        "surface_streak": signed_streak(surface_history),
+    }
+
+
 def player_snapshot(
     state: PlayerState,
     player_id: int,
@@ -449,6 +512,8 @@ def player_snapshot(
     snapshot.update(history_snapshot(state))
     snapshot.update(surface_form_snapshot(state, surface))
     snapshot.update(recent_activity_snapshot(state, match_date))
+    snapshot.update(season_snapshot(state, surface, match_date))
+    snapshot.update(streak_snapshot(state, surface))
     snapshot.update(rankings.snapshot(player_id, match_date))
     return snapshot
 
