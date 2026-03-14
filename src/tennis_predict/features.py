@@ -27,6 +27,7 @@ from tennis_predict.elo import (
     apply_match_result,
     effective_k_factor,
     elo_expected,
+    surface_base_k_factor,
     shrunk_surface_elo,
     updated_elo,
 )
@@ -533,7 +534,10 @@ def build_feature_frame(
 
         # --- POST-MATCH updates (after features are extracted) ---
         head_to_head[(winner_id, loser_id)] += 1
-        match_k_factor = effective_k_factor(config.k_factor, match_date, latest_match_date)
+        base_k_factor = surface_base_k_factor(surface)
+        match_k_factor = effective_k_factor(
+            base_k_factor, match_date, latest_match_date
+        )
 
         # Compute ELO deltas for history stats
         winner_pre = winner_state.elo

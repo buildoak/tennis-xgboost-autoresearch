@@ -12,7 +12,13 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from tennis_predict.config import ELO_START, ROLLING_WINDOWS, SURFACE_PRIOR_MATCHES
+from tennis_predict.config import (
+    DEFAULT_ELO_K,
+    ELO_START,
+    ROLLING_WINDOWS,
+    SURFACE_K_FACTORS,
+    SURFACE_PRIOR_MATCHES,
+)
 
 
 def elo_expected(rating_a: float, rating_b: float) -> float:
@@ -60,6 +66,11 @@ def effective_k_factor(
 ) -> float:
     """Increase K for more recent matches while preserving the base K floor."""
     return base_k_factor * (1.0 + 0.5 * recency_factor(match_date, reference_date))
+
+
+def surface_base_k_factor(surface: str) -> float:
+    """Return the configured base K-factor for a surface."""
+    return SURFACE_K_FACTORS.get(surface, DEFAULT_ELO_K)
 
 
 @dataclass(slots=True)

@@ -9,6 +9,12 @@ from pathlib import Path
 DEFAULT_ELO_K = 48.0
 ELO_START = 1500.0
 SURFACE_PRIOR_MATCHES = 20.0
+SURFACE_K_FACTORS = {
+    "Hard": 32.0,
+    "Clay": 28.0,
+    "Grass": 36.0,
+    "Indoor": 32.0,
+}
 
 # --- Data parameters ---
 DEFAULT_START_YEAR = 1985
