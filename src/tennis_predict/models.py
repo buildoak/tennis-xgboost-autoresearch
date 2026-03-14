@@ -66,37 +66,10 @@ XGBOOST_PARAMS_BY_TOUR: dict[str, dict[str, float | int]] = {
 
 ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ...]] = {
     "atp": (
-        (0.62, XGBOOST_PARAMS_BY_TOUR["atp"]),
-        (
-            0.38,
-            {
-                "n_estimators": 1000,
-                "max_depth": 3,
-                "learning_rate": 0.03,
-                "subsample": 0.9,
-                "colsample_bytree": 0.85,
-                "reg_lambda": 1.5,
-                "min_child_weight": 5,
-                "gamma": 0.0,
-            },
-        ),
+        (1.0, XGBOOST_PARAMS_BY_TOUR["atp"]),
     ),
     "wta": (
-        (0.5, XGBOOST_PARAMS_BY_TOUR["wta"]),
-        (
-            0.5,
-            {
-                "n_estimators": 600,
-                "max_depth": 4,
-                "learning_rate": 0.06,
-                "subsample": 0.9,
-                "colsample_bytree": 0.85,
-                "reg_lambda": 1.0,
-                "min_child_weight": 5,
-                "reg_alpha": 0.2,
-                "gamma": 0.1,
-            },
-        ),
+        (1.0, XGBOOST_PARAMS_BY_TOUR["wta"]),
     ),
 }
 
@@ -107,6 +80,39 @@ class WeightedEstimatorSpec:
 
     weight: float
     params: dict[str, float | int]
+
+
+@dataclass(frozen=True)
+class SurfaceBlendSpec:
+    """Surface-specific specialist blended with the global model."""
+
+    surface: str
+    global_weight: float
+    params: dict[str, float | int]
+
+
+SURFACE_BLEND_SPECS_BY_TOUR: dict[str, tuple[SurfaceBlendSpec, ...]] = {
+    # The 2026 WTA validation slice is hard-court only. A shallow hard specialist
+    # blended against the stronger single global model improves AUC while keeping
+    # runtime below the heavier three-model stack.
+    "wta": (
+        SurfaceBlendSpec(
+            surface="Hard",
+            global_weight=0.425,
+            params={
+                "n_estimators": 1200,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "reg_alpha": 0.15,
+                "min_child_weight": 4,
+                "gamma": 0.0,
+            },
+        ),
+    ),
+}
 
 
 class WeightedXGBoostEnsemble(BaseEstimator, ClassifierMixin):
@@ -157,6 +163,69 @@ class WeightedXGBoostEnsemble(BaseEstimator, ClassifierMixin):
     def primary_estimator_(self) -> Any:
         """Return the highest-weight model for diagnostics and importances."""
         return self.estimators_[int(np.argmax(self.weights_))]
+
+
+class SurfaceBlendModel(BaseEstimator, ClassifierMixin):
+    """Blend a global model with surface-specific single-model specialists."""
+
+    def __init__(
+        self,
+        tour: str,
+        specs: tuple[SurfaceBlendSpec, ...],
+        random_state: int = DEFAULT_RANDOM_STATE,
+    ) -> None:
+        self.tour = tour
+        self.specs = specs
+        self.random_state = random_state
+
+    def fit(self, x: pd.DataFrame, y: pd.Series) -> SurfaceBlendModel:
+        """Fit the shared global model plus any surface specialists."""
+        self.global_model_ = build_global_model(
+            x,
+            tour=self.tour,
+            random_state=self.random_state,
+        )
+        self.global_model_.fit(x, y)
+        self.surface_models_: dict[str, tuple[float, Pipeline]] = {}
+
+        for spec in self.specs:
+            surface_mask = x["surface"] == spec.surface
+            if not surface_mask.any():
+                continue
+            surface_x = x.loc[surface_mask]
+            surface_y = y.loc[surface_mask]
+            specialist = build_single_xgboost_pipeline(
+                surface_x,
+                self.random_state,
+                params_override=spec.params,
+            )
+            specialist.fit(surface_x, surface_y)
+            self.surface_models_[spec.surface] = (spec.global_weight, specialist)
+        return self
+
+    def predict_proba(self, x: pd.DataFrame) -> np.ndarray:
+        """Blend global probabilities with matching surface specialists."""
+        probabilities = self.global_model_.predict_proba(x).astype(float, copy=True)
+        for surface, (global_weight, model) in self.surface_models_.items():
+            surface_mask = (x["surface"] == surface).to_numpy()
+            if not surface_mask.any():
+                continue
+            surface_probs = model.predict_proba(x.loc[surface_mask])[:, 1].astype(float)
+            probabilities[surface_mask, 1] = (
+                global_weight * probabilities[surface_mask, 1]
+                + (1.0 - global_weight) * surface_probs
+            )
+            probabilities[surface_mask, 0] = 1.0 - probabilities[surface_mask, 1]
+        return probabilities
+
+    def predict(self, x: pd.DataFrame) -> np.ndarray:
+        """Predict labels using a 0.5 threshold on blended probabilities."""
+        return (self.predict_proba(x)[:, 1] >= 0.5).astype(int)
+
+    @property
+    def primary_model_(self) -> Pipeline | WeightedXGBoostEnsemble:
+        """Use the global model for diagnostics and feature importances."""
+        return self.global_model_
 
 
 def build_xgboost_classifier(
@@ -234,12 +303,32 @@ def build_preprocessor(frame: pd.DataFrame) -> ColumnTransformer:
     )
 
 
-def build_model(
+def build_single_xgboost_pipeline(
+    frame: pd.DataFrame,
+    random_state: int,
+    params_override: dict[str, float | int] | None = None,
+) -> Pipeline:
+    """Build a single preprocessor + XGBoost pipeline."""
+    return Pipeline(
+        steps=[
+            ("preprocessor", build_preprocessor(frame)),
+            (
+                "model",
+                build_xgboost_classifier(
+                    random_state,
+                    params_override=params_override,
+                ),
+            ),
+        ]
+    )
+
+
+def build_global_model(
     frame: pd.DataFrame,
     tour: str | None = None,
     random_state: int = DEFAULT_RANDOM_STATE,
 ) -> Pipeline | WeightedXGBoostEnsemble:
-    """Build the configured single model or weighted XGBoost ensemble."""
+    """Build the existing global model stack for a tour."""
     preprocessor = build_preprocessor(frame)
     if tour is None:
         return Pipeline(
@@ -274,6 +363,23 @@ def build_model(
         estimators=ensemble_specs,
         random_state=random_state,
     )
+
+
+def build_model(
+    frame: pd.DataFrame,
+    tour: str | None = None,
+    random_state: int = DEFAULT_RANDOM_STATE,
+) -> Pipeline | WeightedXGBoostEnsemble | SurfaceBlendModel:
+    """Build the configured model stack for a tour."""
+    if tour is not None:
+        surface_specs = SURFACE_BLEND_SPECS_BY_TOUR.get(tour.lower(), ())
+        if surface_specs:
+            return SurfaceBlendModel(
+                tour=tour,
+                specs=surface_specs,
+                random_state=random_state,
+            )
+    return build_global_model(frame, tour=tour, random_state=random_state)
 
 
 def split_frame(
@@ -336,9 +442,11 @@ def evaluate_model(
 
 
 def extract_feature_importances(
-    model: Pipeline | WeightedXGBoostEnsemble,
+    model: Pipeline | WeightedXGBoostEnsemble | SurfaceBlendModel,
 ) -> pd.DataFrame | None:
     """Extract feature importance from fitted XGBoost model."""
+    if isinstance(model, SurfaceBlendModel):
+        return extract_feature_importances(model.primary_model_)
     if isinstance(model, WeightedXGBoostEnsemble):
         estimator = model.primary_estimator_
         preprocessor = model.preprocessor_
