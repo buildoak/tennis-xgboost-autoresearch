@@ -158,6 +158,21 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         ),
         SegmentBlendSpec(
             column="tourney_level",
+            value="500",
+            global_weight=0.7,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 4,
+                "learning_rate": 0.03,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "gamma": 0.05,
+            },
+        ),
+        SegmentBlendSpec(
+            column="tourney_level",
             value="A",
             global_weight=0.0,
             params={
