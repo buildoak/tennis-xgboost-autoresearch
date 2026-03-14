@@ -77,8 +77,16 @@ ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ..
 FEATURE_PREFIX_EXCLUSIONS_BY_TOUR: dict[str, tuple[str, ...]] = {
     # Entry-status flags helped the WTA slice but added noise on ATP.
     "atp": ("entry_",),
-    # Current-season and streak features lifted ATP but overfit the WTA slice.
-    "wta": ("season_", "current_streak", "surface_streak"),
+    # Current-season, streak, and handedness history features lifted ATP but
+    # added noise on the smaller WTA slice.
+    "wta": (
+        "season_",
+        "current_streak",
+        "surface_streak",
+        "hand_",
+        "vs_opp_hand_",
+        "surface_vs_opp_hand_",
+    ),
 }
 
 

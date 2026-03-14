@@ -80,6 +80,7 @@ class MatchStats:
     surface: str
     match_date: pd.Timestamp
     won: int
+    opponent_hand: str | None
     ace_rate: float
     df_rate: float
     first_in_rate: float

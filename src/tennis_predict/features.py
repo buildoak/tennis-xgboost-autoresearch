@@ -79,6 +79,16 @@ def normalize_entry(entry: Any) -> str | None:
     return normalized or None
 
 
+def normalize_hand(hand: Any) -> str | None:
+    """Normalize handedness strings, returning None for unknown values."""
+    if hand is None or pd.isna(hand):
+        return None
+    normalized = str(hand).strip().upper()
+    if normalized in {"L", "R"}:
+        return normalized
+    return None
+
+
 def days_since(previous_date: pd.Timestamp | None, current_date: pd.Timestamp) -> float:
     """Days between two dates, NaN if previous_date is None."""
     if previous_date is None:
@@ -245,6 +255,7 @@ def stats_from_row(
         raise ValueError(f"Unknown role: {role}")
     prefix = "w" if role == "winner" else "l"
     opp_prefix = "l" if role == "winner" else "w"
+    opponent_role = "loser" if role == "winner" else "winner"
 
     service_points = row[f"{prefix}_svpt"]
     first_in = row[f"{prefix}_1stIn"]
@@ -296,6 +307,7 @@ def stats_from_row(
         surface=surface,
         match_date=match_date,
         won=won,
+        opponent_hand=normalize_hand(row.get(f"{opponent_role}_hand")),
         ace_rate=safe_ratio(row[f"{prefix}_ace"], service_points),
         df_rate=safe_ratio(row[f"{prefix}_df"], service_points),
         first_in_rate=safe_ratio(first_in, service_points),
@@ -483,12 +495,60 @@ def streak_snapshot(state: PlayerState, surface: str) -> dict[str, float]:
     }
 
 
+def hand_matchup_snapshot(
+    state: PlayerState,
+    surface: str,
+    opponent_hand: str | None,
+) -> dict[str, float]:
+    """Summarize prior performance against the upcoming opponent's hand."""
+    keys = (
+        "vs_opp_hand_matches",
+        "vs_opp_hand_win_rate",
+        "vs_opp_hand_point_win_rate",
+        "vs_opp_hand_performance_vs_expectation",
+        "surface_vs_opp_hand_matches",
+        "surface_vs_opp_hand_win_rate",
+        "surface_vs_opp_hand_point_win_rate",
+        "surface_vs_opp_hand_performance_vs_expectation",
+    )
+    if opponent_hand is None:
+        return {key: np.nan for key in keys}
+
+    opponent_hand_history = [
+        record for record in state.history if record.opponent_hand == opponent_hand
+    ]
+    surface_opponent_hand_history = [
+        record for record in opponent_hand_history if record.surface == surface
+    ]
+    return {
+        "vs_opp_hand_matches": float(len(opponent_hand_history)),
+        "vs_opp_hand_win_rate": mean_attribute(opponent_hand_history, "won"),
+        "vs_opp_hand_point_win_rate": mean_attribute(
+            opponent_hand_history, "point_win_rate"
+        ),
+        "vs_opp_hand_performance_vs_expectation": mean_attribute(
+            opponent_hand_history, "performance_vs_expectation"
+        ),
+        "surface_vs_opp_hand_matches": float(len(surface_opponent_hand_history)),
+        "surface_vs_opp_hand_win_rate": mean_attribute(
+            surface_opponent_hand_history, "won"
+        ),
+        "surface_vs_opp_hand_point_win_rate": mean_attribute(
+            surface_opponent_hand_history, "point_win_rate"
+        ),
+        "surface_vs_opp_hand_performance_vs_expectation": mean_attribute(
+            surface_opponent_hand_history, "performance_vs_expectation"
+        ),
+    }
+
+
 def player_snapshot(
     state: PlayerState,
     player_id: int,
     surface: str,
     match_date: pd.Timestamp,
     rankings: RankingsIndex,
+    opponent_hand: str | None,
 ) -> dict[str, float]:
     """Build complete feature snapshot for a player before a match."""
     surface_matches = state.surface_matches.get(surface, 0)
@@ -514,6 +574,7 @@ def player_snapshot(
     snapshot.update(recent_activity_snapshot(state, match_date))
     snapshot.update(season_snapshot(state, surface, match_date))
     snapshot.update(streak_snapshot(state, surface))
+    snapshot.update(hand_matchup_snapshot(state, surface, opponent_hand))
     snapshot.update(rankings.snapshot(player_id, match_date))
     return snapshot
 
@@ -613,6 +674,12 @@ def build_feature_frame(
         player_b_id = int(role_field(series, player_b_role, "id"))
         player_a_name = str(role_field(series, player_a_role, "name"))
         player_b_name = str(role_field(series, player_b_role, "name"))
+        player_a_hand = normalize_hand(
+            optional_role_field(series, player_a_role, "hand")
+        )
+        player_b_hand = normalize_hand(
+            optional_role_field(series, player_b_role, "hand")
+        )
         player_a_entry = normalize_entry(
             optional_role_field(series, player_a_role, "entry")
         )
@@ -625,10 +692,20 @@ def build_feature_frame(
         player_a_state = states[player_a_id]
         player_b_state = states[player_b_id]
         player_a_snapshot = player_snapshot(
-            player_a_state, player_a_id, surface, match_date, rankings_index
+            player_a_state,
+            player_a_id,
+            surface,
+            match_date,
+            rankings_index,
+            player_b_hand,
         )
         player_b_snapshot = player_snapshot(
-            player_b_state, player_b_id, surface, match_date, rankings_index
+            player_b_state,
+            player_b_id,
+            surface,
+            match_date,
+            rankings_index,
+            player_a_hand,
         )
         player_a_tourney_snapshot = tournament_snapshot(
             player_a_id,
@@ -696,6 +773,17 @@ def build_feature_frame(
             "entry_q_sum": float(player_a_entry == "Q") + float(player_b_entry == "Q"),
             "entry_wc_diff": float(player_a_entry == "WC") - float(player_b_entry == "WC"),
             "entry_wc_sum": float(player_a_entry == "WC") + float(player_b_entry == "WC"),
+            "hand_left_diff": float(player_a_hand == "L") - float(player_b_hand == "L"),
+            "hand_left_sum": float(player_a_hand == "L") + float(player_b_hand == "L"),
+            "hand_unknown_sum": float(player_a_hand is None) + float(player_b_hand is None),
+            "hand_same_known": float(
+                player_a_hand is not None
+                and player_b_hand is not None
+                and player_a_hand == player_b_hand
+            ),
+            "hand_lefty_matchup": float(
+                {player_a_hand, player_b_hand} == {"L", "R"}
+            ),
             "h2h_diff": float(h2h_a - h2h_b),
             "h2h_total": float(h2h_a + h2h_b),
             "surface_h2h_diff": float(surface_h2h_a - surface_h2h_b),
