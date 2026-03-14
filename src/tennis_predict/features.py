@@ -25,6 +25,7 @@ from tennis_predict.elo import (
     MatchStats,
     PlayerState,
     apply_match_result,
+    effective_k_factor,
     elo_expected,
     shrunk_surface_elo,
     updated_elo,
@@ -449,6 +450,7 @@ def build_feature_frame(
     rankings_index = RankingsIndex.from_frame(rankings)
     head_to_head: dict[tuple[int, int], int] = defaultdict(int)
     rows: list[dict[str, Any]] = []
+    latest_match_date = pd.Timestamp(matches["match_date"].max())
 
     for row in matches.itertuples(index=False):
         series = pd.Series(row._asdict())
@@ -531,6 +533,7 @@ def build_feature_frame(
 
         # --- POST-MATCH updates (after features are extracted) ---
         head_to_head[(winner_id, loser_id)] += 1
+        match_k_factor = effective_k_factor(config.k_factor, match_date, latest_match_date)
 
         # Compute ELO deltas for history stats
         winner_pre = winner_state.elo
@@ -539,9 +542,11 @@ def build_feature_frame(
         loser_surface_pre = loser_state.current_surface_elo(surface)
         winner_expected = elo_expected(winner_pre, loser_pre)
         loser_expected = 1.0 - winner_expected
-        winner_post, loser_post = updated_elo(winner_pre, loser_pre, 1.0, config.k_factor)
+        winner_post, loser_post = updated_elo(
+            winner_pre, loser_pre, 1.0, match_k_factor
+        )
         winner_surface_post, loser_surface_post = updated_elo(
-            winner_surface_pre, loser_surface_pre, 1.0, config.k_factor
+            winner_surface_pre, loser_surface_pre, 1.0, match_k_factor
         )
 
         winner_stats = stats_from_row(
@@ -565,7 +570,7 @@ def build_feature_frame(
 
         apply_match_result(
             winner_state, loser_state, surface, match_date,
-            winner_stats, loser_stats, config.k_factor,
+            winner_stats, loser_stats, match_k_factor,
         )
 
     features = pd.DataFrame(rows)

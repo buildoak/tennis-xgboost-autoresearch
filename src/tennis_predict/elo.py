@@ -35,6 +35,33 @@ def updated_elo(
     return rating_a + delta, rating_b - delta
 
 
+def recency_factor(
+    match_date: pd.Timestamp,
+    reference_date: pd.Timestamp,
+) -> float:
+    """Linearly decay recency from 1.0 in the last year to 0.0 at 10+ years."""
+    age_days = max((reference_date - match_date).days, 0)
+    recent_window_days = 365.25
+    stale_window_days = 365.25 * 10
+
+    if age_days <= recent_window_days:
+        return 1.0
+    if age_days >= stale_window_days:
+        return 0.0
+
+    decay_span = stale_window_days - recent_window_days
+    return 1.0 - ((age_days - recent_window_days) / decay_span)
+
+
+def effective_k_factor(
+    base_k_factor: float,
+    match_date: pd.Timestamp,
+    reference_date: pd.Timestamp,
+) -> float:
+    """Increase K for more recent matches while preserving the base K floor."""
+    return base_k_factor * (1.0 + 0.5 * recency_factor(match_date, reference_date))
+
+
 @dataclass(slots=True)
 class MatchStats:
     """Per-match statistics stored in player history for rolling window features."""
