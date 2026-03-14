@@ -47,12 +47,9 @@ for i in $(seq 1 "$MAX_ITERS"); do
     # Snapshot current state for rollback
     SNAPSHOT_SHA=$(git rev-parse HEAD)
 
-    # Read program spec and research log fresh each iteration
-    PROGRAM=$(cat program.md)
-    RESEARCH_LOG=$(cat RESEARCH_LOG.md)
-
-    # --- Construct exploratory agent prompt ---
-    AGENT_PROMPT=$(cat <<PROMPT_EOF
+    # --- Write prompt to temp file (avoids shell quoting issues with embedded docs) ---
+    PROMPT_FILE=$(mktemp /tmp/tennis-prompt-XXXXXX.md)
+    cat > "$PROMPT_FILE" <<PROMPT_EOF
 You are an ML researcher optimizing a tennis match prediction pipeline.
 
 ## Objective
@@ -60,23 +57,16 @@ Maximize COMBINED_ROC_AUC (average of ATP and WTA ROC-AUC on 2026 validation).
 Current best: $BEST. Baseline: $BASELINE_VALUE. This is iteration $i of $MAX_ITERS.
 
 ## How to work
-1. Read program.md (included below) — it defines what you can change, what's off limits, and dead ends to avoid.
-2. Read RESEARCH_LOG.md (included below) — it shows what was tried before and what worked. Learn from it. Don't repeat failures. Build on successes.
-3. Read the source files you plan to modify. Understand what's there before changing anything.
+1. Read program.md -- it defines what you can change, what is off limits, and dead ends to avoid.
+2. Read RESEARCH_LOG.md -- it shows what was tried before and what worked. Learn from it. Do not repeat failures. Build on successes.
+3. Read the source files you plan to modify. Understand what is there before changing anything.
 4. Form your own hypothesis about what will improve ROC-AUC. You decide what to try.
-5. Implement your change. Be bold — structural changes often beat parameter tweaks.
-6. Run \`pytest\` to verify tests pass.
+5. Implement your change. Be bold -- structural changes often beat parameter tweaks.
+6. Run pytest to verify tests pass.
 7. Do NOT modify immutable files: data.py, cli.py, gate.sh, run-research.sh, RESEARCH_LOG.md, data/raw/**, data/validation/**, tests/**
-
-## Program Spec
-
-$PROGRAM
-
-## Research Log
-
-$RESEARCH_LOG
 PROMPT_EOF
-    )
+    AGENT_PROMPT=$(cat "$PROMPT_FILE")
+    rm -f "$PROMPT_FILE"
 
     echo "Dispatching agent for iteration $i..."
 
@@ -194,4 +184,4 @@ done
 echo ""
 echo "=== Auto-Research Complete ==="
 echo "Best COMBINED_ROC_AUC: $BEST (baseline was $BASELINE_VALUE)"
-echo "Improvement: $(python3 -c "print(f'+{float(\"$BEST\") - float(\"$BASELINE_VALUE\"):.4f}')")"
+python3 -c "print(f'Improvement: +{float(\"$BEST\") - float(\"$BASELINE_VALUE\"):.4f}')"
