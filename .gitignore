@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 workbench/branch-*
 .ruff_cache/
+*.log

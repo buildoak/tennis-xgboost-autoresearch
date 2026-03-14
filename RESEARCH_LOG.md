@@ -82,3 +82,17 @@ Append-only log of auto-research iterations. Each entry records what changed, wh
 - **ATP Accuracy:** 0.6837
 - **WTA Accuracy:** 0.6896
 - **Committed:** yes (80826a1)
+
+## Iteration 1 -- NO_CHANGE
+- **Phase:** A (ELO System Tuning)
+- **ATP ROC-AUC:** 0.7473
+- **WTA ROC-AUC:** 0.7435
+- **Combined ROC-AUC:** 0.7454 (delta: 0.0000 from best 0.7454)
+- **Committed:** no (rolled back)
+
+## Iteration 2 -- NO_CHANGE
+- **Phase:** A (ELO System Tuning)
+- **ATP ROC-AUC:** 0.7502
+- **WTA ROC-AUC:** 0.7370
+- **Combined ROC-AUC:** 0.7436 (delta: -0.0018 from best 0.7454)
+- **Committed:** no (rolled back)
