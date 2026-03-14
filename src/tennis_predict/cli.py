@@ -16,10 +16,16 @@ from tennis_predict.config import (
     DEFAULT_ELO_K,
     DEFAULT_START_YEAR,
     DEFAULT_TEST_EVENT,
+    DEFAULT_TEST_MODE,
     DEFAULT_TEST_YEAR,
     RepoPaths,
 )
-from tennis_predict.data import load_matches, load_rankings, sync_repo
+from tennis_predict.data import (
+    load_matches,
+    load_matches_with_validation,
+    load_rankings,
+    sync_repo,
+)
 from tennis_predict.features import FeatureConfig, build_feature_frame
 from tennis_predict.models import train_and_report
 
@@ -79,6 +85,13 @@ def _add_train_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--cutoff-date", default=DEFAULT_CUTOFF_DATE)
     parser.add_argument("--test-event", default=DEFAULT_TEST_EVENT)
     parser.add_argument("--test-year", type=int, default=DEFAULT_TEST_YEAR)
+    parser.add_argument(
+        "--test-mode",
+        choices=["date", "event"],
+        default=DEFAULT_TEST_MODE,
+        help="Test split strategy: 'date' = all matches after cutoff; "
+             "'event' = single tournament (default: %(default)s)",
+    )
 
 
 def _get_paths(args: argparse.Namespace) -> RepoPaths:
@@ -99,7 +112,12 @@ def cmd_build_features(
 ) -> Path:
     """Build features and write parquet."""
     sync_repo(paths.tour, paths.raw_repo_dir, refresh=False)
-    matches = load_matches(paths.raw_repo_dir, paths.tour, start_year=start_year)
+    validation_dir = paths.data_dir / "validation"
+    matches = load_matches_with_validation(
+        paths.raw_repo_dir, paths.tour,
+        validation_dir=validation_dir if validation_dir.exists() else None,
+        start_year=start_year,
+    )
     rankings = load_rankings(paths.raw_repo_dir, paths.tour, start_year=start_year)
     print(f"Loaded {len(matches)} matches, {len(rankings)} ranking entries")
 
@@ -121,6 +139,7 @@ def cmd_train(
     cutoff_date: str,
     test_event: str,
     test_year: int,
+    test_mode: str = "event",
 ) -> None:
     """Train model, building features if needed."""
     output_path = paths.features_parquet
@@ -135,11 +154,22 @@ def cmd_train(
         cutoff_date=cutoff_date,
         test_event=test_event,
         test_year=test_year,
+        test_mode=test_mode,
     )
     scores = result["scores"]
-    print(f"\n{paths.tour.upper()} XGBoost Results:")
+    summary = result["summary"]
+    print(f"\n{paths.tour.upper()} XGBoost Results (mode={test_mode}):")
+    print(f"  train: {summary['train_rows']} rows, test: {summary['test_rows']} rows ({summary['test_tournaments']} tournaments)")
     for metric, value in scores.items():
         print(f"  {metric}: {value:.4f}")
+
+    # Per-tournament breakdown
+    per_tourney = result.get("per_tournament")
+    if per_tourney is not None and not per_tourney.empty:
+        print(f"\nPer-Tournament Accuracy:")
+        for _, row in per_tourney.iterrows():
+            print(f"  {row['tourney_name']}: {row['accuracy']:.3f} ({int(row['correct'])}/{int(row['matches'])})")
+
     # Print gate-compatible output on last line
     print(f"ROC_AUC={scores['roc_auc']:.4f}")
 
@@ -151,6 +181,7 @@ def cmd_pipeline(
     cutoff_date: str,
     test_event: str,
     test_year: int,
+    test_mode: str,
     refresh_data: bool,
 ) -> None:
     """Run full pipeline: sync, features, train."""
@@ -167,6 +198,7 @@ def cmd_pipeline(
         cutoff_date=cutoff_date,
         test_event=test_event,
         test_year=test_year,
+        test_mode=test_mode,
     )
 
 
@@ -188,6 +220,7 @@ def main() -> None:
             cutoff_date=args.cutoff_date,
             test_event=args.test_event,
             test_year=args.test_year,
+            test_mode=args.test_mode,
         )
     elif args.command == "run-pipeline":
         cmd_pipeline(
@@ -197,6 +230,7 @@ def main() -> None:
             cutoff_date=args.cutoff_date,
             test_event=args.test_event,
             test_year=args.test_year,
+            test_mode=args.test_mode,
             refresh_data=args.refresh_data,
         )
     else:

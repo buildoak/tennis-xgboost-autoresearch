@@ -20,9 +20,10 @@ RECENT_ACTIVITY_WINDOWS_DAYS = (14, 30)
 RANK_MOMENTUM_WINDOWS_DAYS = (28, 91)
 
 # --- Train/test split defaults ---
-DEFAULT_CUTOFF_DATE = "2023-12-31"
+DEFAULT_CUTOFF_DATE = "2025-12-31"
 DEFAULT_TEST_EVENT = "Australian Open"
 DEFAULT_TEST_YEAR = 2024
+DEFAULT_TEST_MODE = "date"  # "date" = all matches after cutoff; "event" = single tournament
 
 # --- Model parameters ---
 DEFAULT_RANDOM_STATE = 42

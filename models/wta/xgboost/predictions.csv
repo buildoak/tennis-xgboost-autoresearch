@@ -1,128 +1,336 @@
 match_id,match_date,tourney_name,surface,round,player_a_name,player_b_name,winner_name,label,prob_player_a_wins,predicted_label,predicted_winner
-2024-580-100,2024-01-15,Australian Open,Hard,R128,Sofia Kenin,Iga Swiatek,Iga Swiatek,0,0.046840500086545944,0,Iga Swiatek
-2024-580-101,2024-01-15,Australian Open,Hard,R128,Angelique Kerber,Danielle Collins,Danielle Collins,0,0.36972904205322266,0,Danielle Collins
-2024-580-102,2024-01-15,Australian Open,Hard,R128,Fiona Ferro,Mccartney Kessler,Mccartney Kessler,0,0.48947587609291077,0,Mccartney Kessler
-2024-580-103,2024-01-15,Australian Open,Hard,R128,Marie Bouzkova,Linda Noskova,Linda Noskova,0,0.5308275818824768,1,Marie Bouzkova
-2024-580-104,2024-01-15,Australian Open,Hard,R128,Elina Svitolina,Taylah Preston,Elina Svitolina,1,0.8398491144180298,1,Elina Svitolina
-2024-580-105,2024-01-15,Australian Open,Hard,R128,Viktoriya Tomova,Kayla Day,Viktoriya Tomova,1,0.569134533405304,1,Viktoriya Tomova
-2024-580-106,2024-01-15,Australian Open,Hard,R128,Katerina Siniakova,Jaqueline Cristian,Katerina Siniakova,1,0.6301459670066833,1,Katerina Siniakova
-2024-580-107,2024-01-15,Australian Open,Hard,R128,Viktorija Golubic,Veronika Kudermetova,Viktorija Golubic,1,0.2409488707780838,0,Veronika Kudermetova
-2024-580-108,2024-01-15,Australian Open,Hard,R128,Jelena Ostapenko,Kimberly Birrell,Jelena Ostapenko,1,0.8668270707130432,1,Jelena Ostapenko
-2024-580-109,2024-01-15,Australian Open,Hard,R128,Ajla Tomljanovic,Petra Martic,Ajla Tomljanovic,1,0.48245304822921753,0,Petra Martic
-2024-580-110,2024-01-15,Australian Open,Hard,R128,Greet Minnen,Clara Tauson,Clara Tauson,0,0.44511839747428894,0,Clara Tauson
-2024-580-111,2024-01-15,Australian Open,Hard,R128,Victoria Azarenka,Camila Giorgi,Victoria Azarenka,1,0.7352977991104126,1,Victoria Azarenka
-2024-580-112,2024-01-15,Australian Open,Hard,R128,Emma Navarro,Xiyu Wang,Emma Navarro,1,0.5946970582008362,1,Emma Navarro
-2024-580-113,2024-01-15,Australian Open,Hard,R128,Lulu Sun,Elisabetta Cocciaretto,Elisabetta Cocciaretto,0,0.31877121329307556,0,Elisabetta Cocciaretto
-2024-580-114,2024-01-15,Australian Open,Hard,R128,Yanina Wickmayer,Varvara Gracheva,Varvara Gracheva,0,0.4222148358821869,0,Varvara Gracheva
-2024-580-115,2024-01-15,Australian Open,Hard,R128,Marketa Vondrousova,Dayana Yastremska,Dayana Yastremska,0,0.8461484909057617,1,Marketa Vondrousova
-2024-580-116,2024-01-15,Australian Open,Hard,R128,Karolina Pliskova,Elena Rybakina,Elena Rybakina,0,0.215802401304245,0,Elena Rybakina
-2024-580-117,2024-01-15,Australian Open,Hard,R128,Cristina Bucsa,Anna Blinkova,Anna Blinkova,0,0.6238670945167542,1,Cristina Bucsa
-2024-580-118,2024-01-15,Australian Open,Hard,R128,Tatjana Maria,Camila Osorio,Tatjana Maria,1,0.4232112467288971,0,Camila Osorio
-2024-580-119,2024-01-15,Australian Open,Hard,R128,Jasmine Paolini,Diana Shnaider,Jasmine Paolini,1,0.625406801700592,1,Jasmine Paolini
-2024-580-120,2024-01-15,Australian Open,Hard,R128,Arantxa Rus,Anhelina Kalinina,Arantxa Rus,1,0.3859046995639801,0,Anhelina Kalinina
-2024-580-121,2024-01-15,Australian Open,Hard,R128,Anna Kalinskaya,Katie Volynets,Anna Kalinskaya,1,0.807495653629303,1,Anna Kalinskaya
-2024-580-122,2024-01-15,Australian Open,Hard,R128,Sloane Stephens,Olivia Gadecki,Sloane Stephens,1,0.6324428915977478,1,Sloane Stephens
-2024-580-123,2024-01-15,Australian Open,Hard,R128,Daria Kasatkina,Peyton Stearns,Daria Kasatkina,1,0.8035833239555359,1,Daria Kasatkina
-2024-580-124,2024-01-15,Australian Open,Hard,R128,Qinwen Zheng,Ashlyn Krueger,Qinwen Zheng,1,0.819707989692688,1,Qinwen Zheng
-2024-580-125,2024-01-15,Australian Open,Hard,R128,Yue Yuan,Katie Boulter,Katie Boulter,0,0.4955471456050873,0,Katie Boulter
-2024-580-126,2024-01-15,Australian Open,Hard,R128,Shelby Rogers,Emma Raducanu,Emma Raducanu,0,0.39391806721687317,0,Emma Raducanu
-2024-580-127,2024-01-15,Australian Open,Hard,R128,Sorana Cirstea,Yafan Wang,Yafan Wang,0,0.683563768863678,1,Sorana Cirstea
-2024-580-128,2024-01-15,Australian Open,Hard,R128,Lin Zhu,Oceane Dodin,Oceane Dodin,0,0.7364877462387085,1,Lin Zhu
-2024-580-129,2024-01-15,Australian Open,Hard,R128,Martina Trevisan,Renata Zarazua,Martina Trevisan,1,0.6677305698394775,1,Martina Trevisan
-2024-580-130,2024-01-15,Australian Open,Hard,R128,Aleksandra Krunic,Clara Burel,Clara Burel,0,0.16935771703720093,0,Clara Burel
-2024-580-131,2024-01-15,Australian Open,Hard,R128,Rebecca Marino,Jessica Pegula,Jessica Pegula,0,0.03776716813445091,0,Jessica Pegula
-2024-580-132,2024-01-15,Australian Open,Hard,R128,Maria Sakkari,Nao Hibino,Maria Sakkari,1,0.8276164531707764,1,Maria Sakkari
-2024-580-133,2024-01-15,Australian Open,Hard,R128,Elina Avanesyan,Zhuoxuan Bai,Elina Avanesyan,1,0.6007372140884399,1,Elina Avanesyan
-2024-580-134,2024-01-15,Australian Open,Hard,R128,Claire Liu,Marta Kostyuk,Marta Kostyuk,0,0.29554319381713867,0,Marta Kostyuk
-2024-580-135,2024-01-15,Australian Open,Hard,R128,Elise Mertens,Mayar Sherif,Elise Mertens,1,0.8154751062393188,1,Elise Mertens
-2024-580-136,2024-01-15,Australian Open,Hard,R128,Caroline Wozniacki,Magda Linette,Caroline Wozniacki,1,0.5624195337295532,1,Caroline Wozniacki
-2024-580-137,2024-01-15,Australian Open,Hard,R128,Alize Cornet,Maria Timofeeva,Maria Timofeeva,0,0.5273019671440125,1,Alize Cornet
-2024-580-138,2024-01-15,Australian Open,Hard,R128,Sara Sorribes Tormo,Alina Korneeva,Alina Korneeva,0,0.818203866481781,1,Sara Sorribes Tormo
-2024-580-139,2024-01-15,Australian Open,Hard,R128,Beatriz Haddad Maia,Linda Fruhvirtova,Beatriz Haddad Maia,1,0.7230428457260132,1,Beatriz Haddad Maia
-2024-580-140,2024-01-15,Australian Open,Hard,R128,Caroline Garcia,Naomi Osaka,Caroline Garcia,1,0.7153496742248535,1,Caroline Garcia
-2024-580-141,2024-01-15,Australian Open,Hard,R128,Daria Saville,Magdalena Frech,Magdalena Frech,0,0.5893677473068237,1,Daria Saville
-2024-580-142,2024-01-15,Australian Open,Hard,R128,Yulia Putintseva,Anastasia Zakharova,Anastasia Zakharova,0,0.8496140241622925,1,Yulia Putintseva
-2024-580-143,2024-01-15,Australian Open,Hard,R128,Kaja Juvan,Anastasia Potapova,Kaja Juvan,1,0.3169240951538086,0,Anastasia Potapova
-2024-580-144,2024-01-15,Australian Open,Hard,R128,Leylah Fernandez,Sara Bejlek,Leylah Fernandez,1,0.9142906069755554,1,Leylah Fernandez
-2024-580-145,2024-01-15,Australian Open,Hard,R128,Alycia Parks,Daria Snigur,Alycia Parks,1,0.5329150557518005,1,Alycia Parks
-2024-580-146,2024-01-15,Australian Open,Hard,R128,Leolia Jeanjean,Caroline Dolehide,Caroline Dolehide,0,0.20357879996299744,0,Caroline Dolehide
-2024-580-147,2024-01-15,Australian Open,Hard,R128,Anna Karolina Schmiedlova,Coco Gauff,Coco Gauff,0,0.03625395521521568,0,Coco Gauff
-2024-580-148,2024-01-15,Australian Open,Hard,R128,Ons Jabeur,Yuliia Starodubtseva,Ons Jabeur,1,0.8515200018882751,1,Ons Jabeur
-2024-580-149,2024-01-15,Australian Open,Hard,R128,Bernarda Pera,Mirra Andreeva,Mirra Andreeva,0,0.22588416934013367,0,Mirra Andreeva
-2024-580-150,2024-01-15,Australian Open,Hard,R128,Emina Bektas,Kamilla Rakhimova,Kamilla Rakhimova,0,0.4670996069908142,0,Kamilla Rakhimova
-2024-580-151,2024-01-15,Australian Open,Hard,R128,Xin Yu Wang,Diane Parry,Diane Parry,0,0.5590680241584778,1,Xin Yu Wang
-2024-580-152,2024-01-15,Australian Open,Hard,R128,Laura Siegemund,Ekaterina Alexandrova,Laura Siegemund,1,0.25123634934425354,0,Ekaterina Alexandrova
-2024-580-153,2024-01-15,Australian Open,Hard,R128,Sara Errani,Storm Hunter,Storm Hunter,0,0.4909464716911316,0,Storm Hunter
-2024-580-154,2024-01-15,Australian Open,Hard,R128,Tamara Korpatsch,Jodie Burrage,Tamara Korpatsch,1,0.626470148563385,1,Tamara Korpatsch
-2024-580-155,2024-01-15,Australian Open,Hard,R128,Barbora Krejcikova,Mai Hontama,Barbora Krejcikova,1,0.8102332949638367,1,Barbora Krejcikova
-2024-580-156,2024-01-15,Australian Open,Hard,R128,Liudmila Samsonova,Amanda Anisimova,Amanda Anisimova,0,0.7893708944320679,1,Liudmila Samsonova
-2024-580-157,2024-01-15,Australian Open,Hard,R128,Nadia Podoroska,Tamara Zidansek,Nadia Podoroska,1,0.5818603038787842,1,Nadia Podoroska
-2024-580-158,2024-01-15,Australian Open,Hard,R128,Taylor Townsend,Paula Badosa,Paula Badosa,0,0.3524264395236969,0,Paula Badosa
-2024-580-159,2024-01-15,Australian Open,Hard,R128,Anastasia Pavlyuchenkova,Donna Vekic,Anastasia Pavlyuchenkova,1,0.6310121417045593,1,Anastasia Pavlyuchenkova
-2024-580-160,2024-01-15,Australian Open,Hard,R128,Lesia Tsurenko,Lucia Bronzetti,Lesia Tsurenko,1,0.5601550340652466,1,Lesia Tsurenko
-2024-580-161,2024-01-15,Australian Open,Hard,R128,Aliaksandra Sasnovich,Rebeka Masarova,Rebeka Masarova,0,0.6187636256217957,1,Aliaksandra Sasnovich
-2024-580-162,2024-01-15,Australian Open,Hard,R128,Ana Bogdan,Brenda Fruhvirtova,Brenda Fruhvirtova,0,0.5954357981681824,1,Ana Bogdan
-2024-580-163,2024-01-15,Australian Open,Hard,R128,Aryna Sabalenka,Ella Seidel,Aryna Sabalenka,1,0.8452598452568054,1,Aryna Sabalenka
-2024-580-164,2024-01-15,Australian Open,Hard,R64,Danielle Collins,Iga Swiatek,Iga Swiatek,0,0.13203811645507812,0,Iga Swiatek
-2024-580-165,2024-01-15,Australian Open,Hard,R64,Mccartney Kessler,Linda Noskova,Linda Noskova,0,0.09960126876831055,0,Linda Noskova
-2024-580-166,2024-01-15,Australian Open,Hard,R64,Elina Svitolina,Viktoriya Tomova,Elina Svitolina,1,0.8421387672424316,1,Elina Svitolina
-2024-580-167,2024-01-15,Australian Open,Hard,R64,Viktorija Golubic,Katerina Siniakova,Viktorija Golubic,1,0.26775023341178894,0,Katerina Siniakova
-2024-580-168,2024-01-15,Australian Open,Hard,R64,Ajla Tomljanovic,Jelena Ostapenko,Jelena Ostapenko,0,0.1992860585451126,0,Jelena Ostapenko
-2024-580-169,2024-01-15,Australian Open,Hard,R64,Victoria Azarenka,Clara Tauson,Victoria Azarenka,1,0.6200661063194275,1,Victoria Azarenka
-2024-580-170,2024-01-15,Australian Open,Hard,R64,Emma Navarro,Elisabetta Cocciaretto,Emma Navarro,1,0.688001275062561,1,Emma Navarro
-2024-580-171,2024-01-15,Australian Open,Hard,R64,Dayana Yastremska,Varvara Gracheva,Dayana Yastremska,1,0.345245361328125,0,Varvara Gracheva
-2024-580-172,2024-01-15,Australian Open,Hard,R64,Elena Rybakina,Anna Blinkova,Anna Blinkova,0,0.895392119884491,1,Elena Rybakina
-2024-580-173,2024-01-15,Australian Open,Hard,R64,Jasmine Paolini,Tatjana Maria,Jasmine Paolini,1,0.7597853541374207,1,Jasmine Paolini
-2024-580-174,2024-01-15,Australian Open,Hard,R64,Arantxa Rus,Anna Kalinskaya,Anna Kalinskaya,0,0.2888973355293274,0,Anna Kalinskaya
-2024-580-175,2024-01-15,Australian Open,Hard,R64,Sloane Stephens,Daria Kasatkina,Sloane Stephens,1,0.2118590623140335,0,Daria Kasatkina
-2024-580-176,2024-01-15,Australian Open,Hard,R64,Katie Boulter,Qinwen Zheng,Qinwen Zheng,0,0.17639212310314178,0,Qinwen Zheng
-2024-580-177,2024-01-15,Australian Open,Hard,R64,Yafan Wang,Emma Raducanu,Yafan Wang,1,0.23705488443374634,0,Emma Raducanu
-2024-580-178,2024-01-15,Australian Open,Hard,R64,Martina Trevisan,Oceane Dodin,Oceane Dodin,0,0.49375447630882263,0,Oceane Dodin
-2024-580-179,2024-01-15,Australian Open,Hard,R64,Jessica Pegula,Clara Burel,Clara Burel,0,0.8049447536468506,1,Jessica Pegula
-2024-580-180,2024-01-15,Australian Open,Hard,R64,Maria Sakkari,Elina Avanesyan,Elina Avanesyan,0,0.7891420125961304,1,Maria Sakkari
-2024-580-181,2024-01-15,Australian Open,Hard,R64,Elise Mertens,Marta Kostyuk,Marta Kostyuk,0,0.5466322898864746,1,Elise Mertens
-2024-580-182,2024-01-15,Australian Open,Hard,R64,Caroline Wozniacki,Maria Timofeeva,Maria Timofeeva,0,0.7632290720939636,1,Caroline Wozniacki
-2024-580-183,2024-01-15,Australian Open,Hard,R64,Beatriz Haddad Maia,Alina Korneeva,Beatriz Haddad Maia,1,0.8564810156822205,1,Beatriz Haddad Maia
-2024-580-184,2024-01-15,Australian Open,Hard,R64,Caroline Garcia,Magdalena Frech,Magdalena Frech,0,0.7090587615966797,1,Caroline Garcia
-2024-580-185,2024-01-15,Australian Open,Hard,R64,Kaja Juvan,Anastasia Zakharova,Anastasia Zakharova,0,0.6215537190437317,1,Kaja Juvan
-2024-580-186,2024-01-15,Australian Open,Hard,R64,Alycia Parks,Leylah Fernandez,Alycia Parks,1,0.22807012498378754,0,Leylah Fernandez
-2024-580-187,2024-01-15,Australian Open,Hard,R64,Caroline Dolehide,Coco Gauff,Coco Gauff,0,0.039278339594602585,0,Coco Gauff
-2024-580-188,2024-01-15,Australian Open,Hard,R64,Ons Jabeur,Mirra Andreeva,Mirra Andreeva,0,0.5053781270980835,1,Ons Jabeur
-2024-580-189,2024-01-15,Australian Open,Hard,R64,Kamilla Rakhimova,Diane Parry,Diane Parry,0,0.389125257730484,0,Diane Parry
-2024-580-190,2024-01-15,Australian Open,Hard,R64,Laura Siegemund,Storm Hunter,Storm Hunter,0,0.7056004405021667,1,Laura Siegemund
-2024-580-191,2024-01-15,Australian Open,Hard,R64,Barbora Krejcikova,Tamara Korpatsch,Barbora Krejcikova,1,0.8042808175086975,1,Barbora Krejcikova
-2024-580-192,2024-01-15,Australian Open,Hard,R64,Nadia Podoroska,Amanda Anisimova,Amanda Anisimova,0,0.28769055008888245,0,Amanda Anisimova
-2024-580-193,2024-01-15,Australian Open,Hard,R64,Anastasia Pavlyuchenkova,Paula Badosa,Paula Badosa,0,0.489890456199646,0,Paula Badosa
-2024-580-194,2024-01-15,Australian Open,Hard,R64,Lesia Tsurenko,Rebeka Masarova,Lesia Tsurenko,1,0.6595927476882935,1,Lesia Tsurenko
-2024-580-195,2024-01-15,Australian Open,Hard,R64,Aryna Sabalenka,Brenda Fruhvirtova,Aryna Sabalenka,1,0.8822686076164246,1,Aryna Sabalenka
-2024-580-196,2024-01-15,Australian Open,Hard,R32,Iga Swiatek,Linda Noskova,Linda Noskova,0,0.8842424154281616,1,Iga Swiatek
-2024-580-197,2024-01-15,Australian Open,Hard,R32,Elina Svitolina,Viktorija Golubic,Elina Svitolina,1,0.8130125403404236,1,Elina Svitolina
-2024-580-198,2024-01-15,Australian Open,Hard,R32,Victoria Azarenka,Jelena Ostapenko,Victoria Azarenka,1,0.2781411409378052,0,Jelena Ostapenko
-2024-580-199,2024-01-15,Australian Open,Hard,R32,Dayana Yastremska,Emma Navarro,Dayana Yastremska,1,0.27851662039756775,0,Emma Navarro
-2024-580-200,2024-01-15,Australian Open,Hard,R32,Jasmine Paolini,Anna Blinkova,Jasmine Paolini,1,0.6554258465766907,1,Jasmine Paolini
-2024-580-201,2024-01-15,Australian Open,Hard,R32,Sloane Stephens,Anna Kalinskaya,Anna Kalinskaya,0,0.4276416301727295,0,Anna Kalinskaya
-2024-580-202,2024-01-15,Australian Open,Hard,R32,Yafan Wang,Qinwen Zheng,Qinwen Zheng,0,0.11712148785591125,0,Qinwen Zheng
-2024-580-203,2024-01-15,Australian Open,Hard,R32,Oceane Dodin,Clara Burel,Oceane Dodin,1,0.29707881808280945,0,Clara Burel
-2024-580-204,2024-01-15,Australian Open,Hard,R32,Marta Kostyuk,Elina Avanesyan,Marta Kostyuk,1,0.7814651727676392,1,Marta Kostyuk
-2024-580-205,2024-01-15,Australian Open,Hard,R32,Beatriz Haddad Maia,Maria Timofeeva,Maria Timofeeva,0,0.8514679670333862,1,Beatriz Haddad Maia
-2024-580-206,2024-01-15,Australian Open,Hard,R32,Magdalena Frech,Anastasia Zakharova,Magdalena Frech,1,0.6327090859413147,1,Magdalena Frech
-2024-580-207,2024-01-15,Australian Open,Hard,R32,Alycia Parks,Coco Gauff,Coco Gauff,0,0.04593586549162865,0,Coco Gauff
-2024-580-208,2024-01-15,Australian Open,Hard,R32,Diane Parry,Mirra Andreeva,Mirra Andreeva,0,0.26064780354499817,0,Mirra Andreeva
-2024-580-209,2024-01-15,Australian Open,Hard,R32,Storm Hunter,Barbora Krejcikova,Barbora Krejcikova,0,0.16789375245571136,0,Barbora Krejcikova
-2024-580-210,2024-01-15,Australian Open,Hard,R32,Paula Badosa,Amanda Anisimova,Amanda Anisimova,0,0.7644495368003845,1,Paula Badosa
-2024-580-211,2024-01-15,Australian Open,Hard,R32,Lesia Tsurenko,Aryna Sabalenka,Aryna Sabalenka,0,0.13150261342525482,0,Aryna Sabalenka
-2024-580-212,2024-01-15,Australian Open,Hard,R16,Elina Svitolina,Linda Noskova,Linda Noskova,0,0.536230206489563,1,Elina Svitolina
-2024-580-213,2024-01-15,Australian Open,Hard,R16,Victoria Azarenka,Dayana Yastremska,Dayana Yastremska,0,0.6712062954902649,1,Victoria Azarenka
-2024-580-214,2024-01-15,Australian Open,Hard,R16,Jasmine Paolini,Anna Kalinskaya,Anna Kalinskaya,0,0.5268480777740479,1,Jasmine Paolini
-2024-580-215,2024-01-15,Australian Open,Hard,R16,Oceane Dodin,Qinwen Zheng,Qinwen Zheng,0,0.15003085136413574,0,Qinwen Zheng
-2024-580-216,2024-01-15,Australian Open,Hard,R16,Marta Kostyuk,Maria Timofeeva,Marta Kostyuk,1,0.7089723944664001,1,Marta Kostyuk
-2024-580-217,2024-01-15,Australian Open,Hard,R16,Magdalena Frech,Coco Gauff,Coco Gauff,0,0.044045135378837585,0,Coco Gauff
-2024-580-218,2024-01-15,Australian Open,Hard,R16,Barbora Krejcikova,Mirra Andreeva,Barbora Krejcikova,1,0.49320510029792786,0,Mirra Andreeva
-2024-580-219,2024-01-15,Australian Open,Hard,R16,Aryna Sabalenka,Amanda Anisimova,Aryna Sabalenka,1,0.8614110946655273,1,Aryna Sabalenka
-2024-580-220,2024-01-15,Australian Open,Hard,QF,Dayana Yastremska,Linda Noskova,Dayana Yastremska,1,0.24485285580158234,0,Linda Noskova
-2024-580-221,2024-01-15,Australian Open,Hard,QF,Anna Kalinskaya,Qinwen Zheng,Qinwen Zheng,0,0.31201210618019104,0,Qinwen Zheng
-2024-580-222,2024-01-15,Australian Open,Hard,QF,Marta Kostyuk,Coco Gauff,Coco Gauff,0,0.1918266862630844,0,Coco Gauff
-2024-580-223,2024-01-15,Australian Open,Hard,QF,Barbora Krejcikova,Aryna Sabalenka,Aryna Sabalenka,0,0.21432770788669586,0,Aryna Sabalenka
-2024-580-224,2024-01-15,Australian Open,Hard,SF,Dayana Yastremska,Qinwen Zheng,Qinwen Zheng,0,0.22876453399658203,0,Qinwen Zheng
-2024-580-225,2024-01-15,Australian Open,Hard,SF,Aryna Sabalenka,Coco Gauff,Aryna Sabalenka,1,0.519267201423645,1,Aryna Sabalenka
-2024-580-226,2024-01-15,Australian Open,Hard,F,Aryna Sabalenka,Qinwen Zheng,Aryna Sabalenka,1,0.7162563800811768,1,Aryna Sabalenka
+2026-800-32,2026-01-01,Brisbane,Hard,R64,Rebecca Sramkova,Kimberly Birrell,Kimberly Birrell,0,0.5984097123146057,1,Rebecca Sramkova
+2026-800-33,2026-01-01,Brisbane,Hard,R64,Yulia Putintseva,Hailey Baptiste,Yulia Putintseva,1,0.5369729995727539,1,Yulia Putintseva
+2026-800-34,2026-01-01,Brisbane,Hard,R64,Magdalena Frech,Marketa Vondrousova,Magdalena Frech,1,0.20281454920768738,0,Marketa Vondrousova
+2026-800-35,2026-01-01,Brisbane,Hard,R64,Ann Li,Olivia Gadecki,Olivia Gadecki,0,0.7120606303215027,1,Ann Li
+2026-800-36,2026-01-01,Brisbane,Hard,R64,Anna Kalinskaya,Tereza Valentova,Anna Kalinskaya,1,0.6669328212738037,1,Anna Kalinskaya
+2026-800-37,2026-01-01,Brisbane,Hard,R64,Dayana Yastremska,Talia Gibson,Dayana Yastremska,1,0.7047635316848755,1,Dayana Yastremska
+2026-800-38,2026-01-01,Brisbane,Hard,R64,Tatjana Maria,Emerson Jones,Emerson Jones,0,0.5266664624214172,1,Tatjana Maria
+2026-800-39,2026-01-01,Brisbane,Hard,R64,Aliaksandra Sasnovich,Anna Blinkova,Aliaksandra Sasnovich,1,0.5226550102233887,1,Aliaksandra Sasnovich
+2026-800-40,2026-01-01,Brisbane,Hard,R64,Elena Gabriela Ruse,Sofia Kenin,Sofia Kenin,0,0.39813101291656494,0,Sofia Kenin
+2026-800-41,2026-01-01,Brisbane,Hard,R64,Ajla Tomljanovic,Elsa Jacquemot,Ajla Tomljanovic,1,0.6112863421440125,1,Ajla Tomljanovic
+2026-800-42,2026-01-01,Brisbane,Hard,R64,Jaqueline Cristian,Marie Bouzkova,Marie Bouzkova,0,0.5556354522705078,1,Jaqueline Cristian
+2026-800-43,2026-01-01,Brisbane,Hard,R64,Shuai Zhang,Ashlyn Krueger,Shuai Zhang,1,0.4777945280075073,0,Ashlyn Krueger
+2026-800-44,2026-01-01,Brisbane,Hard,R64,Emiliana Arango,Mccartney Kessler,Mccartney Kessler,0,0.29120734333992004,0,Mccartney Kessler
+2026-800-45,2026-01-01,Brisbane,Hard,R64,Daria Kasatkina,Anastasia Potapova,Anastasia Potapova,0,0.49549344182014465,0,Anastasia Potapova
+2026-800-46,2026-01-01,Brisbane,Hard,R64,Anastasia Pavlyuchenkova,Sorana Cirstea,Sorana Cirstea,0,0.47809460759162903,0,Sorana Cirstea
+2026-800-47,2026-01-01,Brisbane,Hard,R64,Cristina Bucsa,Anna Bondar,Cristina Bucsa,1,0.6526902318000793,1,Cristina Bucsa
+2026-800-16,2026-01-01,Brisbane,Hard,R32,Kimberly Birrell,Amanda Anisimova,Amanda Anisimova,0,0.10166586935520172,0,Amanda Anisimova
+2026-800-17,2026-01-01,Brisbane,Hard,R32,Yulia Putintseva,Marta Kostyuk,Marta Kostyuk,0,0.28047454357147217,0,Marta Kostyuk
+2026-800-18,2026-01-01,Brisbane,Hard,R32,Magdalena Frech,Linda Noskova,Linda Noskova,0,0.30495068430900574,0,Linda Noskova
+2026-800-19,2026-01-01,Brisbane,Hard,R32,Olivia Gadecki,Mirra Andreeva,Mirra Andreeva,0,0.17464417219161987,0,Mirra Andreeva
+2026-800-20,2026-01-01,Brisbane,Hard,R32,Jessica Pegula,Anna Kalinskaya,Jessica Pegula,1,0.6242256760597229,1,Jessica Pegula
+2026-800-21,2026-01-01,Brisbane,Hard,R32,Dayana Yastremska,Leylah Fernandez,Dayana Yastremska,1,0.43003565073013306,0,Leylah Fernandez
+2026-800-22,2026-01-01,Brisbane,Hard,R32,Liudmila Samsonova,Emerson Jones,Liudmila Samsonova,1,0.6646219491958618,1,Liudmila Samsonova
+2026-800-23,2026-01-01,Brisbane,Hard,R32,Aliaksandra Sasnovich,Clara Tauson,Aliaksandra Sasnovich,1,0.35511478781700134,0,Clara Tauson
+2026-800-24,2026-01-01,Brisbane,Hard,R32,Ekaterina Alexandrova,Sofia Kenin,Ekaterina Alexandrova,1,0.5988019704818726,1,Ekaterina Alexandrova
+2026-800-25,2026-01-01,Brisbane,Hard,R32,Ajla Tomljanovic,Karolina Muchova,Karolina Muchova,0,0.2355809062719345,0,Karolina Muchova
+2026-800-26,2026-01-01,Brisbane,Hard,R32,Paula Badosa,Marie Bouzkova,Paula Badosa,1,0.5746950507164001,1,Paula Badosa
+2026-800-27,2026-01-01,Brisbane,Hard,R32,Shuai Zhang,Elena Rybakina,Elena Rybakina,0,0.10919621586799622,0,Elena Rybakina
+2026-800-28,2026-01-01,Brisbane,Hard,R32,Madison Keys,Mccartney Kessler,Madison Keys,1,0.5840184092521667,1,Madison Keys
+2026-800-29,2026-01-01,Brisbane,Hard,R32,Anastasia Potapova,Diana Shnaider,Diana Shnaider,0,0.5667791962623596,1,Anastasia Potapova
+2026-800-30,2026-01-01,Brisbane,Hard,R32,Sorana Cirstea,Jelena Ostapenko,Sorana Cirstea,1,0.5672093033790588,1,Sorana Cirstea
+2026-800-31,2026-01-01,Brisbane,Hard,R32,Cristina Bucsa,Aryna Sabalenka,Aryna Sabalenka,0,0.04125487059354782,0,Aryna Sabalenka
+2026-800-8,2026-01-01,Brisbane,Hard,R16,Marta Kostyuk,Amanda Anisimova,Marta Kostyuk,1,0.2500346302986145,0,Amanda Anisimova
+2026-800-9,2026-01-01,Brisbane,Hard,R16,Linda Noskova,Mirra Andreeva,Mirra Andreeva,0,0.5175070762634277,1,Linda Noskova
+2026-800-10,2026-01-01,Brisbane,Hard,R16,Jessica Pegula,Dayana Yastremska,Jessica Pegula,1,0.7307215929031372,1,Jessica Pegula
+2026-800-11,2026-01-01,Brisbane,Hard,R16,Aliaksandra Sasnovich,Liudmila Samsonova,Liudmila Samsonova,0,0.35134729743003845,0,Liudmila Samsonova
+2026-800-12,2026-01-01,Brisbane,Hard,R16,Ekaterina Alexandrova,Karolina Muchova,Karolina Muchova,0,0.43717390298843384,0,Karolina Muchova
+2026-800-13,2026-01-01,Brisbane,Hard,R16,Paula Badosa,Elena Rybakina,Elena Rybakina,0,0.19691599905490875,0,Elena Rybakina
+2026-800-14,2026-01-01,Brisbane,Hard,R16,Madison Keys,Diana Shnaider,Madison Keys,1,0.6716790795326233,1,Madison Keys
+2026-800-15,2026-01-01,Brisbane,Hard,R16,Sorana Cirstea,Aryna Sabalenka,Aryna Sabalenka,0,0.12717470526695251,0,Aryna Sabalenka
+2026-800-4,2026-01-01,Brisbane,Hard,QF,Marta Kostyuk,Mirra Andreeva,Marta Kostyuk,1,0.5317918062210083,1,Marta Kostyuk
+2026-800-5,2026-01-01,Brisbane,Hard,QF,Jessica Pegula,Liudmila Samsonova,Jessica Pegula,1,0.659336507320404,1,Jessica Pegula
+2026-800-6,2026-01-01,Brisbane,Hard,QF,Karolina Muchova,Elena Rybakina,Karolina Muchova,1,0.2959892153739929,0,Elena Rybakina
+2026-800-7,2026-01-01,Brisbane,Hard,QF,Madison Keys,Aryna Sabalenka,Aryna Sabalenka,0,0.2114255279302597,0,Aryna Sabalenka
+2026-800-2,2026-01-01,Brisbane,Hard,SF,Jessica Pegula,Marta Kostyuk,Marta Kostyuk,0,0.6332549452781677,1,Jessica Pegula
+2026-800-3,2026-01-01,Brisbane,Hard,SF,Karolina Muchova,Aryna Sabalenka,Aryna Sabalenka,0,0.25305819511413574,0,Aryna Sabalenka
+2026-800-1,2026-01-01,Brisbane,Hard,F,Aryna Sabalenka,Marta Kostyuk,Aryna Sabalenka,1,0.7327604293823242,1,Aryna Sabalenka
+2026-1049-16,2026-01-05,Auckland,Hard,R32,Emma Navarro,Francesca Jones,Francesca Jones,0,0.7988377213478088,1,Emma Navarro
+2026-1049-17,2026-01-05,Auckland,Hard,R32,Julia Grabher,Sinja Kraus,Sinja Kraus,0,0.5949218273162842,1,Julia Grabher
+2026-1049-18,2026-01-05,Auckland,Hard,R32,Sloane Stephens,Renata Zarazua,Renata Zarazua,0,0.5515480041503906,1,Sloane Stephens
+2026-1049-19,2026-01-05,Auckland,Hard,R32,Caty Mcnally,Xin Yu Wang,Xin Yu Wang,0,0.5124476552009583,1,Caty Mcnally
+2026-1049-20,2026-01-05,Auckland,Hard,R32,Donna Vekic,Alexandra Eala,Alexandra Eala,0,0.5955844521522522,1,Donna Vekic
+2026-1049-21,2026-01-05,Auckland,Hard,R32,Camila Osorio,Petra Marcinko,Petra Marcinko,0,0.8296477198600769,1,Camila Osorio
+2026-1049-22,2026-01-05,Auckland,Hard,R32,Alycia Parks,Elisabetta Cocciaretto,Elisabetta Cocciaretto,0,0.5385991334915161,1,Alycia Parks
+2026-1049-23,2026-01-05,Auckland,Hard,R32,Venus Williams,Magda Linette,Magda Linette,0,0.43997910618782043,0,Magda Linette
+2026-1049-24,2026-01-05,Auckland,Hard,R32,Peyton Stearns,Kaitlin Quevedo,Kaitlin Quevedo,0,0.7187508344650269,1,Peyton Stearns
+2026-1049-25,2026-01-05,Auckland,Hard,R32,Whitney Osuigwe,Sofia Costoulas,Sofia Costoulas,0,0.47007548809051514,0,Sofia Costoulas
+2026-1049-26,2026-01-05,Auckland,Hard,R32,Panna Udvardy,Sara Bejlek,Sara Bejlek,0,0.47683438658714294,0,Sara Bejlek
+2026-1049-27,2026-01-05,Auckland,Hard,R32,Gabriela Andrea Knutson,Iva Jovic,Iva Jovic,0,0.13330882787704468,0,Iva Jovic
+2026-1049-28,2026-01-05,Auckland,Hard,R32,Janice Tjen,Sonay Kartal,Sonay Kartal,0,0.29920732975006104,0,Sonay Kartal
+2026-1049-29,2026-01-05,Auckland,Hard,R32,Monique Barry,Ella Seidel,Ella Seidel,0,0.2486642301082611,0,Ella Seidel
+2026-1049-30,2026-01-05,Auckland,Hard,R32,Katie Boulter,Yuliia Starodubtseva,Katie Boulter,1,0.637778639793396,1,Katie Boulter
+2026-1049-31,2026-01-05,Auckland,Hard,R32,Elina Svitolina,Varvara Gracheva,Elina Svitolina,1,0.7306964993476868,1,Elina Svitolina
+2026-1049-8,2026-01-05,Auckland,Hard,R16,Francesca Jones,Sinja Kraus,Francesca Jones,1,0.5777925848960876,1,Francesca Jones
+2026-1049-9,2026-01-05,Auckland,Hard,R16,Renata Zarazua,Xin Yu Wang,Xin Yu Wang,0,0.41746747493743896,0,Xin Yu Wang
+2026-1049-10,2026-01-05,Auckland,Hard,R16,Alexandra Eala,Petra Marcinko,Alexandra Eala,1,0.5989731550216675,1,Alexandra Eala
+2026-1049-11,2026-01-05,Auckland,Hard,R16,Magda Linette,Elisabetta Cocciaretto,Magda Linette,1,0.6508294343948364,1,Magda Linette
+2026-1049-12,2026-01-05,Auckland,Hard,R16,Sofia Costoulas,Kaitlin Quevedo,Sofia Costoulas,1,0.5836833715438843,1,Sofia Costoulas
+2026-1049-13,2026-01-05,Auckland,Hard,R16,Sara Bejlek,Iva Jovic,Iva Jovic,0,0.25339826941490173,0,Iva Jovic
+2026-1049-14,2026-01-05,Auckland,Hard,R16,Sonay Kartal,Ella Seidel,Sonay Kartal,1,0.6623755097389221,1,Sonay Kartal
+2026-1049-15,2026-01-05,Auckland,Hard,R16,Elina Svitolina,Katie Boulter,Elina Svitolina,1,0.696627676486969,1,Elina Svitolina
+2026-1049-4,2026-01-05,Auckland,Hard,QF,Francesca Jones,Xin Yu Wang,Xin Yu Wang,0,0.3011619448661804,0,Xin Yu Wang
+2026-1049-5,2026-01-05,Auckland,Hard,QF,Magda Linette,Alexandra Eala,Alexandra Eala,0,0.6128019690513611,1,Magda Linette
+2026-1049-6,2026-01-05,Auckland,Hard,QF,Sofia Costoulas,Iva Jovic,Iva Jovic,0,0.27170035243034363,0,Iva Jovic
+2026-1049-7,2026-01-05,Auckland,Hard,QF,Elina Svitolina,Sonay Kartal,Elina Svitolina,1,0.7056013345718384,1,Elina Svitolina
+2026-1049-2,2026-01-05,Auckland,Hard,SF,Xin Yu Wang,Alexandra Eala,Xin Yu Wang,1,0.5297108888626099,1,Xin Yu Wang
+2026-1049-3,2026-01-05,Auckland,Hard,SF,Elina Svitolina,Iva Jovic,Elina Svitolina,1,0.7553278803825378,1,Elina Svitolina
+2026-1049-1,2026-01-05,Auckland,Hard,F,Elina Svitolina,Xin Yu Wang,Elina Svitolina,1,0.7560839653015137,1,Elina Svitolina
+2026-1050-16,2026-01-12,Hobart,Hard,R32,Olga Danilovic,Mccartney Kessler,Olga Danilovic,1,0.2909089922904968,0,Mccartney Kessler
+2026-1050-17,2026-01-12,Hobart,Hard,R32,Barbora Krejcikova,Peyton Stearns,Peyton Stearns,0,0.6432031393051147,1,Barbora Krejcikova
+2026-1050-18,2026-01-12,Hobart,Hard,R32,Caty Mcnally,Solana Sierra,Solana Sierra,0,0.654015302658081,1,Caty Mcnally
+2026-1050-19,2026-01-12,Hobart,Hard,R32,Emiliana Arango,Antonia Ruzic,Antonia Ruzic,0,0.620613157749176,1,Emiliana Arango
+2026-1050-20,2026-01-12,Hobart,Hard,R32,Ann Li,Katie Volynets,Ann Li,1,0.6461117267608643,1,Ann Li
+2026-1050-21,2026-01-12,Hobart,Hard,R32,Ayano Shimizu,Elisabetta Cocciaretto,Elisabetta Cocciaretto,0,0.20912988483905792,0,Elisabetta Cocciaretto
+2026-1050-22,2026-01-12,Hobart,Hard,R32,Anna Bondar,Ella Seidel,Anna Bondar,1,0.3226991593837738,0,Ella Seidel
+2026-1050-23,2026-01-12,Hobart,Hard,R32,Venus Williams,Tatjana Maria,Tatjana Maria,0,0.623168408870697,1,Venus Williams
+2026-1050-24,2026-01-12,Hobart,Hard,R32,Magda Linette,Oksana Selekhmeteva,Magda Linette,1,0.6891677975654602,1,Magda Linette
+2026-1050-25,2026-01-12,Hobart,Hard,R32,Xin Yu Wang,Talia Gibson,Xin Yu Wang,1,0.6912102103233337,1,Xin Yu Wang
+2026-1050-26,2026-01-12,Hobart,Hard,R32,Renata Zarazua,Hailey Baptiste,Renata Zarazua,1,0.4032279849052429,0,Hailey Baptiste
+2026-1050-27,2026-01-12,Hobart,Hard,R32,Janice Tjen,Iva Jovic,Iva Jovic,0,0.21439792215824127,0,Iva Jovic
+2026-1050-28,2026-01-12,Hobart,Hard,R32,Jessica Bouzas Maneiro,Taylah Preston,Taylah Preston,0,0.7589770555496216,1,Jessica Bouzas Maneiro
+2026-1050-29,2026-01-12,Hobart,Hard,R32,Rebecca Sramkova,Varvara Gracheva,Rebecca Sramkova,1,0.5647090077400208,1,Rebecca Sramkova
+2026-1050-30,2026-01-12,Hobart,Hard,R32,Magdalena Frech,Elsa Jacquemot,Magdalena Frech,1,0.655595064163208,1,Magdalena Frech
+2026-1050-31,2026-01-12,Hobart,Hard,R32,Camila Osorio,Emma Raducanu,Emma Raducanu,0,0.2538622319698334,0,Emma Raducanu
+2026-1050-8,2026-01-12,Hobart,Hard,R16,Olga Danilovic,Peyton Stearns,Olga Danilovic,1,0.5114482641220093,1,Olga Danilovic
+2026-1050-9,2026-01-12,Hobart,Hard,R16,Solana Sierra,Antonia Ruzic,Antonia Ruzic,0,0.5060052871704102,1,Solana Sierra
+2026-1050-10,2026-01-12,Hobart,Hard,R16,Ann Li,Elisabetta Cocciaretto,Elisabetta Cocciaretto,0,0.6024622917175293,1,Ann Li
+2026-1050-11,2026-01-12,Hobart,Hard,R16,Tatjana Maria,Anna Bondar,Anna Bondar,0,0.5193139314651489,1,Tatjana Maria
+2026-1050-12,2026-01-12,Hobart,Hard,R16,Magda Linette,Xin Yu Wang,Magda Linette,1,0.47091972827911377,0,Xin Yu Wang
+2026-1050-13,2026-01-12,Hobart,Hard,R16,Renata Zarazua,Iva Jovic,Iva Jovic,0,0.24426864087581635,0,Iva Jovic
+2026-1050-14,2026-01-12,Hobart,Hard,R16,Rebecca Sramkova,Taylah Preston,Taylah Preston,0,0.617994487285614,1,Rebecca Sramkova
+2026-1050-15,2026-01-12,Hobart,Hard,R16,Magdalena Frech,Emma Raducanu,Emma Raducanu,0,0.36729249358177185,0,Emma Raducanu
+2026-1050-4,2026-01-12,Hobart,Hard,QF,Olga Danilovic,Antonia Ruzic,Antonia Ruzic,0,0.6313689947128296,1,Olga Danilovic
+2026-1050-5,2026-01-12,Hobart,Hard,QF,Anna Bondar,Elisabetta Cocciaretto,Elisabetta Cocciaretto,0,0.33383268117904663,0,Elisabetta Cocciaretto
+2026-1050-6,2026-01-12,Hobart,Hard,QF,Magda Linette,Iva Jovic,Iva Jovic,0,0.4603992700576782,0,Iva Jovic
+2026-1050-7,2026-01-12,Hobart,Hard,QF,Emma Raducanu,Taylah Preston,Taylah Preston,0,0.7434077858924866,1,Emma Raducanu
+2026-1050-2,2026-01-12,Hobart,Hard,SF,Elisabetta Cocciaretto,Antonia Ruzic,Elisabetta Cocciaretto,1,0.497604638338089,0,Antonia Ruzic
+2026-1050-3,2026-01-12,Hobart,Hard,SF,Taylah Preston,Iva Jovic,Iva Jovic,0,0.26700493693351746,0,Iva Jovic
+2026-1050-1,2026-01-12,Hobart,Hard,F,Elisabetta Cocciaretto,Iva Jovic,Elisabetta Cocciaretto,1,0.2856730818748474,0,Iva Jovic
+2026-2088-16,2026-02-02,Abu Dhabi,Hard,R32,Beatriz Haddad Maia,Dayana Yastremska,Dayana Yastremska,0,0.4135604798793793,0,Dayana Yastremska
+2026-2088-17,2026-02-02,Abu Dhabi,Hard,R32,Zeynep Sonmez,Alexandra Eala,Alexandra Eala,0,0.37694689631462097,0,Alexandra Eala
+2026-2088-18,2026-02-02,Abu Dhabi,Hard,R32,Aliaksandra Sasnovich,Paula Badosa,Aliaksandra Sasnovich,1,0.25567883253097534,0,Paula Badosa
+2026-2088-19,2026-02-02,Abu Dhabi,Hard,R32,Hailey Baptiste,Teodora Kostovic,Hailey Baptiste,1,0.7057339549064636,1,Hailey Baptiste
+2026-2088-20,2026-02-02,Abu Dhabi,Hard,R32,Janice Tjen,Maya Joint,Janice Tjen,1,0.2969496250152588,0,Maya Joint
+2026-2088-21,2026-02-02,Abu Dhabi,Hard,R32,Sofia Kenin,Liudmila Samsonova,Liudmila Samsonova,0,0.4752609133720398,0,Liudmila Samsonova
+2026-2088-22,2026-02-02,Abu Dhabi,Hard,R32,Chloe Paquet,Leylah Fernandez,Leylah Fernandez,0,0.09582242369651794,0,Leylah Fernandez
+2026-2088-23,2026-02-02,Abu Dhabi,Hard,R32,Anastasia Pavlyuchenkova,Mccartney Kessler,Mccartney Kessler,0,0.47091835737228394,0,Mccartney Kessler
+2026-2088-24,2026-02-02,Abu Dhabi,Hard,R32,Daria Kasatkina,Simona Waltert,Simona Waltert,0,0.7297358512878418,1,Daria Kasatkina
+2026-2088-25,2026-02-02,Abu Dhabi,Hard,R32,Jelena Ostapenko,Oksana Selekhmeteva,Jelena Ostapenko,1,0.6651245355606079,1,Jelena Ostapenko
+2026-2088-26,2026-02-02,Abu Dhabi,Hard,R32,Ashlyn Krueger,Sara Bejlek,Sara Bejlek,0,0.5980613231658936,1,Ashlyn Krueger
+2026-2088-27,2026-02-02,Abu Dhabi,Hard,R32,Cristina Bucsa,Sonay Kartal,Sonay Kartal,0,0.48583388328552246,0,Sonay Kartal
+2026-2088-8,2026-02-02,Abu Dhabi,Hard,R16,Ekaterina Alexandrova,Dayana Yastremska,Ekaterina Alexandrova,1,0.6239623427391052,1,Ekaterina Alexandrova
+2026-2088-9,2026-02-02,Abu Dhabi,Hard,R16,Aliaksandra Sasnovich,Alexandra Eala,Alexandra Eala,0,0.4992205798625946,0,Alexandra Eala
+2026-2088-10,2026-02-02,Abu Dhabi,Hard,R16,Emma Navarro,Hailey Baptiste,Hailey Baptiste,0,0.6278353333473206,1,Emma Navarro
+2026-2088-11,2026-02-02,Abu Dhabi,Hard,R16,Liudmila Samsonova,Janice Tjen,Liudmila Samsonova,1,0.6880776882171631,1,Liudmila Samsonova
+2026-2088-12,2026-02-02,Abu Dhabi,Hard,R16,Leylah Fernandez,Mccartney Kessler,Mccartney Kessler,0,0.5407994389533997,1,Leylah Fernandez
+2026-2088-13,2026-02-02,Abu Dhabi,Hard,R16,Simona Waltert,Clara Tauson,Clara Tauson,0,0.2647032141685486,0,Clara Tauson
+2026-2088-14,2026-02-02,Abu Dhabi,Hard,R16,Jelena Ostapenko,Sara Bejlek,Sara Bejlek,0,0.6257489919662476,1,Jelena Ostapenko
+2026-2088-15,2026-02-02,Abu Dhabi,Hard,R16,Renata Zarazua,Sonay Kartal,Sonay Kartal,0,0.3720741868019104,0,Sonay Kartal
+2026-2088-4,2026-02-02,Abu Dhabi,Hard,QF,Ekaterina Alexandrova,Alexandra Eala,Ekaterina Alexandrova,1,0.6997994184494019,1,Ekaterina Alexandrova
+2026-2088-5,2026-02-02,Abu Dhabi,Hard,QF,Liudmila Samsonova,Hailey Baptiste,Hailey Baptiste,0,0.6606267690658569,1,Liudmila Samsonova
+2026-2088-6,2026-02-02,Abu Dhabi,Hard,QF,Mccartney Kessler,Clara Tauson,Clara Tauson,0,0.5648584365844727,1,Mccartney Kessler
+2026-2088-7,2026-02-02,Abu Dhabi,Hard,QF,Sonay Kartal,Sara Bejlek,Sara Bejlek,0,0.6560266613960266,1,Sonay Kartal
+2026-2088-2,2026-02-02,Abu Dhabi,Hard,SF,Ekaterina Alexandrova,Hailey Baptiste,Ekaterina Alexandrova,1,0.6984682679176331,1,Ekaterina Alexandrova
+2026-2088-3,2026-02-02,Abu Dhabi,Hard,SF,Clara Tauson,Sara Bejlek,Sara Bejlek,0,0.6730425357818604,1,Clara Tauson
+2026-2088-1,2026-02-02,Abu Dhabi,Hard,F,Ekaterina Alexandrova,Sara Bejlek,Sara Bejlek,0,0.7064385414123535,1,Ekaterina Alexandrova
+2026-1003-32,2026-02-09,Doha,Hard,R64,Emiliana Arango,Xin Yu Wang,Xin Yu Wang,0,0.3673591613769531,0,Xin Yu Wang
+2026-1003-33,2026-02-09,Doha,Hard,R64,Sofia Kenin,Qinwen Zheng,Qinwen Zheng,0,0.27077311277389526,0,Qinwen Zheng
+2026-1003-34,2026-02-09,Doha,Hard,R64,Alycia Parks,Diana Shnaider,Alycia Parks,1,0.24345391988754272,0,Diana Shnaider
+2026-1003-35,2026-02-09,Doha,Hard,R64,Marie Bouzkova,Victoria Mboko,Victoria Mboko,0,0.29913389682769775,0,Victoria Mboko
+2026-1003-36,2026-02-09,Doha,Hard,R64,Vera Zvonareva,Peyton Stearns,Vera Zvonareva,1,0.45283934473991394,0,Peyton Stearns
+2026-1003-37,2026-02-09,Doha,Hard,R64,Magda Linette,Sonay Kartal,Magda Linette,1,0.5873075127601624,1,Magda Linette
+2026-1003-38,2026-02-09,Doha,Hard,R64,Elisabetta Cocciaretto,Elsa Jacquemot,Elisabetta Cocciaretto,1,0.6130002737045288,1,Elisabetta Cocciaretto
+2026-1003-39,2026-02-09,Doha,Hard,R64,Ann Li,Leylah Fernandez,Ann Li,1,0.4046991169452667,0,Leylah Fernandez
+2026-1003-40,2026-02-09,Doha,Hard,R64,Magdalena Frech,Liudmila Samsonova,Magdalena Frech,1,0.300863653421402,0,Liudmila Samsonova
+2026-1003-41,2026-02-09,Doha,Hard,R64,Katerina Siniakova,Clara Tauson,Katerina Siniakova,1,0.37387070059776306,0,Clara Tauson
+2026-1003-42,2026-02-09,Doha,Hard,R64,Camila Osorio,Emma Raducanu,Camila Osorio,1,0.22157326340675354,0,Emma Raducanu
+2026-1003-43,2026-02-09,Doha,Hard,R64,Jelena Ostapenko,Anastasia Zakharova,Jelena Ostapenko,1,0.7108927965164185,1,Jelena Ostapenko
+2026-1003-44,2026-02-09,Doha,Hard,R64,Cristina Bucsa,Dayana Yastremska,Dayana Yastremska,0,0.36392343044281006,0,Dayana Yastremska
+2026-1003-45,2026-02-09,Doha,Hard,R64,Anna Kalinskaya,Jessica Bouzas Maneiro,Anna Kalinskaya,1,0.6215811371803284,1,Anna Kalinskaya
+2026-1003-46,2026-02-09,Doha,Hard,R64,Tatjana Maria,Emma Navarro,Emma Navarro,0,0.2091975063085556,0,Emma Navarro
+2026-1003-47,2026-02-09,Doha,Hard,R64,Jaqueline Cristian,Karolina Muchova,Karolina Muchova,0,0.2214261144399643,0,Karolina Muchova
+2026-1003-48,2026-02-09,Doha,Hard,R64,Alexandra Eala,Tereza Valentova,Tereza Valentova,0,0.5592671632766724,1,Alexandra Eala
+2026-1003-49,2026-02-09,Doha,Hard,R64,Karolina Pliskova,Solana Sierra,Karolina Pliskova,1,0.6034454107284546,1,Karolina Pliskova
+2026-1003-50,2026-02-09,Doha,Hard,R64,Maria Sakkari,Zeynep Sonmez,Maria Sakkari,1,0.5586483478546143,1,Maria Sakkari
+2026-1003-51,2026-02-09,Doha,Hard,R64,Laura Siegemund,Varvara Gracheva,Varvara Gracheva,0,0.4716937839984894,0,Varvara Gracheva
+2026-1003-52,2026-02-09,Doha,Hard,R64,Linda Noskova,Maya Joint,Linda Noskova,1,0.6444519758224487,1,Linda Noskova
+2026-1003-53,2026-02-09,Doha,Hard,R64,Anastasia Pavlyuchenkova,Elise Mertens,Elise Mertens,0,0.5420652627944946,1,Anastasia Pavlyuchenkova
+2026-1003-54,2026-02-09,Doha,Hard,R64,Daria Kasatkina,Moyuka Uchijima,Daria Kasatkina,1,0.6541382670402527,1,Daria Kasatkina
+2026-1003-55,2026-02-09,Doha,Hard,R64,Beatriz Haddad Maia,Janice Tjen,Janice Tjen,0,0.4844135046005249,0,Janice Tjen
+2026-1003-16,2026-02-09,Doha,Hard,R32,Elena Rybakina,Xin Yu Wang,Elena Rybakina,1,0.8144245743751526,1,Elena Rybakina
+2026-1003-17,2026-02-09,Doha,Hard,R32,Alycia Parks,Qinwen Zheng,Qinwen Zheng,0,0.11631815880537033,0,Qinwen Zheng
+2026-1003-18,2026-02-09,Doha,Hard,R32,Vera Zvonareva,Victoria Mboko,Victoria Mboko,0,0.155389666557312,0,Victoria Mboko
+2026-1003-19,2026-02-09,Doha,Hard,R32,Magda Linette,Mirra Andreeva,Mirra Andreeva,0,0.30091533064842224,0,Mirra Andreeva
+2026-1003-20,2026-02-09,Doha,Hard,R32,Elisabetta Cocciaretto,Coco Gauff,Elisabetta Cocciaretto,1,0.13776369392871857,0,Coco Gauff
+2026-1003-21,2026-02-09,Doha,Hard,R32,Magdalena Frech,Ann Li,Ann Li,0,0.5672458410263062,1,Magdalena Frech
+2026-1003-22,2026-02-09,Doha,Hard,R32,Katerina Siniakova,Camila Osorio,Camila Osorio,0,0.5672480463981628,1,Katerina Siniakova
+2026-1003-23,2026-02-09,Doha,Hard,R32,Ekaterina Alexandrova,Jelena Ostapenko,Jelena Ostapenko,0,0.6623422503471375,1,Ekaterina Alexandrova
+2026-1003-24,2026-02-09,Doha,Hard,R32,Elina Svitolina,Dayana Yastremska,Elina Svitolina,1,0.613150417804718,1,Elina Svitolina
+2026-1003-25,2026-02-09,Doha,Hard,R32,Anna Kalinskaya,Emma Navarro,Anna Kalinskaya,1,0.5649721026420593,1,Anna Kalinskaya
+2026-1003-26,2026-02-09,Doha,Hard,R32,Karolina Muchova,Tereza Valentova,Karolina Muchova,1,0.7638265490531921,1,Karolina Muchova
+2026-1003-27,2026-02-09,Doha,Hard,R32,Karolina Pliskova,Amanda Anisimova,Karolina Pliskova,1,0.27262794971466064,0,Amanda Anisimova
+2026-1003-28,2026-02-09,Doha,Hard,R32,Maria Sakkari,Jasmine Paolini,Maria Sakkari,1,0.2753387987613678,0,Jasmine Paolini
+2026-1003-29,2026-02-09,Doha,Hard,R32,Varvara Gracheva,Linda Noskova,Varvara Gracheva,1,0.24840444326400757,0,Linda Noskova
+2026-1003-30,2026-02-09,Doha,Hard,R32,Elise Mertens,Daria Kasatkina,Daria Kasatkina,0,0.5391634106636047,1,Elise Mertens
+2026-1003-31,2026-02-09,Doha,Hard,R32,Iga Swiatek,Janice Tjen,Iga Swiatek,1,0.8589704036712646,1,Iga Swiatek
+2026-1003-8,2026-02-09,Doha,Hard,R16,Elena Rybakina,Qinwen Zheng,Elena Rybakina,1,0.6339002251625061,1,Elena Rybakina
+2026-1003-9,2026-02-09,Doha,Hard,R16,Victoria Mboko,Mirra Andreeva,Victoria Mboko,1,0.5369321703910828,1,Victoria Mboko
+2026-1003-10,2026-02-09,Doha,Hard,R16,Ann Li,Elisabetta Cocciaretto,Elisabetta Cocciaretto,0,0.5515483021736145,1,Ann Li
+2026-1003-11,2026-02-09,Doha,Hard,R16,Jelena Ostapenko,Camila Osorio,Jelena Ostapenko,1,0.5781664848327637,1,Jelena Ostapenko
+2026-1003-12,2026-02-09,Doha,Hard,R16,Elina Svitolina,Anna Kalinskaya,Anna Kalinskaya,0,0.6014041900634766,1,Elina Svitolina
+2026-1003-13,2026-02-09,Doha,Hard,R16,Karolina Pliskova,Karolina Muchova,Karolina Muchova,0,0.27647170424461365,0,Karolina Muchova
+2026-1003-14,2026-02-09,Doha,Hard,R16,Maria Sakkari,Varvara Gracheva,Maria Sakkari,1,0.5965608358383179,1,Maria Sakkari
+2026-1003-15,2026-02-09,Doha,Hard,R16,Daria Kasatkina,Iga Swiatek,Iga Swiatek,0,0.1023680716753006,0,Iga Swiatek
+2026-1003-4,2026-02-09,Doha,Hard,QF,Elena Rybakina,Victoria Mboko,Victoria Mboko,0,0.7427906394004822,1,Elena Rybakina
+2026-1003-5,2026-02-09,Doha,Hard,QF,Jelena Ostapenko,Elisabetta Cocciaretto,Jelena Ostapenko,1,0.5108303427696228,1,Jelena Ostapenko
+2026-1003-6,2026-02-09,Doha,Hard,QF,Karolina Muchova,Anna Kalinskaya,Karolina Muchova,1,0.6546507477760315,1,Karolina Muchova
+2026-1003-7,2026-02-09,Doha,Hard,QF,Maria Sakkari,Iga Swiatek,Maria Sakkari,1,0.15828903019428253,0,Iga Swiatek
+2026-1003-2,2026-02-09,Doha,Hard,SF,Jelena Ostapenko,Victoria Mboko,Victoria Mboko,0,0.2885211408138275,0,Victoria Mboko
+2026-1003-3,2026-02-09,Doha,Hard,SF,Maria Sakkari,Karolina Muchova,Karolina Muchova,0,0.21787342429161072,0,Karolina Muchova
+2026-1003-1,2026-02-09,Doha,Hard,F,Karolina Muchova,Victoria Mboko,Karolina Muchova,1,0.467361718416214,0,Victoria Mboko
+2026-718-32,2026-02-16,Dubai,Hard,R64,Anastasia Pavlyuchenkova,Barbora Krejcikova,Barbora Krejcikova,0,0.4102318584918976,0,Barbora Krejcikova
+2026-718-33,2026-02-16,Dubai,Hard,R64,Dayana Yastremska,Janice Tjen,Janice Tjen,0,0.6568962335586548,1,Dayana Yastremska
+2026-718-34,2026-02-16,Dubai,Hard,R64,Liudmila Samsonova,Leylah Fernandez,Leylah Fernandez,0,0.543748140335083,1,Liudmila Samsonova
+2026-718-35,2026-02-16,Dubai,Hard,R64,Jaqueline Cristian,Petra Marcinko,Jaqueline Cristian,1,0.7412395477294922,1,Jaqueline Cristian
+2026-718-36,2026-02-16,Dubai,Hard,R64,Cristina Bucsa,Ella Seidel,Ella Seidel,0,0.6278997659683228,1,Cristina Bucsa
+2026-718-37,2026-02-16,Dubai,Hard,R64,Laura Siegemund,Daria Kasatkina,Daria Kasatkina,0,0.41174978017807007,0,Daria Kasatkina
+2026-718-38,2026-02-16,Dubai,Hard,R64,Rebecca Sramkova,Varvara Gracheva,Varvara Gracheva,0,0.4773930311203003,0,Varvara Gracheva
+2026-718-39,2026-02-16,Dubai,Hard,R64,Diana Shnaider,Maya Joint,Diana Shnaider,1,0.5648266077041626,1,Diana Shnaider
+2026-718-40,2026-02-16,Dubai,Hard,R64,Kamilla Rakhimova,Iva Jovic,Iva Jovic,0,0.3271412253379822,0,Iva Jovic
+2026-718-41,2026-02-16,Dubai,Hard,R64,Sofia Kenin,Clara Tauson,Clara Tauson,0,0.4202563166618347,0,Clara Tauson
+2026-718-42,2026-02-16,Dubai,Hard,R64,Magdalena Frech,Peyton Stearns,Peyton Stearns,0,0.5564219355583191,1,Magdalena Frech
+2026-718-43,2026-02-16,Dubai,Hard,R64,Magda Linette,Lulu Sun,Magda Linette,1,0.6394385099411011,1,Magda Linette
+2026-718-44,2026-02-16,Dubai,Hard,R64,Hailey Baptiste,Alexandra Eala,Alexandra Eala,0,0.5700473189353943,1,Hailey Baptiste
+2026-718-45,2026-02-16,Dubai,Hard,R64,Sorana Cirstea,Aliaksandra Sasnovich,Sorana Cirstea,1,0.6161020398139954,1,Sorana Cirstea
+2026-718-46,2026-02-16,Dubai,Hard,R64,Ann Li,Linda Noskova,Linda Noskova,0,0.3621218800544739,0,Linda Noskova
+2026-718-47,2026-02-16,Dubai,Hard,R64,Elena Gabriela Ruse,Emma Navarro,Emma Navarro,0,0.29193705320358276,0,Emma Navarro
+2026-718-48,2026-02-16,Dubai,Hard,R64,Elise Mertens,Marie Bouzkova,Elise Mertens,1,0.5912855863571167,1,Elise Mertens
+2026-718-49,2026-02-16,Dubai,Hard,R64,Jelena Ostapenko,Anna Kalinskaya,Anna Kalinskaya,0,0.4110319912433624,0,Anna Kalinskaya
+2026-718-50,2026-02-16,Dubai,Hard,R64,Paula Badosa,Katerina Siniakova,Paula Badosa,1,0.5935824513435364,1,Paula Badosa
+2026-718-51,2026-02-16,Dubai,Hard,R64,Zeynep Sonmez,Sara Bejlek,Sara Bejlek,0,0.35751575231552124,0,Sara Bejlek
+2026-718-52,2026-02-16,Dubai,Hard,R64,Belinda Bencic,Jessica Bouzas Maneiro,Belinda Bencic,1,0.7332262992858887,1,Belinda Bencic
+2026-718-53,2026-02-16,Dubai,Hard,R64,Moyuka Uchijima,Anastasia Zakharova,Anastasia Zakharova,0,0.5952495336532593,1,Moyuka Uchijima
+2026-718-54,2026-02-16,Dubai,Hard,R64,Emma Raducanu,Antonia Ruzic,Antonia Ruzic,0,0.7163474559783936,1,Emma Raducanu
+2026-718-55,2026-02-16,Dubai,Hard,R64,Tatjana Maria,Kimberly Birrell,Kimberly Birrell,0,0.3201616406440735,0,Kimberly Birrell
+2026-718-16,2026-02-16,Dubai,Hard,R32,Barbora Krejcikova,Amanda Anisimova,Amanda Anisimova,0,0.3016263246536255,0,Amanda Anisimova
+2026-718-17,2026-02-16,Dubai,Hard,R32,Leylah Fernandez,Janice Tjen,Janice Tjen,0,0.6339370012283325,1,Leylah Fernandez
+2026-718-18,2026-02-16,Dubai,Hard,R32,Jaqueline Cristian,Ella Seidel,Jaqueline Cristian,1,0.6627328395843506,1,Jaqueline Cristian
+2026-718-19,2026-02-16,Dubai,Hard,R32,Daria Kasatkina,Mirra Andreeva,Mirra Andreeva,0,0.34686723351478577,0,Mirra Andreeva
+2026-718-20,2026-02-16,Dubai,Hard,R32,Jessica Pegula,Varvara Gracheva,Jessica Pegula,1,0.7729935050010681,1,Jessica Pegula
+2026-718-21,2026-02-16,Dubai,Hard,R32,Diana Shnaider,Iva Jovic,Iva Jovic,0,0.6118301749229431,1,Diana Shnaider
+2026-718-22,2026-02-16,Dubai,Hard,R32,Peyton Stearns,Clara Tauson,Clara Tauson,0,0.3459562063217163,0,Clara Tauson
+2026-718-23,2026-02-16,Dubai,Hard,R32,Magda Linette,Ekaterina Alexandrova,Magda Linette,1,0.32117465138435364,0,Ekaterina Alexandrova
+2026-718-24,2026-02-16,Dubai,Hard,R32,Jasmine Paolini,Alexandra Eala,Alexandra Eala,0,0.7339128851890564,1,Jasmine Paolini
+2026-718-25,2026-02-16,Dubai,Hard,R32,Sorana Cirstea,Linda Noskova,Sorana Cirstea,1,0.44189000129699707,0,Linda Noskova
+2026-718-26,2026-02-16,Dubai,Hard,R32,Elise Mertens,Emma Navarro,Elise Mertens,1,0.5195409655570984,1,Elise Mertens
+2026-718-27,2026-02-16,Dubai,Hard,R32,Anna Kalinskaya,Coco Gauff,Coco Gauff,0,0.3421611189842224,0,Coco Gauff
+2026-718-28,2026-02-16,Dubai,Hard,R32,Elina Svitolina,Paula Badosa,Elina Svitolina,1,0.6099575757980347,1,Elina Svitolina
+2026-718-29,2026-02-16,Dubai,Hard,R32,Belinda Bencic,Sara Bejlek,Belinda Bencic,1,0.6928113102912903,1,Belinda Bencic
+2026-718-30,2026-02-16,Dubai,Hard,R32,Anastasia Zakharova,Antonia Ruzic,Antonia Ruzic,0,0.4501478672027588,0,Antonia Ruzic
+2026-718-31,2026-02-16,Dubai,Hard,R32,Kimberly Birrell,Elena Rybakina,Elena Rybakina,0,0.04672691226005554,0,Elena Rybakina
+2026-718-8,2026-02-16,Dubai,Hard,R16,Amanda Anisimova,Janice Tjen,Amanda Anisimova,1,0.7851063013076782,1,Amanda Anisimova
+2026-718-9,2026-02-16,Dubai,Hard,R16,Jaqueline Cristian,Mirra Andreeva,Mirra Andreeva,0,0.3227163553237915,0,Mirra Andreeva
+2026-718-10,2026-02-16,Dubai,Hard,R16,Jessica Pegula,Iva Jovic,Jessica Pegula,1,0.7458129525184631,1,Jessica Pegula
+2026-718-11,2026-02-16,Dubai,Hard,R16,Magda Linette,Clara Tauson,Clara Tauson,0,0.39525195956230164,0,Clara Tauson
+2026-718-12,2026-02-16,Dubai,Hard,R16,Sorana Cirstea,Alexandra Eala,Alexandra Eala,0,0.645442008972168,1,Sorana Cirstea
+2026-718-13,2026-02-16,Dubai,Hard,R16,Elise Mertens,Coco Gauff,Coco Gauff,0,0.22288863360881805,0,Coco Gauff
+2026-718-14,2026-02-16,Dubai,Hard,R16,Elina Svitolina,Belinda Bencic,Elina Svitolina,1,0.5427159070968628,1,Elina Svitolina
+2026-718-15,2026-02-16,Dubai,Hard,R16,Elena Rybakina,Antonia Ruzic,Antonia Ruzic,0,0.9139876365661621,1,Elena Rybakina
+2026-718-4,2026-02-16,Dubai,Hard,QF,Amanda Anisimova,Mirra Andreeva,Amanda Anisimova,1,0.589061439037323,1,Amanda Anisimova
+2026-718-5,2026-02-16,Dubai,Hard,QF,Jessica Pegula,Clara Tauson,Jessica Pegula,1,0.7212178707122803,1,Jessica Pegula
+2026-718-6,2026-02-16,Dubai,Hard,QF,Coco Gauff,Alexandra Eala,Coco Gauff,1,0.8051024675369263,1,Coco Gauff
+2026-718-7,2026-02-16,Dubai,Hard,QF,Elina Svitolina,Antonia Ruzic,Elina Svitolina,1,0.7936860918998718,1,Elina Svitolina
+2026-718-2,2026-02-16,Dubai,Hard,SF,Jessica Pegula,Amanda Anisimova,Jessica Pegula,1,0.48085644841194153,0,Amanda Anisimova
+2026-718-3,2026-02-16,Dubai,Hard,SF,Elina Svitolina,Coco Gauff,Elina Svitolina,1,0.3628949522972107,0,Coco Gauff
+2026-718-1,2026-02-16,Dubai,Hard,F,Jessica Pegula,Elina Svitolina,Jessica Pegula,1,0.559414267539978,1,Jessica Pegula
+2026-609-64,2026-03-06,Indian Wells,Hard,R128,Anhelina Kalinina,Clara Burel,Anhelina Kalinina,1,0.5944970846176147,1,Anhelina Kalinina
+2026-609-65,2026-03-06,Indian Wells,Hard,R128,Sara Sorribes Tormo,Olga Danilovic,Olga Danilovic,0,0.45751675963401794,0,Olga Danilovic
+2026-609-67,2026-03-06,Indian Wells,Hard,R128,Lucia Bronzetti,Miriam Bulgaru,Miriam Bulgaru,0,0.729015052318573,1,Lucia Bronzetti
+2026-609-68,2026-03-06,Indian Wells,Hard,R128,Nao Hibino,Peyton Stearns,Peyton Stearns,0,0.2577395439147949,0,Peyton Stearns
+2026-609-69,2026-03-06,Indian Wells,Hard,R128,Katerina Siniakova,Sofia Kenin,Katerina Siniakova,1,0.5403034687042236,1,Katerina Siniakova
+2026-609-70,2026-03-06,Indian Wells,Hard,R128,Renata Zarazua,Marta Kostyuk,Marta Kostyuk,0,0.17739364504814148,0,Marta Kostyuk
+2026-609-71,2026-03-06,Indian Wells,Hard,R128,Petra Kvitova,Nadia Podoroska,Petra Kvitova,1,0.6839110255241394,1,Petra Kvitova
+2026-609-72,2026-03-06,Indian Wells,Hard,R128,Laura Siegemund,Petra Marcinko,Laura Siegemund,1,0.6735766530036926,1,Laura Siegemund
+2026-609-73,2026-03-06,Indian Wells,Hard,R128,Magda Linette,Ashlyn Krueger,Ashlyn Krueger,0,0.600924015045166,1,Magda Linette
+2026-609-74,2026-03-06,Indian Wells,Hard,R128,Tamara Korpatsch,Whitney Osuigwe,Whitney Osuigwe,0,0.6054447889328003,1,Tamara Korpatsch
+2026-609-75,2026-03-06,Indian Wells,Hard,R128,Mananchaya Tararudee,Sonay Kartal,Sonay Kartal,0,0.22042730450630188,0,Sonay Kartal
+2026-609-76,2026-03-06,Indian Wells,Hard,R128,Venus Williams,Diane Parry,Diane Parry,0,0.6075486540794373,1,Venus Williams
+2026-609-77,2026-03-06,Indian Wells,Hard,R128,Whitney Hunter,Magdalena Frech,Whitney Hunter,1,0.3646458089351654,0,Magdalena Frech
+2026-609-78,2026-03-06,Indian Wells,Hard,R128,Bernarda Pera,Mirjam Bjorklund,Bernarda Pera,1,0.6810004711151123,1,Bernarda Pera
+2026-609-79,2026-03-06,Indian Wells,Hard,R128,Rebecca Sramkova,Katie Volynets,Katie Volynets,0,0.6042648553848267,1,Rebecca Sramkova
+2026-609-81,2026-03-06,Indian Wells,Hard,R128,Anastasia Potapova,Marina Stakusic,Anastasia Potapova,1,0.7197993397712708,1,Anastasia Potapova
+2026-609-82,2026-03-06,Indian Wells,Hard,R128,Ajla Tomljanovic,Elena Gabriela Ruse,Ajla Tomljanovic,1,0.519213080406189,1,Ajla Tomljanovic
+2026-609-83,2026-03-06,Indian Wells,Hard,R128,Yulia Putintseva,Paula Badosa,Yulia Putintseva,1,0.1910075843334198,0,Paula Badosa
+2026-609-85,2026-03-06,Indian Wells,Hard,R128,Beatriz Haddad Maia,Jessica Bouzas Maneiro,Jessica Bouzas Maneiro,0,0.5000985860824585,1,Beatriz Haddad Maia
+2026-609-86,2026-03-06,Indian Wells,Hard,R128,Sorana Cirstea,Tatjana Maria,Sorana Cirstea,1,0.8299586772918701,1,Sorana Cirstea
+2026-609-87,2026-03-06,Indian Wells,Hard,R128,Shuai Zhang,Dayana Yastremska,Dayana Yastremska,0,0.3637427091598511,0,Dayana Yastremska
+2026-609-88,2026-03-06,Indian Wells,Hard,R128,Bianca Andreescu,Kamilla Rakhimova,Kamilla Rakhimova,0,0.5741521120071411,1,Bianca Andreescu
+2026-609-89,2026-03-06,Indian Wells,Hard,R128,Dalma Galfi,Anna Blinkova,Anna Blinkova,0,0.3763042688369751,0,Anna Blinkova
+2026-609-90,2026-03-06,Indian Wells,Hard,R128,Jule Niemeier,Anastasia Zakharova,Anastasia Zakharova,0,0.4324623644351959,0,Anastasia Zakharova
+2026-609-91,2026-03-06,Indian Wells,Hard,R128,Zeynep Sonmez,Robin Kessler,Zeynep Sonmez,1,0.2787712514400482,0,Robin Kessler
+2026-609-92,2026-03-06,Indian Wells,Hard,R128,Kimberly Birrell,Yuki Naito,Yuki Naito,0,0.7182952761650085,1,Kimberly Birrell
+2026-609-93,2026-03-06,Indian Wells,Hard,R128,Catherine McNally,Vicky Jimenez Kasintseva,Vicky Jimenez Kasintseva,0,0.5366315245628357,1,Catherine McNally
+2026-609-94,2026-03-06,Indian Wells,Hard,R128,Sloane Stephens,Camila Osorio,Camila Osorio,0,0.37032121419906616,0,Camila Osorio
+2026-609-95,2026-03-06,Indian Wells,Hard,R128,Jaqueline Cristian,Suzan Lamens,Jaqueline Cristian,1,0.6919309496879578,1,Jaqueline Cristian
+2026-609-96,2026-03-06,Indian Wells,Hard,R128,Alycia Parks,Moyuka Sakatsume,Moyuka Sakatsume,0,0.633865237236023,1,Alycia Parks
+2026-609-34,2026-03-06,Indian Wells,Hard,R64,Anhelina Kalinina,Qinwen Zheng,Qinwen Zheng,0,0.14393091201782227,0,Qinwen Zheng
+2026-609-35,2026-03-06,Indian Wells,Hard,R64,Elizabeth Day,Iga Swiatek,Iga Swiatek,0,0.059942372143268585,0,Iga Swiatek
+2026-609-36,2026-03-06,Indian Wells,Hard,R64,Maria Sakkari,Olga Danilovic,Maria Sakkari,1,0.6369134187698364,1,Maria Sakkari
+2026-609-37,2026-03-06,Indian Wells,Hard,R64,Laura Siegemund,Elina Svitolina,Elina Svitolina,0,0.14250710606575012,0,Elina Svitolina
+2026-609-38,2026-03-06,Indian Wells,Hard,R64,Liudmila Samsonova,Leylah Fernandez,Leylah Fernandez,0,0.44671985507011414,0,Leylah Fernandez
+2026-609-39,2026-03-06,Indian Wells,Hard,R64,Katerina Siniakova,Victoria Kenin,Katerina Siniakova,1,0.5439247488975525,1,Katerina Siniakova
+2026-609-40,2026-03-06,Indian Wells,Hard,R64,Elena Rybakina,Mirra Andreeva,Elena Rybakina,1,0.6809847354888916,1,Elena Rybakina
+2026-609-41,2026-03-06,Indian Wells,Hard,R64,Whitney Osuigwe,Marta Kostyuk,Marta Kostyuk,0,0.07473590224981308,0,Marta Kostyuk
+2026-609-42,2026-03-06,Indian Wells,Hard,R64,Emma Navarro,Sonay Kartal,Sonay Kartal,0,0.6366084218025208,1,Emma Navarro
+2026-609-43,2026-03-06,Indian Wells,Hard,R64,Madison Keys,Diane Parry,Madison Keys,1,0.7428277730941772,1,Madison Keys
+2026-609-44,2026-03-06,Indian Wells,Hard,R64,Belinda Bencic,Whitney Hunter,Belinda Bencic,1,0.8344672322273254,1,Belinda Bencic
+2026-609-45,2026-03-06,Indian Wells,Hard,R64,Elise Mertens,Bernarda Pera,Elise Mertens,1,0.71537846326828,1,Elise Mertens
+2026-609-46,2026-03-06,Indian Wells,Hard,R64,Jelena Ostapenko,Katie Volynets,Jelena Ostapenko,1,0.7007488012313843,1,Jelena Ostapenko
+2026-609-47,2026-03-06,Indian Wells,Hard,R64,Jessica Pegula,Donna Vekic,Jessica Pegula,1,0.857445240020752,1,Jessica Pegula
+2026-609-48,2026-03-06,Indian Wells,Hard,R64,Jasmine Paolini,Anastasia Potapova,Jasmine Paolini,1,0.6608384251594543,1,Jasmine Paolini
+2026-609-49,2026-03-06,Indian Wells,Hard,R64,Ajla Tomljanovic,Xiyu Wang,Ajla Tomljanovic,1,0.6169487833976746,1,Ajla Tomljanovic
+2026-609-50,2026-03-06,Indian Wells,Hard,R64,Yulia Putintseva,Clara Tauson,Clara Tauson,0,0.2994733452796936,0,Clara Tauson
+2026-609-52,2026-03-06,Indian Wells,Hard,R64,Linda Noskova,Jessica Bouzas Maneiro,Linda Noskova,1,0.7557451128959656,1,Linda Noskova
+2026-609-53,2026-03-06,Indian Wells,Hard,R64,Sorana Cirstea,Karolina Muchova,Karolina Muchova,0,0.238369882106781,0,Karolina Muchova
+2026-609-54,2026-03-06,Indian Wells,Hard,R64,Dayana Yastremska,Alex Eala,Alex Eala,0,0.5497621297836304,1,Dayana Yastremska
+2026-609-55,2026-03-06,Indian Wells,Hard,R64,Kamilla Rakhimova,Coco Gauff,Coco Gauff,0,0.0724475234746933,0,Coco Gauff
+2026-609-56,2026-03-06,Indian Wells,Hard,R64,Anna Blinkova,Amanda Anisimova,Amanda Anisimova,0,0.11016692966222763,0,Amanda Anisimova
+2026-609-57,2026-03-06,Indian Wells,Hard,R64,Anastasia Zakharova,Emma Raducanu,Emma Raducanu,0,0.2941664457321167,0,Emma Raducanu
+2026-609-58,2026-03-06,Indian Wells,Hard,R64,Anna Kalinskaya,Zeynep Sonmez,Anna Kalinskaya,1,0.7791141271591187,1,Anna Kalinskaya
+2026-609-59,2026-03-06,Indian Wells,Hard,R64,Yuki Naito,Victoria Mboko,Victoria Mboko,0,0.06360803544521332,0,Victoria Mboko
+2026-609-60,2026-03-06,Indian Wells,Hard,R64,Naomi Osaka,Mirra Andreeva,Naomi Osaka,1,0.41980117559432983,0,Mirra Andreeva
+2026-609-61,2026-03-06,Indian Wells,Hard,R64,Camila Osorio,Vicky Jimenez Kasintseva,Camila Osorio,1,0.6511772274971008,1,Camila Osorio
+2026-609-62,2026-03-06,Indian Wells,Hard,R64,Elise Mertens,Jaqueline Cristian,Jaqueline Cristian,0,0.6259329915046692,1,Elise Mertens
+2026-609-63,2026-03-06,Indian Wells,Hard,R64,Aryna Sabalenka,Moyuka Sakatsume,Aryna Sabalenka,1,0.9428817629814148,1,Aryna Sabalenka
+2026-609-18,2026-03-06,Indian Wells,Hard,R32,Maria Sakkari,Iga Swiatek,Iga Swiatek,0,0.21487367153167725,0,Iga Swiatek
+2026-609-19,2026-03-06,Indian Wells,Hard,R32,Karolina Muchova,Miriam Bulgaru,Karolina Muchova,1,0.9358376264572144,1,Karolina Muchova
+2026-609-20,2026-03-06,Indian Wells,Hard,R32,Elina Svitolina,Mitchell Krueger,Elina Svitolina,1,0.8257463574409485,1,Elina Svitolina
+2026-609-21,2026-03-06,Indian Wells,Hard,R32,Katerina Siniakova,Leylah Fernandez,Katerina Siniakova,1,0.42161324620246887,0,Leylah Fernandez
+2026-609-22,2026-03-06,Indian Wells,Hard,R32,Elena Rybakina,Marta Kostyuk,Elena Rybakina,1,0.6979748606681824,1,Elena Rybakina
+2026-609-23,2026-03-06,Indian Wells,Hard,R32,Madison Keys,Sonay Kartal,Madison Keys,1,0.6976120471954346,1,Madison Keys
+2026-609-24,2026-03-06,Indian Wells,Hard,R32,Belinda Bencic,Elise Mertens,Belinda Bencic,1,0.6101716160774231,1,Belinda Bencic
+2026-609-25,2026-03-06,Indian Wells,Hard,R32,Jessica Pegula,Jelena Ostapenko,Jessica Pegula,1,0.7610752582550049,1,Jessica Pegula
+2026-609-26,2026-03-06,Indian Wells,Hard,R32,Ajla Tomljanovic,Jasmine Paolini,Jasmine Paolini,0,0.18130290508270264,0,Jasmine Paolini
+2026-609-28,2026-03-06,Indian Wells,Hard,R32,Karolina Muchova,Linda Noskova,Linda Noskova,0,0.6821966767311096,1,Karolina Muchova
+2026-609-29,2026-03-06,Indian Wells,Hard,R32,Coco Gauff,Alex Eala,Coco Gauff,1,0.826900839805603,1,Coco Gauff
+2026-609-30,2026-03-06,Indian Wells,Hard,R32,Amanda Anisimova,Emma Raducanu,Amanda Anisimova,1,0.7258716225624084,1,Amanda Anisimova
+2026-609-31,2026-03-06,Indian Wells,Hard,R32,Anna Kalinskaya,Victoria Mboko,Victoria Mboko,0,0.36460280418395996,0,Victoria Mboko
+2026-609-32,2026-03-06,Indian Wells,Hard,R32,Naomi Osaka,Camila Osorio,Naomi Osaka,1,0.6966763138771057,1,Naomi Osaka
+2026-609-33,2026-03-06,Indian Wells,Hard,R32,Jaqueline Cristian,Aryna Sabalenka,Aryna Sabalenka,0,0.06882990896701813,0,Aryna Sabalenka
+2026-609-9,2026-03-06,Indian Wells,Hard,R16,Iga Swiatek,Qinwen Zheng,Iga Swiatek,1,0.691900372505188,1,Iga Swiatek
+2026-609-10,2026-03-06,Indian Wells,Hard,R16,Elina Svitolina,Karolina Muchova,Elina Svitolina,1,0.520420253276825,1,Elina Svitolina
+2026-609-11,2026-03-06,Indian Wells,Hard,R16,Katerina Siniakova,Elena Rybakina,Elena Rybakina,0,0.15431199967861176,0,Elena Rybakina
+2026-609-12,2026-03-06,Indian Wells,Hard,R16,Madison Keys,Sonay Kartal,Sonay Kartal,0,0.7250486016273499,1,Madison Keys
+2026-609-13,2026-03-06,Indian Wells,Hard,R16,Jessica Pegula,Belinda Bencic,Jessica Pegula,1,0.5971403121948242,1,Jessica Pegula
+2026-609-15,2026-03-06,Indian Wells,Hard,R16,Coco Gauff,Linda Noskova,Linda Noskova,0,0.674470841884613,1,Coco Gauff
+2026-609-16,2026-03-06,Indian Wells,Hard,R16,Amanda Anisimova,Victoria Mboko,Victoria Mboko,0,0.5595496892929077,1,Amanda Anisimova
+2026-609-17,2026-03-06,Indian Wells,Hard,R16,Naomi Osaka,Aryna Sabalenka,Aryna Sabalenka,0,0.16407740116119385,0,Aryna Sabalenka
+2026-609-1,2026-03-06,Indian Wells,Hard,QF,Elina Svitolina,Iga Swiatek,Elina Svitolina,1,0.38831913471221924,0,Iga Swiatek
+2026-609-2,2026-03-06,Indian Wells,Hard,QF,Jessica Pegula,Elena Rybakina,Elena Rybakina,0,0.5637880563735962,1,Jessica Pegula
+2026-609-6,2026-03-06,Indian Wells,Hard,QF,Jessica Pegula,Sonay Kartal,Jessica Pegula,1,0.8687607049942017,1,Jessica Pegula
+2026-609-8,2026-03-06,Indian Wells,Hard,QF,Aryna Sabalenka,Victoria Mboko,Aryna Sabalenka,1,0.6530515551567078,1,Aryna Sabalenka
+2026-609-4,2026-03-06,Indian Wells,Hard,SF,Elina Svitolina,Elena Rybakina,Elena Rybakina,0,0.39696329832077026,0,Elena Rybakina
+2026-609-5,2026-03-06,Indian Wells,Hard,SF,Aryna Sabalenka,Linda Noskova,Aryna Sabalenka,1,0.7540172934532166,1,Aryna Sabalenka
+2026-609-3,2026-03-06,Indian Wells,Hard,F,Aryna Sabalenka,Elena Rybakina,Aryna Sabalenka,1,0.5347310304641724,1,Aryna Sabalenka

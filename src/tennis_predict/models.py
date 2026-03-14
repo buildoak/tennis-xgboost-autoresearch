@@ -24,7 +24,7 @@ from tennis_predict.config import (
     META_COLUMNS,
     TARGET_COLUMN,
 )
-from tennis_predict.data import event_slice
+from tennis_predict.data import date_slice, event_slice
 
 
 def build_xgboost_classifier(random_state: int) -> Any:
@@ -116,15 +116,35 @@ def split_frame(
     cutoff_date: str,
     test_event: str,
     test_year: int,
+    test_mode: str = "event",
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Split features into train (before cutoff) and test (specific event)."""
+    """Split features into train (before cutoff) and test.
+
+    Args:
+        features: full feature DataFrame.
+        cutoff_date: date string (e.g. '2025-12-31'). Train = matches on or before this date.
+        test_event: tournament name for event-based test mode.
+        test_year: year for event-based test mode.
+        test_mode: 'date' = all matches after cutoff; 'event' = single tournament.
+
+    Returns:
+        (train, test) DataFrames.
+    """
     cutoff = pd.Timestamp(cutoff_date)
     train = features.loc[features["match_date"] <= cutoff].copy()
-    test = event_slice(features, test_event, test_year)
+
+    if test_mode == "date":
+        test = date_slice(features, cutoff_date)
+    else:
+        test = event_slice(features, test_event, test_year)
+
     if train.empty:
         raise ValueError("Training split is empty. Check the cutoff date.")
     if test.empty:
-        raise ValueError("Test split is empty. Check the event name and year.")
+        raise ValueError(
+            f"Test split is empty. mode={test_mode}, cutoff={cutoff_date}, "
+            f"event={test_event}, year={test_year}"
+        )
     return train, test
 
 
@@ -181,9 +201,11 @@ def markdown_report(
     summary: dict[str, Any],
     scores: dict[str, float],
     feature_importances: pd.DataFrame | None,
+    per_tournament: pd.DataFrame | None = None,
 ) -> str:
     """Generate a markdown report for a training run."""
     tour = summary["tour"].upper()
+    test_mode = summary.get("test_mode", "event")
     lines = [
         f"# {tour} XGBoost Report",
         "",
@@ -191,15 +213,29 @@ def markdown_report(
         f"- train rows: `{summary['train_rows']}`",
         f"- test rows: `{summary['test_rows']}`",
         f"- cutoff date: `{summary['cutoff_date']}`",
-        f"- test event: `{summary['test_event']}` ({summary['test_year']})",
+        f"- test mode: `{test_mode}`",
+    ]
+    if test_mode == "event":
+        lines.append(f"- test event: `{summary['test_event']}` ({summary['test_year']})")
+    else:
+        lines.append(f"- test set: all matches after cutoff ({summary.get('test_tournaments', 'N/A')} tournaments)")
+    lines.extend([
         "",
         "## Metrics",
         "",
         f"| metric | value |",
         f"| --- | --- |",
-    ]
+    ])
     for metric, value in scores.items():
         lines.append(f"| {metric} | {value:.4f} |")
+
+    if per_tournament is not None and not per_tournament.empty:
+        lines.extend([
+            "",
+            "## Per-Tournament Breakdown",
+            "",
+            dataframe_to_markdown(per_tournament),
+        ])
 
     if feature_importances is not None and not feature_importances.empty:
         lines.extend([
@@ -211,6 +247,23 @@ def markdown_report(
     return "\n".join(lines)
 
 
+def per_tournament_accuracy(
+    predictions_frame: pd.DataFrame,
+) -> pd.DataFrame:
+    """Compute accuracy breakdown by tournament."""
+    if "tourney_name" not in predictions_frame.columns:
+        return pd.DataFrame()
+    grouped = predictions_frame.groupby("tourney_name").apply(
+        lambda g: pd.Series({
+            "matches": len(g),
+            "correct": int((g["label"] == g["predicted_label"]).sum()),
+            "accuracy": float((g["label"] == g["predicted_label"]).mean()),
+        }),
+        include_groups=False,
+    ).reset_index()
+    return grouped.sort_values("matches", ascending=False).reset_index(drop=True)
+
+
 def train_and_report(
     features: pd.DataFrame,
     models_dir: Path,
@@ -218,6 +271,7 @@ def train_and_report(
     cutoff_date: str,
     test_event: str,
     test_year: int,
+    test_mode: str = "event",
 ) -> dict[str, Any]:
     """Train XGBoost, evaluate, save model + metrics + report.
 
@@ -228,6 +282,7 @@ def train_and_report(
         cutoff_date=cutoff_date,
         test_event=test_event,
         test_year=test_year,
+        test_mode=test_mode,
     )
     feat_cols = feature_columns(train)
     x_train = train[feat_cols]
@@ -263,21 +318,34 @@ def train_and_report(
     )
     prediction_frame.to_csv(models_dir / "predictions.csv", index=False)
 
+    # Per-tournament breakdown
+    tourney_breakdown = per_tournament_accuracy(prediction_frame)
+    if not tourney_breakdown.empty:
+        tourney_breakdown.to_csv(models_dir / "per_tournament.csv", index=False)
+
     # Summary
+    test_tournaments = int(test["tourney_name"].nunique()) if "tourney_name" in test.columns else 0
     summary = {
         "tour": tour,
         "cutoff_date": cutoff_date,
         "test_event": test_event,
         "test_year": test_year,
+        "test_mode": test_mode,
         "train_rows": int(len(train)),
         "test_rows": int(len(test)),
+        "test_tournaments": test_tournaments,
     }
     metrics_output = {"summary": summary, "scores": scores}
     (models_dir / "metrics.json").write_text(
         json.dumps(metrics_output, indent=2), encoding="utf-8"
     )
     (models_dir / "report.md").write_text(
-        markdown_report(summary, scores, importances), encoding="utf-8"
+        markdown_report(summary, scores, importances, tourney_breakdown), encoding="utf-8"
     )
 
-    return {"summary": summary, "scores": scores, "feature_importances": importances}
+    return {
+        "summary": summary,
+        "scores": scores,
+        "feature_importances": importances,
+        "per_tournament": tourney_breakdown,
+    }
