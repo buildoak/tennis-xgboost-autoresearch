@@ -22,7 +22,7 @@ CIRCUIT_BREAKER=10
 # --- Agent dispatch configuration ---
 AGENT_MUX="${AGENT_MUX:-/Users/otonashi/.bun/bin/agent-mux}"
 ENGINE="codex"
-MODEL="gpt-5.4-xhigh"
+MODEL="gpt-5.4"
 EFFORT="xhigh"
 SANDBOX="workspace-write"
 
