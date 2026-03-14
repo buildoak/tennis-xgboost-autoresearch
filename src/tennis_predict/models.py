@@ -74,6 +74,20 @@ ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ..
 }
 
 
+ATP_RELIABILITY_BASES: tuple[str, ...] = (
+    "career_matches",
+    "surface_matches",
+    "season_matches",
+    "season_surface_matches",
+    "tourney_matches",
+    "matches_last_14_days",
+    "matches_last_30_days",
+    "days_since_last_match",
+    "days_since_last_surface_match",
+    "days_since_last_tourney_match",
+)
+
+
 FEATURE_PREFIX_EXCLUSIONS_BY_TOUR: dict[str, tuple[str, ...]] = {
     # Entry-status flags helped the WTA slice but added noise on ATP.
     "atp": ("entry_",),
@@ -373,6 +387,29 @@ def build_xgboost_classifier(
         tree_method="hist",
         **params,
     )
+
+
+def augment_derived_features(
+    frame: pd.DataFrame,
+    tour: str | None = None,
+) -> pd.DataFrame:
+    """Add lightweight derived features that proved tour-specific on validation."""
+    if (tour or "").lower() != "atp":
+        return frame.copy()
+
+    augmented = frame.copy()
+    for base in ATP_RELIABILITY_BASES:
+        diff_col = f"{base}_diff"
+        sum_col = f"{base}_sum"
+        if diff_col not in augmented.columns or sum_col not in augmented.columns:
+            continue
+        abs_diff = augmented[diff_col].abs()
+        sum_abs = augmented[sum_col].abs()
+        prefix = f"reliability_{base}"
+        augmented[f"{prefix}_min"] = (augmented[sum_col] - abs_diff) / 2.0
+        augmented[f"{prefix}_max"] = (augmented[sum_col] + abs_diff) / 2.0
+        augmented[f"{prefix}_imbalance"] = abs_diff / (sum_abs + 1.0)
+    return augmented
 
 
 def feature_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
@@ -682,8 +719,9 @@ def train_and_report(
 
     Returns dict with summary, scores, and feature_importances.
     """
+    augmented_features = augment_derived_features(features, tour=tour)
     train, test = split_frame(
-        features,
+        augmented_features,
         cutoff_date=cutoff_date,
         test_event=test_event,
         test_year=test_year,
@@ -697,7 +735,7 @@ def train_and_report(
 
     models_dir.mkdir(parents=True, exist_ok=True)
 
-    model = build_model(features, tour=tour)
+    model = build_model(augmented_features, tour=tour)
     scores = evaluate_model(model, x_train, y_train, x_test, y_test)
 
     # Save model
