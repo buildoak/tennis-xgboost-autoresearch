@@ -404,6 +404,39 @@ def build_xgboost_classifier(
     )
 
 
+def recover_player_feature_values(
+    frame: pd.DataFrame,
+    base: str,
+) -> tuple[pd.Series, pd.Series] | tuple[None, None]:
+    """Recover player-A/B values from the stored diff/sum representation."""
+    diff_col = f"{base}_diff"
+    sum_col = f"{base}_sum"
+    if diff_col not in frame.columns or sum_col not in frame.columns:
+        return None, None
+    diff = frame[diff_col].astype(float)
+    summed = frame[sum_col].astype(float)
+    return (summed + diff) / 2.0, (summed - diff) / 2.0
+
+
+def activity_weight(
+    days_since_last_match: pd.Series,
+    matches_last_30_days: pd.Series,
+    matches_last_14_days: pd.Series,
+) -> pd.Series:
+    """Estimate how trustworthy a player's rating is after recent inactivity."""
+    days = days_since_last_match.fillna(365.0).clip(lower=0.0)
+    matches_30 = matches_last_30_days.fillna(0.0).clip(lower=0.0)
+    matches_14 = matches_last_14_days.fillna(0.0).clip(lower=0.0)
+
+    rest_component = 1.0 / (1.0 + np.maximum(days - 35.0, 0.0) / 90.0)
+    recent_component = (
+        0.6
+        + 0.25 * (matches_30 / (matches_30 + 2.0))
+        + 0.15 * (matches_14 / (matches_14 + 1.0))
+    )
+    return rest_component * recent_component
+
+
 def augment_derived_features(
     frame: pd.DataFrame,
     tour: str | None = None,
@@ -424,6 +457,84 @@ def augment_derived_features(
         augmented[f"{prefix}_min"] = (augmented[sum_col] - abs_diff) / 2.0
         augmented[f"{prefix}_max"] = (augmented[sum_col] + abs_diff) / 2.0
         augmented[f"{prefix}_imbalance"] = abs_diff / (sum_abs + 1.0)
+
+    # ATP improved materially when strong pre-injury ratings were discounted for
+    # players returning from longer layoffs or sparse recent schedules.
+    elo_a, elo_b = recover_player_feature_values(augmented, "elo")
+    surface_elo_a, surface_elo_b = recover_player_feature_values(
+        augmented, "surface_elo_shrunk"
+    )
+    days_a, days_b = recover_player_feature_values(augmented, "days_since_last_match")
+    surface_days_a, surface_days_b = recover_player_feature_values(
+        augmented, "days_since_last_surface_match"
+    )
+    matches_30_a, matches_30_b = recover_player_feature_values(
+        augmented, "matches_last_30_days"
+    )
+    matches_14_a, matches_14_b = recover_player_feature_values(
+        augmented, "matches_last_14_days"
+    )
+    if all(
+        series is not None
+        for series in (
+            elo_a,
+            elo_b,
+            surface_elo_a,
+            surface_elo_b,
+            days_a,
+            days_b,
+            surface_days_a,
+            surface_days_b,
+            matches_30_a,
+            matches_30_b,
+            matches_14_a,
+            matches_14_b,
+        )
+    ):
+        overall_weight_a = activity_weight(days_a, matches_30_a, matches_14_a)
+        overall_weight_b = activity_weight(days_b, matches_30_b, matches_14_b)
+        surface_weight_a = activity_weight(
+            surface_days_a, matches_30_a, matches_14_a
+        )
+        surface_weight_b = activity_weight(
+            surface_days_b, matches_30_b, matches_14_b
+        )
+
+        active_elo_a = 1500.0 + (elo_a - 1500.0) * overall_weight_a
+        active_elo_b = 1500.0 + (elo_b - 1500.0) * overall_weight_b
+        active_surface_elo_a = (
+            1500.0 + (surface_elo_a - 1500.0) * surface_weight_a
+        )
+        active_surface_elo_b = (
+            1500.0 + (surface_elo_b - 1500.0) * surface_weight_b
+        )
+
+        augmented["active_elo_diff"] = active_elo_a - active_elo_b
+        augmented["active_elo_sum"] = active_elo_a + active_elo_b
+        augmented["active_surface_elo_diff"] = (
+            active_surface_elo_a - active_surface_elo_b
+        )
+        augmented["active_surface_elo_sum"] = (
+            active_surface_elo_a + active_surface_elo_b
+        )
+
+        layoff_a = ((days_a > 60.0) & (matches_30_a < 1.0)).astype(float)
+        layoff_b = ((days_b > 60.0) & (matches_30_b < 1.0)).astype(float)
+        surface_layoff_a = (
+            (surface_days_a > 90.0) & (matches_30_a < 2.0)
+        ).astype(float)
+        surface_layoff_b = (
+            (surface_days_b > 90.0) & (matches_30_b < 2.0)
+        ).astype(float)
+
+        augmented["layoff_flag_diff"] = layoff_a - layoff_b
+        augmented["layoff_flag_sum"] = layoff_a + layoff_b
+        augmented["surface_layoff_flag_diff"] = (
+            surface_layoff_a - surface_layoff_b
+        )
+        augmented["surface_layoff_flag_sum"] = (
+            surface_layoff_a + surface_layoff_b
+        )
     return augmented
 
 
