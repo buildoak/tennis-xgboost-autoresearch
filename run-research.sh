@@ -3,11 +3,10 @@
 # Auto-Research Loop: Tennis XGBoost Prediction Pipeline
 # =============================================================================
 #
-# Karpathy-style auto-research loop. Dispatches a Codex agent for each
-# iteration, runs gate.sh to verify, commits on improvement, rolls back on
-# degradation.
+# Karpathy-style auto-research loop. Agent reads program.md, forms its own
+# hypotheses, implements changes. Gate verifies. Ratchet commits winners.
 #
-# Usage: bash run-research.sh
+# Usage: bash run-research.sh [max_iters]
 # =============================================================================
 
 set -euo pipefail
@@ -26,7 +25,7 @@ MODEL="gpt-5.4"
 EFFORT="xhigh"
 SANDBOX="workspace-write"
 
-echo "=== Auto-Research Loop ==="
+echo "=== Auto-Research Loop (v2 — canonical Karpathy) ==="
 echo "Max iterations: $MAX_ITERS"
 echo "Engine: $ENGINE / $MODEL / $EFFORT"
 echo "Repo: $SCRIPT_DIR"
@@ -39,8 +38,6 @@ BASELINE_VALUE=$(echo "$BASELINE" | grep "COMBINED_ROC_AUC=" | sed 's/COMBINED_R
 echo "Baseline: COMBINED_ROC_AUC=$BASELINE_VALUE"
 BEST=$BASELINE_VALUE
 
-# --- Read program and log once (they change between iterations) ---
-
 for i in $(seq 1 "$MAX_ITERS"); do
     echo ""
     echo "=========================================="
@@ -50,61 +47,45 @@ for i in $(seq 1 "$MAX_ITERS"); do
     # Snapshot current state for rollback
     SNAPSHOT_SHA=$(git rev-parse HEAD)
 
-    # Read current program and research log for the agent prompt
+    # Read program spec and research log fresh each iteration
     PROGRAM=$(cat program.md)
     RESEARCH_LOG=$(cat RESEARCH_LOG.md)
 
-    # Determine which phase and iteration plan entry applies
-    # Phase A: 1-10, Phase B: 11-20, Phase C: 21-30, Phase D: 31-40, Phase E: 41-50
-    if   [[ $i -le 10 ]]; then PHASE="A (ELO System Tuning)"
-    elif [[ $i -le 20 ]]; then PHASE="B (Feature Engineering)"
-    elif [[ $i -le 30 ]]; then PHASE="C (Model Architecture & Hyperparameters)"
-    elif [[ $i -le 40 ]]; then PHASE="D (Advanced Features & Signals)"
-    else                       PHASE="E (Refinement & Ensembling)"
-    fi
-
-    # --- Construct agent prompt ---
+    # --- Construct exploratory agent prompt ---
     AGENT_PROMPT=$(cat <<PROMPT_EOF
-You are a tennis prediction ML researcher running iteration $i of a 50-iteration auto-research campaign.
+You are an ML researcher optimizing a tennis match prediction pipeline.
 
-## Current Phase: $PHASE
+## Objective
+Maximize COMBINED_ROC_AUC (average of ATP and WTA ROC-AUC on 2026 validation).
+Current best: $BEST. Baseline: $BASELINE_VALUE. This is iteration $i of $MAX_ITERS.
 
-## Current Best: COMBINED_ROC_AUC=$BEST (baseline was $BASELINE_VALUE)
+## How to work
+1. Read program.md (included below) — it defines what you can change, what's off limits, and dead ends to avoid.
+2. Read RESEARCH_LOG.md (included below) — it shows what was tried before and what worked. Learn from it. Don't repeat failures. Build on successes.
+3. Read the source files you plan to modify. Understand what's there before changing anything.
+4. Form your own hypothesis about what will improve ROC-AUC. You decide what to try.
+5. Implement your change. Be bold — structural changes often beat parameter tweaks.
+6. Run \`pytest\` to verify tests pass.
+7. Do NOT modify immutable files: data.py, cli.py, gate.sh, run-research.sh, RESEARCH_LOG.md, data/raw/**, data/validation/**, tests/**
 
-## Your Task
-
-1. Read the program.md section for iteration $i to understand what change to make
-2. Read the RESEARCH_LOG.md to see what has been tried and what worked
-3. Read the relevant mutable source files (see program.md Section 3 for which files you can modify)
-4. Implement the change described for iteration $i (or adapt based on research log learnings)
-5. Run \`pytest\` to verify tests pass after your modification
-6. Do NOT modify any immutable files (data.py, cli.py, gate.sh, run-research.sh, RESEARCH_LOG.md, data/raw/**, data/validation/**, tests/**)
-
-## Key Constraints
-- The gate measures COMBINED_ROC_AUC = (ATP_ROC_AUC + WTA_ROC_AUC) / 2
-- Training time must be < 5 minutes per tour
-- Feature count must be < 500
-- Model size must be < 100MB per tour
-- XGBoost random_state must remain 42
-- All features must use pre-match data only (temporal integrity)
-
-## Program (full)
+## Program Spec
 
 $PROGRAM
 
-## Research Log (full)
+## Research Log
 
 $RESEARCH_LOG
 PROMPT_EOF
     )
 
-    echo "Dispatching Codex agent for iteration $i (Phase: $PHASE)..."
+    echo "Dispatching agent for iteration $i..."
 
     # --- Dispatch via agent-mux ---
     AGENT_OUTPUT=$("$AGENT_MUX" \
         --engine "$ENGINE" \
         --model "$MODEL" \
         --effort "$EFFORT" \
+        --reasoning high \
         --sandbox "$SANDBOX" \
         --cwd "$SCRIPT_DIR" \
         "$AGENT_PROMPT" 2>&1) || {
@@ -124,17 +105,14 @@ PROMPT_EOF
     GATE_OUTPUT=$(bash gate.sh 2>&1) || {
         echo "GATE FAILED after iteration $i"
         echo "$GATE_OUTPUT" | tail -10
-        # Roll back all mutable files
         git checkout -- src/ pyproject.toml
         CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
 
-        # Log failure
         echo "" >> RESEARCH_LOG.md
         echo "## Iteration $i -- GATE_FAILED" >> RESEARCH_LOG.md
-        echo "- **Phase:** $PHASE" >> RESEARCH_LOG.md
         echo "- **Change:** (see agent output)" >> RESEARCH_LOG.md
         echo "- **Gate output:** ${GATE_OUTPUT:0:200}" >> RESEARCH_LOG.md
-        echo "- **Committed:** no (rolled back to $SNAPSHOT_SHA)" >> RESEARCH_LOG.md
+        echo "- **Committed:** no (rolled back)" >> RESEARCH_LOG.md
 
         if [[ $CONSECUTIVE_FAILURES -ge $CIRCUIT_BREAKER ]]; then
             echo "CIRCUIT BREAKER: $CIRCUIT_BREAKER consecutive failures. Stopping."
@@ -153,7 +131,7 @@ PROMPT_EOF
         continue
     fi
 
-    # --- Compare (using python for float comparison) ---
+    # --- Compare ---
     IMPROVED=$(python3 -c "print(1 if float('$CURRENT') > float('$BEST') else 0)")
 
     if [[ "$IMPROVED" == "1" ]]; then
@@ -163,13 +141,11 @@ PROMPT_EOF
         BEST=$CURRENT
         CONSECUTIVE_FAILURES=0
 
-        # Extract per-tour metrics from gate stderr (captured in GATE_OUTPUT)
         ATP_ROC=$(echo "$GATE_OUTPUT" | grep "ATP: ROC_AUC=" | sed 's/.*ROC_AUC=//' | sed 's/ .*//')
         WTA_ROC=$(echo "$GATE_OUTPUT" | grep "WTA: ROC_AUC=" | sed 's/.*ROC_AUC=//' | sed 's/ .*//')
         ATP_ACC=$(echo "$GATE_OUTPUT" | grep "Accuracy:" | sed 's/.*ATP=//' | sed 's/,.*//')
         WTA_ACC=$(echo "$GATE_OUTPUT" | grep "Accuracy:" | sed 's/.*WTA=//' | sed 's/ .*//')
 
-        # Commit
         git add src/ pyproject.toml
         git commit -m "$(cat <<EOF
 auto-research iter $i: COMBINED_ROC_AUC=$BEST ($DELTA)
@@ -179,13 +155,11 @@ EOF
         )"
         COMMIT_SHA=$(git rev-parse --short HEAD)
 
-        # Append to research log
         cat >> RESEARCH_LOG.md <<LOG_EOF
 
 ## Iteration $i -- IMPROVED
-- **Phase:** $PHASE
-- **ATP ROC-AUC:** ${ATP_ROC:-N/A} (delta from baseline)
-- **WTA ROC-AUC:** ${WTA_ROC:-N/A} (delta from baseline)
+- **ATP ROC-AUC:** ${ATP_ROC:-N/A}
+- **WTA ROC-AUC:** ${WTA_ROC:-N/A}
 - **Combined ROC-AUC:** $BEST (delta: $DELTA from previous best $PREV_BEST)
 - **ATP Accuracy:** ${ATP_ACC:-N/A}
 - **WTA Accuracy:** ${WTA_ACC:-N/A}
@@ -195,19 +169,15 @@ LOG_EOF
     else
         DELTA=$(python3 -c "print(f'{float(\"$CURRENT\") - float(\"$BEST\"):.4f}')")
         echo "No improvement: $CURRENT <= $BEST ($DELTA)"
-        # Roll back
         git checkout -- src/ pyproject.toml
         CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
 
-        # Extract per-tour metrics
         ATP_ROC=$(echo "$GATE_OUTPUT" | grep "ATP: ROC_AUC=" | sed 's/.*ROC_AUC=//' | sed 's/ .*//')
         WTA_ROC=$(echo "$GATE_OUTPUT" | grep "WTA: ROC_AUC=" | sed 's/.*ROC_AUC=//' | sed 's/ .*//')
 
-        # Append failure to research log
         cat >> RESEARCH_LOG.md <<LOG_EOF
 
 ## Iteration $i -- NO_CHANGE
-- **Phase:** $PHASE
 - **ATP ROC-AUC:** ${ATP_ROC:-N/A}
 - **WTA ROC-AUC:** ${WTA_ROC:-N/A}
 - **Combined ROC-AUC:** $CURRENT (delta: $DELTA from best $BEST)
