@@ -85,7 +85,7 @@ PROMPT_EOF
         --engine "$ENGINE" \
         --model "$MODEL" \
         --effort "$EFFORT" \
-        --reasoning high \
+        --reasoning xhigh \
         --sandbox "$SANDBOX" \
         --cwd "$SCRIPT_DIR" \
         "$AGENT_PROMPT" 2>&1) || {
