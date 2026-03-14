@@ -6,12 +6,14 @@ Single model type: XGBoost. No MLP, no RandomForest, no DecisionTree.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, ClassifierMixin, clone
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
@@ -62,8 +64,106 @@ XGBOOST_PARAMS_BY_TOUR: dict[str, dict[str, float | int]] = {
     },
 }
 
+ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ...]] = {
+    "atp": (
+        (0.62, XGBOOST_PARAMS_BY_TOUR["atp"]),
+        (
+            0.38,
+            {
+                "n_estimators": 1000,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.5,
+                "min_child_weight": 5,
+                "gamma": 0.0,
+            },
+        ),
+    ),
+    "wta": (
+        (0.5, XGBOOST_PARAMS_BY_TOUR["wta"]),
+        (
+            0.5,
+            {
+                "n_estimators": 600,
+                "max_depth": 4,
+                "learning_rate": 0.06,
+                "subsample": 0.9,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.0,
+                "min_child_weight": 5,
+                "reg_alpha": 0.2,
+                "gamma": 0.1,
+            },
+        ),
+    ),
+}
 
-def build_xgboost_classifier(random_state: int, tour: str | None = None) -> Any:
+
+@dataclass(frozen=True)
+class WeightedEstimatorSpec:
+    """Weighted XGBoost estimator definition for soft-voting ensembles."""
+
+    weight: float
+    params: dict[str, float | int]
+
+
+class WeightedXGBoostEnsemble(BaseEstimator, ClassifierMixin):
+    """Shared-preprocessor weighted ensemble of XGBoost classifiers."""
+
+    def __init__(
+        self,
+        preprocessor: ColumnTransformer,
+        estimators: tuple[WeightedEstimatorSpec, ...],
+        random_state: int = DEFAULT_RANDOM_STATE,
+    ) -> None:
+        self.preprocessor = preprocessor
+        self.estimators = estimators
+        self.random_state = random_state
+
+    def fit(self, x: pd.DataFrame, y: pd.Series) -> WeightedXGBoostEnsemble:
+        """Fit the shared preprocessor once, then train each weighted model."""
+        self.preprocessor_ = clone(self.preprocessor)
+        transformed = self.preprocessor_.fit_transform(x)
+        self.estimators_ = []
+        weights = []
+        for spec in self.estimators:
+            estimator = build_xgboost_classifier(
+                self.random_state,
+                params_override=spec.params,
+            )
+            estimator.fit(transformed, y)
+            self.estimators_.append(estimator)
+            weights.append(spec.weight)
+        self.weights_ = np.asarray(weights, dtype=float)
+        self.weights_ = self.weights_ / self.weights_.sum()
+        return self
+
+    def predict_proba(self, x: pd.DataFrame) -> np.ndarray:
+        """Average per-class probabilities across ensemble members."""
+        transformed = self.preprocessor_.transform(x)
+        probabilities = np.stack(
+            [estimator.predict_proba(transformed) for estimator in self.estimators_],
+            axis=0,
+        )
+        return np.tensordot(self.weights_, probabilities, axes=(0, 0))
+
+    def predict(self, x: pd.DataFrame) -> np.ndarray:
+        """Predict labels using a 0.5 threshold on the averaged probability."""
+        return (self.predict_proba(x)[:, 1] >= 0.5).astype(int)
+
+    @property
+    def primary_estimator_(self) -> Any:
+        """Return the highest-weight model for diagnostics and importances."""
+        return self.estimators_[int(np.argmax(self.weights_))]
+
+
+def build_xgboost_classifier(
+    random_state: int,
+    tour: str | None = None,
+    params_override: dict[str, float | int] | None = None,
+) -> Any:
     """Create an XGBClassifier with sensible defaults."""
     try:
         from xgboost import XGBClassifier
@@ -77,6 +177,8 @@ def build_xgboost_classifier(random_state: int, tour: str | None = None) -> Any:
     params = DEFAULT_XGBOOST_PARAMS.copy()
     if tour is not None:
         params.update(XGBOOST_PARAMS_BY_TOUR.get(tour.lower(), {}))
+    if params_override is not None:
+        params.update(params_override)
 
     return XGBClassifier(
         objective="binary:logistic",
@@ -136,13 +238,41 @@ def build_model(
     frame: pd.DataFrame,
     tour: str | None = None,
     random_state: int = DEFAULT_RANDOM_STATE,
-) -> Pipeline:
-    """Build the XGBoost pipeline (preprocessor + classifier)."""
-    return Pipeline(
-        steps=[
-            ("preprocessor", build_preprocessor(frame)),
-            ("model", build_xgboost_classifier(random_state, tour=tour)),
-        ]
+) -> Pipeline | WeightedXGBoostEnsemble:
+    """Build the configured single model or weighted XGBoost ensemble."""
+    preprocessor = build_preprocessor(frame)
+    if tour is None:
+        return Pipeline(
+            steps=[
+                ("preprocessor", preprocessor),
+                ("model", build_xgboost_classifier(random_state, tour=tour)),
+            ]
+        )
+
+    ensemble_specs = tuple(
+        WeightedEstimatorSpec(weight=weight, params=params.copy())
+        for weight, params in ENSEMBLE_SPECS_BY_TOUR.get(
+            tour.lower(),
+            ((1.0, XGBOOST_PARAMS_BY_TOUR.get(tour.lower(), DEFAULT_XGBOOST_PARAMS)),),
+        )
+    )
+    if len(ensemble_specs) == 1:
+        return Pipeline(
+            steps=[
+                ("preprocessor", preprocessor),
+                (
+                    "model",
+                    build_xgboost_classifier(
+                        random_state,
+                        params_override=ensemble_specs[0].params,
+                    ),
+                ),
+            ]
+        )
+    return WeightedXGBoostEnsemble(
+        preprocessor=preprocessor,
+        estimators=ensemble_specs,
+        random_state=random_state,
     )
 
 
@@ -184,7 +314,7 @@ def split_frame(
 
 
 def evaluate_model(
-    model: Pipeline,
+    model: Pipeline | WeightedXGBoostEnsemble,
     x_train: pd.DataFrame,
     y_train: pd.Series,
     x_test: pd.DataFrame,
@@ -205,12 +335,18 @@ def evaluate_model(
     return scores
 
 
-def extract_feature_importances(model: Pipeline) -> pd.DataFrame | None:
+def extract_feature_importances(
+    model: Pipeline | WeightedXGBoostEnsemble,
+) -> pd.DataFrame | None:
     """Extract feature importance from fitted XGBoost model."""
-    estimator = model.named_steps["model"]
+    if isinstance(model, WeightedXGBoostEnsemble):
+        estimator = model.primary_estimator_
+        preprocessor = model.preprocessor_
+    else:
+        estimator = model.named_steps["model"]
+        preprocessor = model.named_steps["preprocessor"]
     if not hasattr(estimator, "feature_importances_"):
         return None
-    preprocessor = model.named_steps["preprocessor"]
     feature_names = preprocessor.get_feature_names_out()
     importances = estimator.feature_importances_
     return (
