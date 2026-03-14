@@ -21,6 +21,7 @@ from tennis_predict.config import (
     ROLLING_WINDOWS,
     SURFACE_FORM_WINDOWS,
 )
+from tennis_predict.data import ROUND_ORDER
 from tennis_predict.elo import (
     MatchStats,
     PlayerState,
@@ -89,6 +90,65 @@ def mean_attribute(records: list[MatchStats], attr: str) -> float:
     """Mean of a MatchStats attribute across records, ignoring NaN."""
     values = [getattr(item, attr) for item in records if not pd.isna(getattr(item, attr))]
     return float(np.mean(values)) if values else np.nan
+
+
+ROUND_STEPS_FROM_FINAL: dict[str, float] = {
+    "F": 0.0,
+    "BR": 0.0,
+    "SF": 1.0,
+    "QF": 2.0,
+    "R4": 2.5,
+    "R16": 3.0,
+    "R32": 4.0,
+    "R64": 5.0,
+    "R128": 6.0,
+}
+
+
+def draw_size_to_rounds(draw_size: Any) -> float:
+    """Approximate knockout rounds implied by the tournament draw size."""
+    draw_size_value = numeric_or_nan(draw_size)
+    if pd.isna(draw_size_value) or draw_size_value <= 0:
+        return np.nan
+    return float(np.ceil(np.log2(draw_size_value)))
+
+
+def round_stage_index(round_name: Any, draw_size: Any) -> float:
+    """Approximate stage index from tournament start, 0-based."""
+    steps_from_final = ROUND_STEPS_FROM_FINAL.get(str(round_name).strip().upper())
+    total_rounds = draw_size_to_rounds(draw_size)
+    if steps_from_final is None or pd.isna(total_rounds):
+        return np.nan
+    return total_rounds - steps_from_final - 1.0
+
+
+def round_stage_progress(round_name: Any, draw_size: Any) -> float:
+    """Approximate match stage on a 0-1 scale from opening round to final."""
+    stage_index = round_stage_index(round_name, draw_size)
+    total_rounds = draw_size_to_rounds(draw_size)
+    if pd.isna(stage_index) or pd.isna(total_rounds) or total_rounds <= 1:
+        return np.nan
+    return float(np.clip(stage_index / (total_rounds - 1.0), 0.0, 1.0))
+
+
+def tournament_snapshot(
+    player_id: int,
+    tourney_name: str,
+    match_date: pd.Timestamp,
+    tournament_matches: dict[tuple[int, str], int],
+    tournament_wins: dict[tuple[int, str], int],
+    tournament_last_dates: dict[tuple[int, str], pd.Timestamp],
+) -> dict[str, float]:
+    """Pre-match player history at the current tournament/venue."""
+    key = (player_id, tourney_name)
+    matches = tournament_matches[key]
+    return {
+        "tourney_matches": float(matches),
+        "tourney_win_rate": safe_ratio(tournament_wins[key], matches),
+        "days_since_last_tourney_match": days_since(
+            tournament_last_dates.get(key), match_date
+        ),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -464,12 +524,17 @@ def build_feature_frame(
     states: dict[int, PlayerState] = defaultdict(PlayerState)
     rankings_index = RankingsIndex.from_frame(rankings)
     head_to_head: dict[tuple[int, int], int] = defaultdict(int)
+    surface_head_to_head: dict[tuple[int, int, str], int] = defaultdict(int)
+    tournament_matches: dict[tuple[int, str], int] = defaultdict(int)
+    tournament_wins: dict[tuple[int, str], int] = defaultdict(int)
+    tournament_last_dates: dict[tuple[int, str], pd.Timestamp] = {}
     rows: list[dict[str, Any]] = []
     latest_match_date = pd.Timestamp(matches["match_date"].max())
 
     for row in matches.itertuples(index=False):
         series = pd.Series(row._asdict())
         surface = normalize_surface(series["surface"])
+        tourney_name = str(series["tourney_name"])
         match_date = series["match_date"]
         winner_id = int(series["winner_id"])
         loser_id = int(series["loser_id"])
@@ -500,19 +565,40 @@ def build_feature_frame(
         player_b_snapshot = player_snapshot(
             player_b_state, player_b_id, surface, match_date, rankings_index
         )
+        player_a_tourney_snapshot = tournament_snapshot(
+            player_a_id,
+            tourney_name,
+            match_date,
+            tournament_matches,
+            tournament_wins,
+            tournament_last_dates,
+        )
+        player_b_tourney_snapshot = tournament_snapshot(
+            player_b_id,
+            tourney_name,
+            match_date,
+            tournament_matches,
+            tournament_wins,
+            tournament_last_dates,
+        )
 
         # Head-to-head record (also pre-match)
         h2h_a = head_to_head[(player_a_id, player_b_id)]
         h2h_b = head_to_head[(player_b_id, player_a_id)]
+        surface_h2h_a = surface_head_to_head[(player_a_id, player_b_id, surface)]
+        surface_h2h_b = surface_head_to_head[(player_b_id, player_a_id, surface)]
+        draw_size = numeric_or_nan(series.get("draw_size"))
+        best_of = numeric_or_nan(series.get("best_of"))
+        round_name = str(series["round"])
 
         # Build row
         row_data: dict[str, Any] = {
             "match_id": match_id(series),
             "match_date": match_date,
-            "tourney_name": series["tourney_name"],
+            "tourney_name": tourney_name,
             "tourney_level": series["tourney_level"],
             "surface": surface,
-            "round": series["round"],
+            "round": round_name,
             "score": series["score"],
             "winner_name": series["winner_name"],
             "loser_name": series["loser_name"],
@@ -547,17 +633,30 @@ def build_feature_frame(
             "entry_wc_sum": float(player_a_entry == "WC") + float(player_b_entry == "WC"),
             "h2h_diff": float(h2h_a - h2h_b),
             "h2h_total": float(h2h_a + h2h_b),
+            "surface_h2h_diff": float(surface_h2h_a - surface_h2h_b),
+            "surface_h2h_total": float(surface_h2h_a + surface_h2h_b),
+            "draw_size": draw_size,
+            "draw_size_rounds": draw_size_to_rounds(draw_size),
+            "best_of": best_of,
+            "best_of_5": float(best_of >= 5.0) if pd.notna(best_of) else np.nan,
+            "round_order": float(ROUND_ORDER.get(round_name, 0)),
+            "round_stage_index": round_stage_index(round_name, draw_size),
+            "round_stage_progress": round_stage_progress(round_name, draw_size),
         }
 
         # Diff and sum features from player snapshots
         for key, value in player_a_snapshot.items():
             row_data[f"{key}_diff"] = value - player_b_snapshot[key]
             row_data[f"{key}_sum"] = value + player_b_snapshot[key]
+        for key, value in player_a_tourney_snapshot.items():
+            row_data[f"{key}_diff"] = value - player_b_tourney_snapshot[key]
+            row_data[f"{key}_sum"] = value + player_b_tourney_snapshot[key]
 
         rows.append(row_data)
 
         # --- POST-MATCH updates (after features are extracted) ---
         head_to_head[(winner_id, loser_id)] += 1
+        surface_head_to_head[(winner_id, loser_id, surface)] += 1
         base_k_factor = surface_base_k_factor(surface)
         match_k_factor = effective_k_factor(
             base_k_factor, match_date, latest_match_date
@@ -600,6 +699,13 @@ def build_feature_frame(
             winner_state, loser_state, surface, match_date,
             winner_stats, loser_stats, match_k_factor,
         )
+        winner_tourney_key = (winner_id, tourney_name)
+        loser_tourney_key = (loser_id, tourney_name)
+        tournament_matches[winner_tourney_key] += 1
+        tournament_matches[loser_tourney_key] += 1
+        tournament_wins[winner_tourney_key] += 1
+        tournament_last_dates[winner_tourney_key] = match_date
+        tournament_last_dates[loser_tourney_key] = match_date
 
     features = pd.DataFrame(rows)
     features["match_date"] = pd.to_datetime(features["match_date"])
