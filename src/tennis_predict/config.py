@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 # --- ELO parameters ---
-DEFAULT_ELO_K = 24.0
+DEFAULT_ELO_K = 48.0
 ELO_START = 1500.0
 SURFACE_PRIOR_MATCHES = 20.0
 
