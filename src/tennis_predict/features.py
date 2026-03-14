@@ -70,6 +70,14 @@ def seed_to_numeric(seed: Any) -> float:
         return np.nan
 
 
+def normalize_entry(entry: Any) -> str | None:
+    """Normalize entry status strings, returning None when absent."""
+    if entry is None or pd.isna(entry):
+        return None
+    normalized = str(entry).strip().upper()
+    return normalized or None
+
+
 def days_since(previous_date: pd.Timestamp | None, current_date: pd.Timestamp) -> float:
     """Days between two dates, NaN if previous_date is None."""
     if previous_date is None:
@@ -405,6 +413,12 @@ def role_field(row: pd.Series, role: str, field_name: str) -> Any:
     return row[f"{prefix}_{field_name}"]
 
 
+def optional_role_field(row: pd.Series, role: str, field_name: str) -> Any:
+    """Get an optional role field, returning None when the column is absent."""
+    prefix = "winner" if role == "winner" else "loser"
+    return row.get(f"{prefix}_{field_name}")
+
+
 def match_id(row: pd.Series) -> str:
     """Generate unique match identifier."""
     return f"{row['tourney_id']}-{int(row['match_num'])}"
@@ -469,6 +483,12 @@ def build_feature_frame(
         player_b_id = int(role_field(series, player_b_role, "id"))
         player_a_name = str(role_field(series, player_a_role, "name"))
         player_b_name = str(role_field(series, player_b_role, "name"))
+        player_a_entry = normalize_entry(
+            optional_role_field(series, player_a_role, "entry")
+        )
+        player_b_entry = normalize_entry(
+            optional_role_field(series, player_b_role, "entry")
+        )
         label = 1 if player_a_role == "winner" else 0
 
         # Snapshot PRE-MATCH state (strict: no leakage)
@@ -521,6 +541,10 @@ def build_feature_frame(
                 numeric_or_nan(role_field(series, player_a_role, "rank_points"))
                 - numeric_or_nan(role_field(series, player_b_role, "rank_points"))
             ),
+            "entry_q_diff": float(player_a_entry == "Q") - float(player_b_entry == "Q"),
+            "entry_q_sum": float(player_a_entry == "Q") + float(player_b_entry == "Q"),
+            "entry_wc_diff": float(player_a_entry == "WC") - float(player_b_entry == "WC"),
+            "entry_wc_sum": float(player_a_entry == "WC") + float(player_b_entry == "WC"),
             "h2h_diff": float(h2h_a - h2h_b),
             "h2h_total": float(h2h_a + h2h_b),
         }

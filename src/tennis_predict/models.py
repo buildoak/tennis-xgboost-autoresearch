@@ -74,6 +74,12 @@ ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ..
 }
 
 
+FEATURE_PREFIX_EXCLUSIONS_BY_TOUR: dict[str, tuple[str, ...]] = {
+    # Entry-status flags helped the WTA slice but added noise on ATP.
+    "atp": ("entry_",),
+}
+
+
 @dataclass(frozen=True)
 class WeightedEstimatorSpec:
     """Weighted XGBoost estimator definition for soft-voting ensembles."""
@@ -92,6 +98,23 @@ class SurfaceBlendSpec:
 
 
 SURFACE_BLEND_SPECS_BY_TOUR: dict[str, tuple[SurfaceBlendSpec, ...]] = {
+    # A modest clay specialist lifts the weaker clay slice in early-2026 ATP.
+    "atp": (
+        SurfaceBlendSpec(
+            surface="Clay",
+            global_weight=0.7,
+            params={
+                "n_estimators": 1200,
+                "max_depth": 4,
+                "learning_rate": 0.025,
+                "subsample": 0.85,
+                "colsample_bytree": 0.8,
+                "reg_lambda": 2.0,
+                "min_child_weight": 5,
+                "gamma": 0.1,
+            },
+        ),
+    ),
     # The 2026 WTA validation slice is hard-court only. A shallow hard specialist
     # blended against the stronger single global model improves AUC while keeping
     # runtime below the heavier three-model stack.
@@ -198,6 +221,7 @@ class SurfaceBlendModel(BaseEstimator, ClassifierMixin):
                 surface_x,
                 self.random_state,
                 params_override=spec.params,
+                tour=self.tour,
             )
             specialist.fit(surface_x, surface_y)
             self.surface_models_[spec.surface] = (spec.global_weight, specialist)
@@ -259,26 +283,35 @@ def build_xgboost_classifier(
     )
 
 
-def feature_columns(frame: pd.DataFrame) -> list[str]:
+def feature_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
     """Return all columns that are not meta/label columns."""
     meta = set(META_COLUMNS)
-    return [column for column in frame.columns if column not in meta]
+    excluded_prefixes = FEATURE_PREFIX_EXCLUSIONS_BY_TOUR.get(
+        (tour or "").lower(),
+        (),
+    )
+    return [
+        column for column in frame.columns
+        if column not in meta
+        and not any(column.startswith(prefix) for prefix in excluded_prefixes)
+    ]
 
 
-def numeric_columns(frame: pd.DataFrame) -> list[str]:
+def numeric_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
     """Return numeric feature columns (excluding categoricals)."""
-    feature_set = set(feature_columns(frame))
+    feature_set = set(feature_columns(frame, tour=tour))
     return [
         column for column in frame.columns
         if column in feature_set and column not in CATEGORICAL_FEATURES
     ]
 
 
-def build_preprocessor(frame: pd.DataFrame) -> ColumnTransformer:
+def build_preprocessor(frame: pd.DataFrame, tour: str | None = None) -> ColumnTransformer:
     """Build sklearn preprocessor: median imputation for numeric, one-hot for categorical."""
-    numeric_features = numeric_columns(frame)
+    numeric_features = numeric_columns(frame, tour=tour)
+    feature_set = set(feature_columns(frame, tour=tour))
     categorical_features = [
-        column for column in CATEGORICAL_FEATURES if column in frame.columns
+        column for column in CATEGORICAL_FEATURES if column in feature_set
     ]
     return ColumnTransformer(
         transformers=[
@@ -307,11 +340,12 @@ def build_single_xgboost_pipeline(
     frame: pd.DataFrame,
     random_state: int,
     params_override: dict[str, float | int] | None = None,
+    tour: str | None = None,
 ) -> Pipeline:
     """Build a single preprocessor + XGBoost pipeline."""
     return Pipeline(
         steps=[
-            ("preprocessor", build_preprocessor(frame)),
+            ("preprocessor", build_preprocessor(frame, tour=tour)),
             (
                 "model",
                 build_xgboost_classifier(
@@ -329,7 +363,7 @@ def build_global_model(
     random_state: int = DEFAULT_RANDOM_STATE,
 ) -> Pipeline | WeightedXGBoostEnsemble:
     """Build the existing global model stack for a tour."""
-    preprocessor = build_preprocessor(frame)
+    preprocessor = build_preprocessor(frame, tour=tour)
     if tour is None:
         return Pipeline(
             steps=[
