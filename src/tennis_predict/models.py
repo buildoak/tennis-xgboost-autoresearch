@@ -27,7 +27,43 @@ from tennis_predict.config import (
 from tennis_predict.data import date_slice, event_slice
 
 
-def build_xgboost_classifier(random_state: int) -> Any:
+DEFAULT_XGBOOST_PARAMS: dict[str, float | int] = {
+    "n_estimators": 500,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "subsample": 0.85,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "min_child_weight": 5,
+}
+
+XGBOOST_PARAMS_BY_TOUR: dict[str, dict[str, float | int]] = {
+    # ATP benefitted from a slower, deeper model with a small split penalty.
+    "atp": {
+        "n_estimators": 900,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 1.0,
+        "min_child_weight": 5,
+        "gamma": 0.15,
+    },
+    # WTA responded better to a denser depth-4 model with mild L1 regularization.
+    "wta": {
+        "n_estimators": 800,
+        "max_depth": 4,
+        "learning_rate": 0.04,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 1.0,
+        "min_child_weight": 3,
+        "reg_alpha": 0.1,
+    },
+}
+
+
+def build_xgboost_classifier(random_state: int, tour: str | None = None) -> Any:
     """Create an XGBClassifier with sensible defaults."""
     try:
         from xgboost import XGBClassifier
@@ -38,19 +74,17 @@ def build_xgboost_classifier(random_state: int) -> Any:
             "at a directory containing `libomp.dylib`."
         ) from exc
 
+    params = DEFAULT_XGBOOST_PARAMS.copy()
+    if tour is not None:
+        params.update(XGBOOST_PARAMS_BY_TOUR.get(tour.lower(), {}))
+
     return XGBClassifier(
-        n_estimators=500,
-        max_depth=4,
-        learning_rate=0.05,
-        subsample=0.85,
-        colsample_bytree=0.8,
-        reg_lambda=1.0,
-        min_child_weight=5,
         objective="binary:logistic",
         eval_metric="logloss",
         random_state=random_state,
         n_jobs=-1,
         tree_method="hist",
+        **params,
     )
 
 
@@ -100,13 +134,14 @@ def build_preprocessor(frame: pd.DataFrame) -> ColumnTransformer:
 
 def build_model(
     frame: pd.DataFrame,
+    tour: str | None = None,
     random_state: int = DEFAULT_RANDOM_STATE,
 ) -> Pipeline:
     """Build the XGBoost pipeline (preprocessor + classifier)."""
     return Pipeline(
         steps=[
             ("preprocessor", build_preprocessor(frame)),
-            ("model", build_xgboost_classifier(random_state)),
+            ("model", build_xgboost_classifier(random_state, tour=tour)),
         ]
     )
 
@@ -292,7 +327,7 @@ def train_and_report(
 
     models_dir.mkdir(parents=True, exist_ok=True)
 
-    model = build_model(features)
+    model = build_model(features, tour=tour)
     scores = evaluate_model(model, x_train, y_train, x_test, y_test)
 
     # Save model
