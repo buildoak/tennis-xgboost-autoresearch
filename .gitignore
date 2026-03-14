@@ -1,0 +1,8 @@
+data/raw/
+data/processed/*.parquet
+models/**/*.joblib
+__pycache__/
+*.pyc
+.venv/
+workbench/branch-*
+.ruff_cache/

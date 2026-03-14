@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "tour": "atp",
+    "cutoff_date": "2023-12-31",
+    "test_event": "Australian Open",
+    "test_year": 2024,
+    "train_rows": 126483,
+    "test_rows": 127
+  },
+  "scores": {
+    "accuracy": 0.7165354330708661,
+    "roc_auc": 0.8478370221327967,
+    "brier_score": 0.16829073725238114,
+    "log_loss": 0.5025307951892589
+  }
+}

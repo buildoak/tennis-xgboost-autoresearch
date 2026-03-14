@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "tour": "wta",
+    "cutoff_date": "2023-12-31",
+    "test_event": "Australian Open",
+    "test_year": 2024,
+    "train_rows": 107246,
+    "test_rows": 127
+  },
+  "scores": {
+    "accuracy": 0.6535433070866141,
+    "roc_auc": 0.702642073778664,
+    "brier_score": 0.22794269970262152,
+    "log_loss": 0.6473303355561363
+  }
+}

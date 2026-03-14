@@ -1,0 +1,573 @@
+"""Feature engineering for tennis match prediction.
+
+Tour-agnostic: works identically for ATP and WTA data.
+Uses elo.py for all rating computations.
+Strict temporal ordering only — no leaky mode.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from tennis_predict.config import (
+    DEFAULT_ELO_K,
+    RANK_MOMENTUM_WINDOWS_DAYS,
+    RECENT_ACTIVITY_WINDOWS_DAYS,
+    ROLLING_WINDOWS,
+    SURFACE_FORM_WINDOWS,
+)
+from tennis_predict.elo import (
+    MatchStats,
+    PlayerState,
+    apply_match_result,
+    elo_expected,
+    shrunk_surface_elo,
+    updated_elo,
+)
+
+
+# ---------------------------------------------------------------------------
+# Utility helpers
+# ---------------------------------------------------------------------------
+
+def safe_ratio(numerator: float | int | None, denominator: float | int | None) -> float:
+    """Divide numerator by denominator, returning NaN on any invalid input."""
+    if numerator is None or denominator in (None, 0):
+        return np.nan
+    if pd.isna(numerator) or pd.isna(denominator) or denominator == 0:
+        return np.nan
+    return float(numerator) / float(denominator)
+
+
+def normalize_surface(surface: Any) -> str:
+    """Normalize surface string to title case, defaulting to 'Unknown'."""
+    if surface is None or pd.isna(surface):
+        return "Unknown"
+    return str(surface).strip().title() or "Unknown"
+
+
+def numeric_or_nan(value: Any) -> float:
+    """Convert to float, returning NaN for missing values."""
+    if value is None or pd.isna(value):
+        return np.nan
+    return float(value)
+
+
+def seed_to_numeric(seed: Any) -> float:
+    """Convert seed to float, returning NaN for missing or non-numeric."""
+    if seed is None or pd.isna(seed):
+        return np.nan
+    try:
+        return float(seed)
+    except (TypeError, ValueError):
+        return np.nan
+
+
+def days_since(previous_date: pd.Timestamp | None, current_date: pd.Timestamp) -> float:
+    """Days between two dates, NaN if previous_date is None."""
+    if previous_date is None:
+        return np.nan
+    return float((current_date - previous_date).days)
+
+
+def mean_attribute(records: list[MatchStats], attr: str) -> float:
+    """Mean of a MatchStats attribute across records, ignoring NaN."""
+    values = [getattr(item, attr) for item in records if not pd.isna(getattr(item, attr))]
+    return float(np.mean(values)) if values else np.nan
+
+
+# ---------------------------------------------------------------------------
+# Rankings index for rank momentum features
+# ---------------------------------------------------------------------------
+
+@dataclass(slots=True)
+class RankingsIndex:
+    """Pre-indexed rankings data for fast lookups by player_id and date."""
+
+    dates_by_player: dict[int, np.ndarray]
+    ranks_by_player: dict[int, np.ndarray]
+    points_by_player: dict[int, np.ndarray]
+
+    @classmethod
+    def from_frame(cls, rankings: pd.DataFrame | None) -> RankingsIndex:
+        """Build index from rankings DataFrame."""
+        if rankings is None or rankings.empty:
+            return cls({}, {}, {})
+
+        ordered = rankings.sort_values(
+            ["player_id", "ranking_date"], kind="mergesort"
+        )
+        dates_by_player: dict[int, np.ndarray] = {}
+        ranks_by_player: dict[int, np.ndarray] = {}
+        points_by_player: dict[int, np.ndarray] = {}
+
+        for player_id, group in ordered.groupby("player_id", sort=False):
+            pid = int(player_id)
+            dates_by_player[pid] = group["ranking_date"].to_numpy(dtype="datetime64[ns]")
+            ranks_by_player[pid] = group["rank"].to_numpy(dtype=float)
+            points_by_player[pid] = group["points"].to_numpy(dtype=float)
+
+        return cls(dates_by_player, ranks_by_player, points_by_player)
+
+    @staticmethod
+    def empty_snapshot() -> dict[str, float]:
+        """Return empty rank momentum features."""
+        snapshot: dict[str, float] = {}
+        for days in RANK_MOMENTUM_WINDOWS_DAYS:
+            snapshot[f"rank_change_{days}_days"] = np.nan
+            snapshot[f"rank_points_change_{days}_days"] = np.nan
+        return snapshot
+
+    def snapshot(self, player_id: int, match_date: pd.Timestamp) -> dict[str, float]:
+        """Compute rank momentum features for a player at a given date."""
+        dates = self.dates_by_player.get(player_id)
+        if dates is None or len(dates) == 0:
+            return self.empty_snapshot()
+
+        match_time = match_date.to_datetime64()
+        current_index = int(np.searchsorted(dates, match_time, side="right") - 1)
+        if current_index < 0:
+            return self.empty_snapshot()
+
+        ranks = self.ranks_by_player[player_id]
+        points = self.points_by_player[player_id]
+        current_rank = float(ranks[current_index])
+        current_points = float(points[current_index])
+
+        snapshot: dict[str, float] = {}
+        for days in RANK_MOMENTUM_WINDOWS_DAYS:
+            prior_time = match_time - np.timedelta64(days, "D")
+            prior_index = int(np.searchsorted(dates, prior_time, side="right") - 1)
+            if prior_index < 0:
+                snapshot[f"rank_change_{days}_days"] = np.nan
+                snapshot[f"rank_points_change_{days}_days"] = np.nan
+                continue
+            prior_rank = float(ranks[prior_index])
+            prior_points = float(points[prior_index])
+            snapshot[f"rank_change_{days}_days"] = prior_rank - current_rank
+            snapshot[f"rank_points_change_{days}_days"] = current_points - prior_points
+        return snapshot
+
+
+# ---------------------------------------------------------------------------
+# Stats extraction from match row
+# ---------------------------------------------------------------------------
+
+def stats_from_row(
+    row: pd.Series,
+    role: str,
+    *,
+    surface: str,
+    match_date: pd.Timestamp,
+    elo_delta: float,
+    surface_elo_delta: float,
+    expected_win_prob: float,
+    opponent_elo: float,
+    opponent_surface_elo: float,
+) -> MatchStats:
+    """Extract per-player match statistics from a raw match row."""
+    if role not in {"winner", "loser"}:
+        raise ValueError(f"Unknown role: {role}")
+    prefix = "w" if role == "winner" else "l"
+    opp_prefix = "l" if role == "winner" else "w"
+
+    service_points = row[f"{prefix}_svpt"]
+    first_in = row[f"{prefix}_1stIn"]
+    first_won = row[f"{prefix}_1stWon"]
+    second_won = row[f"{prefix}_2ndWon"]
+    second_attempts = (
+        service_points - first_in
+        if pd.notna(service_points) and pd.notna(first_in)
+        else np.nan
+    )
+    service_points_won = (
+        first_won + second_won
+        if pd.notna(first_won) and pd.notna(second_won)
+        else np.nan
+    )
+    opponent_service_points = row[f"{opp_prefix}_svpt"]
+    opponent_first_won = row[f"{opp_prefix}_1stWon"]
+    opponent_second_won = row[f"{opp_prefix}_2ndWon"]
+    opponent_service_points_won = (
+        opponent_first_won + opponent_second_won
+        if pd.notna(opponent_first_won) and pd.notna(opponent_second_won)
+        else np.nan
+    )
+    return_points_won = (
+        opponent_service_points - opponent_service_points_won
+        if pd.notna(opponent_service_points) and pd.notna(opponent_service_points_won)
+        else np.nan
+    )
+    total_points_won = (
+        service_points_won + return_points_won
+        if pd.notna(service_points_won) and pd.notna(return_points_won)
+        else np.nan
+    )
+    total_points = (
+        service_points + opponent_service_points
+        if pd.notna(service_points) and pd.notna(opponent_service_points)
+        else np.nan
+    )
+    opponent_bp_faced = row[f"{opp_prefix}_bpFaced"]
+    opponent_bp_saved = row[f"{opp_prefix}_bpSaved"]
+    break_points_won = (
+        max(opponent_bp_faced - opponent_bp_saved, 0)
+        if pd.notna(opponent_bp_faced) and pd.notna(opponent_bp_saved)
+        else np.nan
+    )
+    won = 1 if role == "winner" else 0
+
+    return MatchStats(
+        surface=surface,
+        match_date=match_date,
+        won=won,
+        ace_rate=safe_ratio(row[f"{prefix}_ace"], service_points),
+        df_rate=safe_ratio(row[f"{prefix}_df"], service_points),
+        first_in_rate=safe_ratio(first_in, service_points),
+        first_won_rate=safe_ratio(first_won, first_in),
+        second_won_rate=safe_ratio(second_won, second_attempts),
+        service_points_won_rate=safe_ratio(service_points_won, service_points),
+        return_points_won_rate=safe_ratio(return_points_won, opponent_service_points),
+        point_win_rate=safe_ratio(total_points_won, total_points),
+        break_save_rate=safe_ratio(row[f"{prefix}_bpSaved"], row[f"{prefix}_bpFaced"]),
+        break_conversion_rate=safe_ratio(break_points_won, opponent_bp_faced),
+        minutes=float(row["minutes"]) if pd.notna(row["minutes"]) else np.nan,
+        elo_delta=elo_delta,
+        surface_elo_delta=surface_elo_delta,
+        expected_win_prob=expected_win_prob,
+        performance_vs_expectation=won - expected_win_prob,
+        opponent_elo=opponent_elo,
+        opponent_surface_elo=opponent_surface_elo,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Snapshot builders (rolling window features)
+# ---------------------------------------------------------------------------
+
+def history_snapshot(state: PlayerState) -> dict[str, float]:
+    """Compute rolling window features from player match history."""
+    snapshot: dict[str, float] = {}
+    for window in ROLLING_WINDOWS:
+        sample = state.recent_history(window)
+        if not sample:
+            for metric in (
+                "win_rate", "ace_rate", "df_rate", "first_in_rate",
+                "first_won_rate", "second_won_rate", "service_points_won_rate",
+                "return_points_won_rate", "point_win_rate", "break_save_rate",
+                "break_conversion_rate", "minutes_avg", "elo_delta_avg",
+                "surface_elo_delta_avg", "performance_vs_expectation",
+                "opponent_elo_avg", "opponent_surface_elo_avg",
+            ):
+                snapshot[f"{metric}_last_{window}"] = np.nan
+            continue
+
+        snapshot[f"win_rate_last_{window}"] = mean_attribute(sample, "won")
+        snapshot[f"ace_rate_last_{window}"] = mean_attribute(sample, "ace_rate")
+        snapshot[f"df_rate_last_{window}"] = mean_attribute(sample, "df_rate")
+        snapshot[f"first_in_rate_last_{window}"] = mean_attribute(sample, "first_in_rate")
+        snapshot[f"first_won_rate_last_{window}"] = mean_attribute(sample, "first_won_rate")
+        snapshot[f"second_won_rate_last_{window}"] = mean_attribute(sample, "second_won_rate")
+        snapshot[f"service_points_won_rate_last_{window}"] = mean_attribute(
+            sample, "service_points_won_rate"
+        )
+        snapshot[f"return_points_won_rate_last_{window}"] = mean_attribute(
+            sample, "return_points_won_rate"
+        )
+        snapshot[f"point_win_rate_last_{window}"] = mean_attribute(sample, "point_win_rate")
+        snapshot[f"break_save_rate_last_{window}"] = mean_attribute(sample, "break_save_rate")
+        snapshot[f"break_conversion_rate_last_{window}"] = mean_attribute(
+            sample, "break_conversion_rate"
+        )
+        snapshot[f"minutes_avg_last_{window}"] = mean_attribute(sample, "minutes")
+        snapshot[f"elo_delta_avg_last_{window}"] = mean_attribute(sample, "elo_delta")
+        snapshot[f"surface_elo_delta_avg_last_{window}"] = mean_attribute(
+            sample, "surface_elo_delta"
+        )
+        snapshot[f"performance_vs_expectation_last_{window}"] = mean_attribute(
+            sample, "performance_vs_expectation"
+        )
+        snapshot[f"opponent_elo_avg_last_{window}"] = mean_attribute(sample, "opponent_elo")
+        snapshot[f"opponent_surface_elo_avg_last_{window}"] = mean_attribute(
+            sample, "opponent_surface_elo"
+        )
+    return snapshot
+
+
+def surface_form_snapshot(state: PlayerState, surface: str) -> dict[str, float]:
+    """Compute surface-specific rolling window features."""
+    snapshot: dict[str, float] = {}
+    surface_history = [r for r in state.history if r.surface == surface]
+
+    for window in SURFACE_FORM_WINDOWS:
+        sample = surface_history[-window:]
+        if not sample:
+            for metric in (
+                "surface_win_rate", "surface_service_points_won_rate",
+                "surface_return_points_won_rate", "surface_point_win_rate",
+                "surface_performance_vs_expectation", "surface_minutes_avg",
+            ):
+                snapshot[f"{metric}_last_{window}"] = np.nan
+            continue
+
+        snapshot[f"surface_win_rate_last_{window}"] = mean_attribute(sample, "won")
+        snapshot[f"surface_service_points_won_rate_last_{window}"] = mean_attribute(
+            sample, "service_points_won_rate"
+        )
+        snapshot[f"surface_return_points_won_rate_last_{window}"] = mean_attribute(
+            sample, "return_points_won_rate"
+        )
+        snapshot[f"surface_point_win_rate_last_{window}"] = mean_attribute(
+            sample, "point_win_rate"
+        )
+        snapshot[f"surface_performance_vs_expectation_last_{window}"] = mean_attribute(
+            sample, "performance_vs_expectation"
+        )
+        snapshot[f"surface_minutes_avg_last_{window}"] = mean_attribute(sample, "minutes")
+    return snapshot
+
+
+def recent_activity_snapshot(
+    state: PlayerState, match_date: pd.Timestamp
+) -> dict[str, float]:
+    """Compute recent activity features (matches/minutes in last N days)."""
+    snapshot: dict[str, float] = {}
+    for days in RECENT_ACTIVITY_WINDOWS_DAYS:
+        active_sample = [
+            record for record in state.history
+            if 0 < (match_date - record.match_date).days <= days
+        ]
+        snapshot[f"matches_last_{days}_days"] = float(len(active_sample))
+        snapshot[f"minutes_last_{days}_days"] = float(
+            np.nansum([record.minutes for record in active_sample])
+        )
+        snapshot[f"win_rate_last_{days}_days"] = mean_attribute(active_sample, "won")
+    return snapshot
+
+
+def player_snapshot(
+    state: PlayerState,
+    player_id: int,
+    surface: str,
+    match_date: pd.Timestamp,
+    rankings: RankingsIndex,
+) -> dict[str, float]:
+    """Build complete feature snapshot for a player before a match."""
+    surface_matches = state.surface_matches.get(surface, 0)
+    surface_wins = state.surface_wins.get(surface, 0)
+    surface_elo_value = state.current_surface_elo(surface)
+    surface_elo_shrunk = shrunk_surface_elo(state, surface)
+    snapshot = {
+        "elo": state.elo,
+        "surface_elo": surface_elo_value,
+        "surface_elo_shrunk": surface_elo_shrunk,
+        "surface_elo_gap": surface_elo_value - state.elo,
+        "career_matches": float(state.total_matches),
+        "career_win_rate": safe_ratio(state.total_wins, state.total_matches),
+        "surface_matches": float(surface_matches),
+        "surface_win_rate": safe_ratio(surface_wins, surface_matches),
+        "days_since_last_match": days_since(state.last_match_date, match_date),
+        "days_since_last_surface_match": days_since(
+            state.last_surface_date.get(surface), match_date
+        ),
+    }
+    snapshot.update(history_snapshot(state))
+    snapshot.update(surface_form_snapshot(state, surface))
+    snapshot.update(recent_activity_snapshot(state, match_date))
+    snapshot.update(rankings.snapshot(player_id, match_date))
+    return snapshot
+
+
+# ---------------------------------------------------------------------------
+# Orientation helpers
+# ---------------------------------------------------------------------------
+
+def oriented_players(row: pd.Series) -> tuple[str, str]:
+    """Deterministically assign player A/B roles to remove winner/loser bias.
+
+    Uses (id, name) tuple comparison for stable ordering.
+    """
+    winner_key = (int(row["winner_id"]), str(row["winner_name"]))
+    loser_key = (int(row["loser_id"]), str(row["loser_name"]))
+    return ("winner", "loser") if winner_key < loser_key else ("loser", "winner")
+
+
+def role_field(row: pd.Series, role: str, field_name: str) -> Any:
+    """Get a field for a player by their role (winner/loser)."""
+    prefix = "winner" if role == "winner" else "loser"
+    return row[f"{prefix}_{field_name}"]
+
+
+def match_id(row: pd.Series) -> str:
+    """Generate unique match identifier."""
+    return f"{row['tourney_id']}-{int(row['match_num'])}"
+
+
+# ---------------------------------------------------------------------------
+# Feature configuration
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class FeatureConfig:
+    """Configuration for feature building."""
+
+    k_factor: float = DEFAULT_ELO_K
+
+
+# ---------------------------------------------------------------------------
+# Main feature builder
+# ---------------------------------------------------------------------------
+
+def build_feature_frame(
+    matches: pd.DataFrame,
+    config: FeatureConfig | None = None,
+    rankings: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Build the complete feature DataFrame from raw match data.
+
+    Processes matches in chronological order. For each match:
+    1. Snapshot both players' pre-match state as features
+    2. Update ELO and state AFTER feature extraction (strict temporal ordering)
+
+    Args:
+        matches: raw match DataFrame from data.load_matches()
+        config: feature configuration (K-factor, etc.)
+        rankings: optional rankings DataFrame for rank momentum features
+
+    Returns:
+        DataFrame with one row per match, features as diff/sum columns
+    """
+    if config is None:
+        config = FeatureConfig()
+
+    states: dict[int, PlayerState] = defaultdict(PlayerState)
+    rankings_index = RankingsIndex.from_frame(rankings)
+    head_to_head: dict[tuple[int, int], int] = defaultdict(int)
+    rows: list[dict[str, Any]] = []
+
+    for row in matches.itertuples(index=False):
+        series = pd.Series(row._asdict())
+        surface = normalize_surface(series["surface"])
+        match_date = series["match_date"]
+        winner_id = int(series["winner_id"])
+        loser_id = int(series["loser_id"])
+
+        winner_state = states[winner_id]
+        loser_state = states[loser_id]
+
+        # Deterministic orientation: player A/B assignment
+        player_a_role, player_b_role = oriented_players(series)
+        player_a_id = int(role_field(series, player_a_role, "id"))
+        player_b_id = int(role_field(series, player_b_role, "id"))
+        player_a_name = str(role_field(series, player_a_role, "name"))
+        player_b_name = str(role_field(series, player_b_role, "name"))
+        label = 1 if player_a_role == "winner" else 0
+
+        # Snapshot PRE-MATCH state (strict: no leakage)
+        player_a_state = states[player_a_id]
+        player_b_state = states[player_b_id]
+        player_a_snapshot = player_snapshot(
+            player_a_state, player_a_id, surface, match_date, rankings_index
+        )
+        player_b_snapshot = player_snapshot(
+            player_b_state, player_b_id, surface, match_date, rankings_index
+        )
+
+        # Head-to-head record (also pre-match)
+        h2h_a = head_to_head[(player_a_id, player_b_id)]
+        h2h_b = head_to_head[(player_b_id, player_a_id)]
+
+        # Build row
+        row_data: dict[str, Any] = {
+            "match_id": match_id(series),
+            "match_date": match_date,
+            "tourney_name": series["tourney_name"],
+            "tourney_level": series["tourney_level"],
+            "surface": surface,
+            "round": series["round"],
+            "score": series["score"],
+            "winner_name": series["winner_name"],
+            "loser_name": series["loser_name"],
+            "player_a_id": player_a_id,
+            "player_a_name": player_a_name,
+            "player_b_id": player_b_id,
+            "player_b_name": player_b_name,
+            "label": label,
+            "age_diff": (
+                numeric_or_nan(role_field(series, player_a_role, "age"))
+                - numeric_or_nan(role_field(series, player_b_role, "age"))
+            ),
+            "height_diff": (
+                numeric_or_nan(role_field(series, player_a_role, "ht"))
+                - numeric_or_nan(role_field(series, player_b_role, "ht"))
+            ),
+            "seed_diff": (
+                seed_to_numeric(role_field(series, player_a_role, "seed"))
+                - seed_to_numeric(role_field(series, player_b_role, "seed"))
+            ),
+            "rank_edge": (
+                numeric_or_nan(role_field(series, player_b_role, "rank"))
+                - numeric_or_nan(role_field(series, player_a_role, "rank"))
+            ),
+            "rank_points_diff": (
+                numeric_or_nan(role_field(series, player_a_role, "rank_points"))
+                - numeric_or_nan(role_field(series, player_b_role, "rank_points"))
+            ),
+            "h2h_diff": float(h2h_a - h2h_b),
+            "h2h_total": float(h2h_a + h2h_b),
+        }
+
+        # Diff and sum features from player snapshots
+        for key, value in player_a_snapshot.items():
+            row_data[f"{key}_diff"] = value - player_b_snapshot[key]
+            row_data[f"{key}_sum"] = value + player_b_snapshot[key]
+
+        rows.append(row_data)
+
+        # --- POST-MATCH updates (after features are extracted) ---
+        head_to_head[(winner_id, loser_id)] += 1
+
+        # Compute ELO deltas for history stats
+        winner_pre = winner_state.elo
+        loser_pre = loser_state.elo
+        winner_surface_pre = winner_state.current_surface_elo(surface)
+        loser_surface_pre = loser_state.current_surface_elo(surface)
+        winner_expected = elo_expected(winner_pre, loser_pre)
+        loser_expected = 1.0 - winner_expected
+        winner_post, loser_post = updated_elo(winner_pre, loser_pre, 1.0, config.k_factor)
+        winner_surface_post, loser_surface_post = updated_elo(
+            winner_surface_pre, loser_surface_pre, 1.0, config.k_factor
+        )
+
+        winner_stats = stats_from_row(
+            series, "winner",
+            surface=surface, match_date=match_date,
+            elo_delta=winner_post - winner_pre,
+            surface_elo_delta=winner_surface_post - winner_surface_pre,
+            expected_win_prob=winner_expected,
+            opponent_elo=loser_pre,
+            opponent_surface_elo=loser_surface_pre,
+        )
+        loser_stats = stats_from_row(
+            series, "loser",
+            surface=surface, match_date=match_date,
+            elo_delta=loser_post - loser_pre,
+            surface_elo_delta=loser_surface_post - loser_surface_pre,
+            expected_win_prob=loser_expected,
+            opponent_elo=winner_pre,
+            opponent_surface_elo=winner_surface_pre,
+        )
+
+        apply_match_result(
+            winner_state, loser_state, surface, match_date,
+            winner_stats, loser_stats, config.k_factor,
+        )
+
+    features = pd.DataFrame(rows)
+    features["match_date"] = pd.to_datetime(features["match_date"])
+    return features
