@@ -24,6 +24,7 @@ from sklearn.preprocessing import OneHotEncoder
 
 from tennis_predict.config import (
     CATEGORICAL_FEATURES,
+    CUTOFF_DATES_BY_TOUR,
     DEFAULT_RANDOM_STATE,
     META_COLUMNS,
     TARGET_COLUMN,
@@ -559,24 +560,34 @@ def split_frame(
     test_event: str,
     test_year: int,
     test_mode: str = "event",
+    tour: str | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Split features into train (before cutoff) and test.
 
     Args:
         features: full feature DataFrame.
-        cutoff_date: date string (e.g. '2025-12-31'). Train = matches on or before this date.
+        cutoff_date: date string (e.g. '2025-12-31'). Overridden by per-tour
+            cutoff from CUTOFF_DATES_BY_TOUR when tour is provided.
         test_event: tournament name for event-based test mode.
         test_year: year for event-based test mode.
         test_mode: 'date' = all matches after cutoff; 'event' = single tournament.
+        tour: optional tour name ('atp' or 'wta'). When provided and test_mode
+            is 'date', uses the per-tour cutoff date from config for balanced
+            test set sizes.
 
     Returns:
         (train, test) DataFrames.
     """
-    cutoff = pd.Timestamp(cutoff_date)
+    # Use per-tour cutoff when available (date mode only)
+    effective_cutoff = cutoff_date
+    if tour is not None and test_mode == "date":
+        effective_cutoff = CUTOFF_DATES_BY_TOUR.get(tour.lower(), cutoff_date)
+
+    cutoff = pd.Timestamp(effective_cutoff)
     train = features.loc[features["match_date"] <= cutoff].copy()
 
     if test_mode == "date":
-        test = date_slice(features, cutoff_date)
+        test = date_slice(features, effective_cutoff)
     else:
         test = event_slice(features, test_event, test_year)
 
@@ -584,7 +595,7 @@ def split_frame(
         raise ValueError("Training split is empty. Check the cutoff date.")
     if test.empty:
         raise ValueError(
-            f"Test split is empty. mode={test_mode}, cutoff={cutoff_date}, "
+            f"Test split is empty. mode={test_mode}, cutoff={effective_cutoff}, "
             f"event={test_event}, year={test_year}"
         )
     return train, test
@@ -610,6 +621,7 @@ def train_and_report(
         test_event=test_event,
         test_year=test_year,
         test_mode=test_mode,
+        tour=tour,
     )
     feat_cols = feature_columns(train)
     x_train = train[feat_cols]
@@ -650,11 +662,14 @@ def train_and_report(
     if not tourney_breakdown.empty:
         tourney_breakdown.to_csv(models_dir / "per_tournament.csv", index=False)
 
-    # Summary
+    # Summary — use the effective cutoff (per-tour override if applicable)
+    effective_cutoff = cutoff_date
+    if tour is not None and test_mode == "date":
+        effective_cutoff = CUTOFF_DATES_BY_TOUR.get(tour.lower(), cutoff_date)
     test_tournaments = int(test["tourney_name"].nunique()) if "tourney_name" in test.columns else 0
     summary = {
         "tour": tour,
-        "cutoff_date": cutoff_date,
+        "cutoff_date": effective_cutoff,
         "test_event": test_event,
         "test_year": test_year,
         "test_mode": test_mode,

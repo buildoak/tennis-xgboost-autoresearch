@@ -31,6 +31,16 @@ DEFAULT_TEST_EVENT = "Australian Open"
 DEFAULT_TEST_YEAR = 2024
 DEFAULT_TEST_MODE = "date"  # "date" = all matches after cutoff; "event" = single tournament
 
+# --- Per-tour cutoff dates for balanced test sets ---
+# ATP has dense 2026 data (607 matches after 2025-12-31).
+# WTA has sparse early-2026 data (335 matches after 2025-12-31).
+# Using an earlier WTA cutoff (2025-09-30 -> ~614 matches) balances the test
+# sets so COMBINED_ROC_AUC weights both tours equally in sample count.
+CUTOFF_DATES_BY_TOUR: dict[str, str] = {
+    "atp": "2025-12-31",
+    "wta": "2025-09-30",
+}
+
 # --- Model parameters ---
 DEFAULT_RANDOM_STATE = 42
 

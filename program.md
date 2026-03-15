@@ -36,7 +36,13 @@ bash gate.sh
 
 ## The System You're Improving
 
-Tennis match prediction via XGBoost with ELO-based features. Two separate models (ATP/WTA). ~132K ATP training matches, ~112K WTA, spanning 1985-2025. Validation: 607 ATP + 335 WTA matches from 2026.
+Tennis match prediction via XGBoost with ELO-based features. Two separate models (ATP/WTA). ~132K ATP training matches, ~112K WTA, spanning 1985-2025.
+
+**Validation split:** Per-tour temporal cutoffs for balanced test sets:
+- ATP: matches after 2025-12-31 (~607 test matches)
+- WTA: matches after 2025-09-30 (~614 test matches)
+
+The WTA cutoff is earlier because WTA has sparser early-2026 data (only 335 matches after 2025-12-31). Using per-tour cutoffs ensures COMBINED_ROC_AUC weights both tours equally by sample count. Cutoff dates are configured in `config.py` via `CUTOFF_DATES_BY_TOUR`.
 
 **Current architecture:**
 - ELO engine: K=48, surface-specific K (Hard=32, Clay=28, Grass=36), tournament-level K, recency-weighted K, Bayesian surface shrinkage (prior=20 matches)

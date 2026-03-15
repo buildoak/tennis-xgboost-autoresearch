@@ -1,608 +1,608 @@
 match_id,match_date,tourney_name,surface,round,player_a_name,player_b_name,winner_name,label,prob_player_a_wins,predicted_label,predicted_winner
-2026-9900-1,2026-01-02,United Cup,Hard,RR,Jaume Munar,Sebastian Baez,Sebastian Baez,0,0.7243846654891968,1,Jaume Munar
-2026-9900-2,2026-01-02,United Cup,Hard,RR,Stefanos Tsitsipas,Shintaro Mochizuki,Stefanos Tsitsipas,1,0.6790499091148376,1,Stefanos Tsitsipas
-2026-9900-3,2026-01-03,United Cup,Hard,RR,Zhizhen Zhang,Zizou Bergs,Zhizhen Zhang,1,0.2551604211330414,0,Zizou Bergs
-2026-9900-4,2026-01-03,United Cup,Hard,RR,Stan Wawrinka,Arthur Rinderknech,Stan Wawrinka,1,0.28008779883384705,0,Arthur Rinderknech
-2026-9900-5,2026-01-03,United Cup,Hard,RR,Taylor Fritz,Sebastian Baez,Sebastian Baez,0,0.7801935076713562,1,Taylor Fritz
-2026-9900-6,2026-01-03,United Cup,Hard,RR,Casper Ruud,Alex de Minaur,Casper Ruud,1,0.3399210274219513,0,Alex de Minaur
-2026-339-1,2026-01-04,Brisbane,Hard,R32,Frances Tiafoe,Aleksandar Vukic,Frances Tiafoe,1,0.6211783289909363,1,Frances Tiafoe
-2026-339-2,2026-01-04,Brisbane,Hard,R32,Camilo Ugo Carabelli,Learner Tien,Learner Tien,0,0.16061794757843018,0,Learner Tien
-2026-9900-7,2026-01-04,United Cup,Hard,RR,Billy Harris,Shintaro Mochizuki,Billy Harris,1,0.40374064445495605,0,Shintaro Mochizuki
-2026-9900-8,2026-01-04,United Cup,Hard,RR,Alexander Zverev,Tallon Griekspoor,Alexander Zverev,1,0.7487359046936035,1,Alexander Zverev
-2026-9900-9,2026-01-04,United Cup,Hard,RR,Zhizhen Zhang,Felix Auger-Aliassime,Felix Auger-Aliassime,0,0.13740961253643036,0,Felix Auger-Aliassime
-2026-9900-10,2026-01-04,United Cup,Hard,RR,Stan Wawrinka,Flavio Cobolli,Flavio Cobolli,0,0.2736894190311432,0,Flavio Cobolli
-2026-339-3,2026-01-05,Brisbane,Hard,R32,Quentin Halys,Alexei Popyrin,Quentin Halys,1,0.31331342458724976,0,Alexei Popyrin
-2026-339-4,2026-01-05,Brisbane,Hard,R32,Tomas Machac,Jiri Lehecka,Jiri Lehecka,0,0.2873454988002777,0,Jiri Lehecka
-2026-339-5,2026-01-05,Brisbane,Hard,R32,Valentin Vacherot,Sebastian Korda,Sebastian Korda,0,0.6231493353843689,1,Valentin Vacherot
-2026-339-6,2026-01-05,Brisbane,Hard,R32,Kamil Majchrzak,Daniel Altmaier,Kamil Majchrzak,1,0.4714880585670471,0,Daniel Altmaier
-2026-339-7,2026-01-05,Brisbane,Hard,R32,James Duckworth,Alex Michelsen,Alex Michelsen,0,0.3429386019706726,0,Alex Michelsen
-2026-339-8,2026-01-05,Brisbane,Hard,R32,Reilly Opelka,Dane Sweeny,Reilly Opelka,1,0.7028868198394775,1,Reilly Opelka
-2026-339-9,2026-01-05,Brisbane,Hard,R32,Marton Fucsovics,Daniil Medvedev,Daniil Medvedev,0,0.21651500463485718,0,Daniil Medvedev
-2026-336-1,2026-01-05,Hong Kong,Hard,R32,Damir Dzumhur,Nuno Borges,Nuno Borges,0,0.3337806165218353,0,Nuno Borges
-2026-336-2,2026-01-05,Hong Kong,Hard,R32,Adrian Mannarino,Marin Cilic,Marin Cilic,0,0.5622802972793579,1,Adrian Mannarino
-2026-336-3,2026-01-05,Hong Kong,Hard,R32,Yibing Wu,Fabian Marozsan,Yibing Wu,1,0.4094323217868805,0,Fabian Marozsan
-2026-9900-11,2026-01-05,United Cup,Hard,RR,Taylor Fritz,Jaume Munar,Taylor Fritz,1,0.7163768410682678,1,Taylor Fritz
-2026-9900-12,2026-01-05,United Cup,Hard,RR,Alexander Zverev,Hubert Hurkacz,Hubert Hurkacz,0,0.7868971824645996,1,Alexander Zverev
-2026-9900-13,2026-01-05,United Cup,Hard,RR,Casper Ruud,Jakub Mensik,Jakub Mensik,0,0.5651367902755737,1,Casper Ruud
-2026-9900-14,2026-01-05,United Cup,Hard,RR,Billy Harris,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.23080307245254517,0,Stefanos Tsitsipas
-2026-339-10,2026-01-06,Brisbane,Hard,R32,Alejandro Davidovich Fokina,Brandon Nakashima,Brandon Nakashima,0,0.6511353850364685,1,Alejandro Davidovich Fokina
-2026-339-11,2026-01-06,Brisbane,Hard,R32,Denis Shapovalov,Raphael Collignon,Raphael Collignon,0,0.6217499375343323,1,Denis Shapovalov
-2026-339-12,2026-01-06,Brisbane,Hard,R32,Grigor Dimitrov,Pablo Carreno Busta,Grigor Dimitrov,1,0.6895858645439148,1,Grigor Dimitrov
-2026-339-13,2026-01-06,Brisbane,Hard,R32,Tommy Paul,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.5590468049049377,1,Tommy Paul
-2026-339-14,2026-01-06,Brisbane,Hard,R32,Cameron Norrie,Ugo Humbert,Cameron Norrie,1,0.4724271297454834,0,Ugo Humbert
-2026-339-15,2026-01-06,Brisbane,Hard,R32,Adam Walton,Rinky Hijikata,Rinky Hijikata,0,0.48148760199546814,0,Rinky Hijikata
-2026-339-16,2026-01-06,Brisbane,Hard,R32,Nick Kyrgios,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.7971782088279724,1,Nick Kyrgios
-2026-336-4,2026-01-06,Hong Kong,Hard,R32,Michael Mmoh,Alejandro Tabilo,Michael Mmoh,1,0.4255663752555847,0,Alejandro Tabilo
-2026-336-5,2026-01-06,Hong Kong,Hard,R32,Rei Sakamoto,Lorenzo Sonego,Lorenzo Sonego,0,0.2484489381313324,0,Lorenzo Sonego
-2026-336-6,2026-01-06,Hong Kong,Hard,R32,Jesper de Jong,Gabriel Diallo,Gabriel Diallo,0,0.26136115193367004,0,Gabriel Diallo
-2026-336-7,2026-01-06,Hong Kong,Hard,R32,Alexandre Muller,Miomir Kecmanovic,Alexandre Muller,1,0.4436923861503601,0,Miomir Kecmanovic
-2026-336-8,2026-01-06,Hong Kong,Hard,R32,Tomas Martin Etcheverry,Valentin Royer,Tomas Martin Etcheverry,1,0.5472047328948975,1,Tomas Martin Etcheverry
-2026-336-9,2026-01-06,Hong Kong,Hard,R32,Mariano Navone,Coleman Wong,Coleman Wong,0,0.39616262912750244,0,Coleman Wong
-2026-336-10,2026-01-06,Hong Kong,Hard,R32,Francisco Comesana,Juncheng Shang,Juncheng Shang,0,0.4931817948818207,0,Juncheng Shang
-2026-336-11,2026-01-06,Hong Kong,Hard,R32,Marcos Giron,Laslo Djere,Marcos Giron,1,0.558464765548706,1,Marcos Giron
-2026-336-12,2026-01-06,Hong Kong,Hard,R32,Jan-Lennard Struff,Botic van de Zandschulp,Botic van de Zandschulp,0,0.5596073865890503,1,Jan-Lennard Struff
-2026-9900-15,2026-01-06,United Cup,Hard,RR,Felix Auger-Aliassime,Zizou Bergs,Zizou Bergs,0,0.7605096101760864,1,Felix Auger-Aliassime
-2026-9900-16,2026-01-06,United Cup,Hard,RR,Arthur Rinderknech,Flavio Cobolli,Arthur Rinderknech,1,0.4513746201992035,0,Flavio Cobolli
-2026-9900-17,2026-01-06,United Cup,Hard,RR,Alex de Minaur,Jakub Mensik,Alex de Minaur,1,0.5145133137702942,1,Alex de Minaur
-2026-339-17,2026-01-07,Brisbane,Hard,R16,Daniil Medvedev,Frances Tiafoe,Daniil Medvedev,1,0.7589569091796875,1,Daniil Medvedev
-2026-339-18,2026-01-07,Brisbane,Hard,R16,Sebastian Korda,Jiri Lehecka,Sebastian Korda,1,0.3778742849826813,0,Jiri Lehecka
-2026-339-19,2026-01-07,Brisbane,Hard,R16,Alex Michelsen,Learner Tien,Alex Michelsen,1,0.2845204770565033,0,Learner Tien
-2026-339-20,2026-01-07,Brisbane,Hard,R16,Kamil Majchrzak,Reilly Opelka,Kamil Majchrzak,1,0.37898948788642883,0,Reilly Opelka
-2026-336-13,2026-01-07,Hong Kong,Hard,R16,Tomas Martin Etcheverry,Lorenzo Musetti,Lorenzo Musetti,0,0.3281671702861786,0,Lorenzo Musetti
-2026-336-14,2026-01-07,Hong Kong,Hard,R16,Marin Cilic,Nuno Borges,Nuno Borges,0,0.5730211138725281,1,Marin Cilic
-2026-336-15,2026-01-07,Hong Kong,Hard,R16,Gabriel Diallo,Coleman Wong,Coleman Wong,0,0.6177617907524109,1,Gabriel Diallo
-2026-336-16,2026-01-07,Hong Kong,Hard,R16,Andrey Rublev,Yibing Wu,Andrey Rublev,1,0.6493219137191772,1,Andrey Rublev
-2026-9900-19,2026-01-07,United Cup,Hard,RR,Hubert Hurkacz,Tallon Griekspoor,Hubert Hurkacz,1,0.63141268491745,1,Hubert Hurkacz
-2026-9900-18,2026-01-07,United Cup,Hard,QF,Taylor Fritz,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.6603463888168335,1,Taylor Fritz
-2026-9900-20,2026-01-07,United Cup,Hard,QF,Stan Wawrinka,Sebastian Baez,Sebastian Baez,0,0.5064995884895325,1,Stan Wawrinka
-2026-339-21,2026-01-08,Brisbane,Hard,R16,Cameron Norrie,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.7692949771881104,1,Cameron Norrie
-2026-339-22,2026-01-08,Brisbane,Hard,R16,Quentin Halys,Brandon Nakashima,Brandon Nakashima,0,0.3144831657409668,0,Brandon Nakashima
-2026-339-23,2026-01-08,Brisbane,Hard,R16,Rinky Hijikata,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.33478426933288574,0,Giovanni Mpetshi Perricard
-2026-339-24,2026-01-08,Brisbane,Hard,R16,Grigor Dimitrov,Raphael Collignon,Raphael Collignon,0,0.6872361302375793,1,Grigor Dimitrov
-2026-336-17,2026-01-08,Hong Kong,Hard,R16,Marcos Giron,Alexandre Muller,Marcos Giron,1,0.609014093875885,1,Marcos Giron
-2026-336-18,2026-01-08,Hong Kong,Hard,R16,Lorenzo Sonego,Juncheng Shang,Juncheng Shang,0,0.678501546382904,1,Lorenzo Sonego
-2026-336-19,2026-01-08,Hong Kong,Hard,R16,Botic Van De Zandschulp,Alexander Bublik,Alexander Bublik,0,0.4518496096134186,0,Alexander Bublik
-2026-336-20,2026-01-08,Hong Kong,Hard,R16,Karen Khachanov,Michael Mmoh,Michael Mmoh,0,0.7010802030563354,1,Karen Khachanov
-2026-9900-21,2026-01-08,United Cup,Hard,QF,Zizou Bergs,Jakub Mensik,Zizou Bergs,1,0.34636417031288147,0,Jakub Mensik
-2026-339-25,2026-01-09,Brisbane,Hard,QF,Aleksandar Kovacevic,Giovanni Mpetshi Perricard,Aleksandar Kovacevic,1,0.28659963607788086,0,Giovanni Mpetshi Perricard
-2026-339-26,2026-01-09,Brisbane,Hard,QF,Brandon Nakashima,Raphael Collignon,Brandon Nakashima,1,0.6101658940315247,1,Brandon Nakashima
-2026-339-27,2026-01-09,Brisbane,Hard,QF,Sebastian Korda,Alex Michelsen,Alex Michelsen,0,0.5803402662277222,1,Sebastian Korda
-2026-339-28,2026-01-09,Brisbane,Hard,QF,Daniil Medvedev,Kamil Majchrzak,Daniil Medvedev,1,0.7038708925247192,1,Daniil Medvedev
-2026-336-21,2026-01-09,Hong Kong,Hard,QF,Lorenzo Musetti,Coleman Wong,Lorenzo Musetti,1,0.6863012313842773,1,Lorenzo Musetti
-2026-336-22,2026-01-09,Hong Kong,Hard,QF,Andrey Rublev,Nuno Borges,Andrey Rublev,1,0.5947332978248596,1,Andrey Rublev
-2026-336-23,2026-01-09,Hong Kong,Hard,QF,Marcos Giron,Michael Mmoh,Marcos Giron,1,0.5269842743873596,1,Marcos Giron
-2026-336-24,2026-01-09,Hong Kong,Hard,QF,Alexander Bublik,Juncheng Shang,Alexander Bublik,1,0.7399675250053406,1,Alexander Bublik
-2026-9900-22,2026-01-09,United Cup,Hard,QF,Hubert Hurkacz,Alex de Minaur,Alex de Minaur,0,0.3896706998348236,0,Alex de Minaur
-2026-339-29,2026-01-10,Brisbane,Hard,SF,Aleksandar Kovacevic,Brandon Nakashima,Brandon Nakashima,0,0.2571301758289337,0,Brandon Nakashima
-2026-339-30,2026-01-10,Brisbane,Hard,SF,Daniil Medvedev,Alex Michelsen,Daniil Medvedev,1,0.6702924966812134,1,Daniil Medvedev
-2026-336-25,2026-01-10,Hong Kong,Hard,SF,Andrey Rublev,Lorenzo Musetti,Lorenzo Musetti,0,0.38249436020851135,0,Lorenzo Musetti
-2026-336-26,2026-01-10,Hong Kong,Hard,SF,Marcos Giron,Alexander Bublik,Alexander Bublik,0,0.3622605502605438,0,Alexander Bublik
-2026-9900-23,2026-01-10,United Cup,Hard,SF,Stan Wawrinka,Zizou Bergs,Zizou Bergs,0,0.3023489713668823,0,Zizou Bergs
-2026-9900-24,2026-01-10,United Cup,Hard,SF,Taylor Fritz,Hubert Hurkacz,Hubert Hurkacz,0,0.5861493349075317,1,Taylor Fritz
-2026-339-31,2026-01-11,Brisbane,Hard,F,Daniil Medvedev,Brandon Nakashima,Daniil Medvedev,1,0.6739210486412048,1,Daniil Medvedev
-2026-336-27,2026-01-11,Hong Kong,Hard,F,Alexander Bublik,Lorenzo Musetti,Alexander Bublik,1,0.41639983654022217,0,Lorenzo Musetti
-2026-9900-25,2026-01-11,United Cup,Hard,F,Stan Wawrinka,Hubert Hurkacz,Hubert Hurkacz,0,0.2362617552280426,0,Hubert Hurkacz
-2026-8998-1,2026-01-12,Adelaide,Hard,R32,Reilly Opelka,Alexei Popyrin,Reilly Opelka,1,0.4767391085624695,0,Alexei Popyrin
-2026-8998-2,2026-01-12,Adelaide,Hard,R32,Miomir Kecmanovic,Valentin Vacherot,Valentin Vacherot,0,0.3157491683959961,0,Valentin Vacherot
-2026-8998-3,2026-01-12,Adelaide,Hard,R32,Daniel Altmaier,Jaume Munar,Jaume Munar,0,0.3728051483631134,0,Jaume Munar
-2026-8998-4,2026-01-12,Adelaide,Hard,R32,Thanasi Kokkinakis,Sebastian Korda,Thanasi Kokkinakis,1,0.3372820019721985,0,Sebastian Korda
-2026-8998-5,2026-01-12,Adelaide,Hard,R32,Ugo Humbert,Terence Atmane,Ugo Humbert,1,0.6922590732574463,1,Ugo Humbert
-2026-301-1,2026-01-12,Auckland,Hard,R32,Cameron Norrie,Hugo Gaston,Cameron Norrie,1,0.8013367056846619,1,Cameron Norrie
-2026-301-2,2026-01-12,Auckland,Hard,R32,Jenson Brooksby,James Watt,Jenson Brooksby,1,0.7540283799171448,1,Jenson Brooksby
-2026-301-3,2026-01-12,Auckland,Hard,R32,Francisco Comesana,Valentin Royer,Francisco Comesana,1,0.4025168716907501,0,Valentin Royer
-2026-301-4,2026-01-12,Auckland,Hard,R32,Adrian Mannarino,Eliot Spizzirri,Eliot Spizzirri,0,0.6410887837409973,1,Adrian Mannarino
-2026-301-5,2026-01-12,Auckland,Hard,R32,Sebastian Baez,Emilio Nava,Sebastian Baez,1,0.546393871307373,1,Sebastian Baez
-2026-8998-6,2026-01-13,Adelaide,Hard,R32,James Duckworth,Tomas Machac,Tomas Machac,0,0.32207760214805603,0,Tomas Machac
-2026-8998-7,2026-01-13,Adelaide,Hard,R32,Quentin Halys,Jacob Fearnley,Quentin Halys,1,0.5803430676460266,1,Quentin Halys
-2026-8998-8,2026-01-13,Adelaide,Hard,R32,Rinky Hijikata,Tristan Schoolkate,Rinky Hijikata,1,0.565294086933136,1,Rinky Hijikata
-2026-8998-9,2026-01-13,Adelaide,Hard,R32,Damir Dzumhur,Alexander Shevchenko,Alexander Shevchenko,0,0.44877493381500244,0,Alexander Shevchenko
-2026-8998-10,2026-01-13,Adelaide,Hard,R32,Stefanos Tsitsipas,Aleksandar Vukic,Aleksandar Vukic,0,0.7469936013221741,1,Stefanos Tsitsipas
-2026-8998-11,2026-01-13,Adelaide,Hard,R32,Marton Fucsovics,Ethan Quinn,Marton Fucsovics,1,0.5235808491706848,1,Marton Fucsovics
-2026-8998-12,2026-01-13,Adelaide,Hard,R32,Andrea Vavassori,Gabriel Diallo,Andrea Vavassori,1,0.1533530205488205,0,Gabriel Diallo
-2026-301-6,2026-01-13,Auckland,Hard,R32,Gael Monfils,Fabian Marozsan,Fabian Marozsan,0,0.29117050766944885,0,Fabian Marozsan
-2026-301-7,2026-01-13,Auckland,Hard,R32,Mariano Navone,Alex Michelsen,Alex Michelsen,0,0.26893264055252075,0,Alex Michelsen
-2026-301-8,2026-01-13,Auckland,Hard,R32,Marcos Giron,Alexandre Muller,Marcos Giron,1,0.6126309037208557,1,Marcos Giron
-2026-301-9,2026-01-13,Auckland,Hard,R32,Aleksandar Kovacevic,Hamad Medjedovic,Hamad Medjedovic,0,0.35926371812820435,0,Hamad Medjedovic
-2026-301-10,2026-01-13,Auckland,Hard,R32,Roberto Bautista Agut,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.24920330941677094,0,Giovanni Mpetshi Perricard
-2026-301-11,2026-01-13,Auckland,Hard,R32,Alejandro Tabilo,Camilo Ugo Carabelli,Alejandro Tabilo,1,0.6360843777656555,1,Alejandro Tabilo
-2026-301-12,2026-01-13,Auckland,Hard,R32,Nuno Borges,Tomas Martin Etcheverry,Nuno Borges,1,0.4722628593444824,0,Tomas Martin Etcheverry
-2026-8998-13,2026-01-14,Adelaide,Hard,R16,Alejandro Davidovich Fokina,Rinky Hijikata,Alejandro Davidovich Fokina,1,0.6737564206123352,1,Alejandro Davidovich Fokina
-2026-8998-14,2026-01-14,Adelaide,Hard,R16,Reilly Opelka,Tommy Paul,Tommy Paul,0,0.4022032618522644,0,Tommy Paul
-2026-8998-15,2026-01-14,Adelaide,Hard,R16,Jaume Munar,Francisco Cerundolo,Jaume Munar,1,0.502195417881012,1,Jaume Munar
-2026-8998-16,2026-01-14,Adelaide,Hard,R16,Tallon Griekspoor,Ugo Humbert,Ugo Humbert,0,0.41290879249572754,0,Ugo Humbert
-2026-8998-17,2026-01-14,Adelaide,Hard,R16,Thanasi Kokkinakis,Valentin Vacherot,Valentin Vacherot,0,0.5063249468803406,1,Thanasi Kokkinakis
-2026-8998-18,2026-01-14,Adelaide,Hard,R16,Quentin Halys,Tomas Machac,Tomas Machac,0,0.3768804371356964,0,Tomas Machac
-2026-8998-19,2026-01-14,Adelaide,Hard,R16,Marton Fucsovics,Alexander Shevchenko,Alexander Shevchenko,0,0.46734619140625,0,Alexander Shevchenko
-2026-8998-20,2026-01-14,Adelaide,Hard,R16,Aleksandar Vukic,Andrea Vavassori,Aleksandar Vukic,1,0.5870694518089294,1,Aleksandar Vukic
-2026-301-13,2026-01-14,Auckland,Hard,R16,Hamad Medjedovic,Jakub Mensik,Jakub Mensik,0,0.28218480944633484,0,Jakub Mensik
-2026-301-14,2026-01-14,Auckland,Hard,R16,Francisco Comesana,Ben Shelton,Ben Shelton,0,0.27416089177131653,0,Ben Shelton
-2026-301-15,2026-01-14,Auckland,Hard,R16,Casper Ruud,Fabian Marozsan,Fabian Marozsan,0,0.6346350908279419,1,Casper Ruud
-2026-301-16,2026-01-14,Auckland,Hard,R16,Alejandro Tabilo,Luciano Darderi,Luciano Darderi,0,0.6591764092445374,1,Alejandro Tabilo
-2026-301-17,2026-01-14,Auckland,Hard,R16,Cameron Norrie,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.5100778341293335,1,Cameron Norrie
-2026-301-18,2026-01-14,Auckland,Hard,R16,Marcos Giron,Alex Michelsen,Marcos Giron,1,0.4514200985431671,0,Alex Michelsen
-2026-301-19,2026-01-14,Auckland,Hard,R16,Sebastian Baez,Jenson Brooksby,Sebastian Baez,1,0.25885793566703796,0,Jenson Brooksby
-2026-301-20,2026-01-14,Auckland,Hard,R16,Nuno Borges,Eliot Spizzirri,Eliot Spizzirri,0,0.551147997379303,1,Nuno Borges
-2026-8998-21,2026-01-15,Adelaide,Hard,QF,Jaume Munar,Tomas Machac,Tomas Machac,0,0.5184774994850159,1,Jaume Munar
-2026-8998-22,2026-01-15,Adelaide,Hard,QF,Tommy Paul,Aleksandar Vukic,Tommy Paul,1,0.781211793422699,1,Tommy Paul
-2026-8998-23,2026-01-15,Adelaide,Hard,QF,Ugo Humbert,Alexander Shevchenko,Ugo Humbert,1,0.7369534969329834,1,Ugo Humbert
-2026-8998-24,2026-01-15,Adelaide,Hard,QF,Alejandro Davidovich Fokina,Valentin Vacherot,Alejandro Davidovich Fokina,1,0.49681052565574646,0,Valentin Vacherot
-2026-301-21,2026-01-15,Auckland,Hard,QF,Marcos Giron,Luciano Darderi,Marcos Giron,1,0.6555687189102173,1,Marcos Giron
-2026-8998-25,2026-01-16,Adelaide,Hard,SF,Tommy Paul,Tomas Machac,Tomas Machac,0,0.5888837575912476,1,Tommy Paul
-2026-8998-26,2026-01-16,Adelaide,Hard,SF,Ugo Humbert,Alejandro Davidovich Fokina,Ugo Humbert,1,0.5504262447357178,1,Ugo Humbert
-2026-301-24,2026-01-16,Auckland,Hard,QF,Sebastian Baez,Ben Shelton,Sebastian Baez,1,0.19743400812149048,0,Ben Shelton
-2026-301-25,2026-01-16,Auckland,Hard,QF,Giovanni Mpetshi Perricard,Jakub Mensik,Jakub Mensik,0,0.36604639887809753,0,Jakub Mensik
-2026-301-26,2026-01-16,Auckland,Hard,QF,Fabian Marozsan,Eliot Spizzirri,Fabian Marozsan,1,0.6193670630455017,1,Fabian Marozsan
-2026-301-22,2026-01-16,Auckland,Hard,SF,Fabian Marozsan,Jakub Mensik,Jakub Mensik,0,0.2642480731010437,0,Jakub Mensik
-2026-301-23,2026-01-16,Auckland,Hard,SF,Marcos Giron,Sebastian Baez,Sebastian Baez,0,0.5949876308441162,1,Marcos Giron
-2026-8998-27,2026-01-17,Adelaide,Hard,F,Ugo Humbert,Tomas Machac,Tomas Machac,0,0.6074995994567871,1,Ugo Humbert
-2026-301-27,2026-01-17,Auckland,Hard,F,Sebastian Baez,Jakub Mensik,Jakub Mensik,0,0.22154495120048523,0,Jakub Mensik
-2026-580-1,2026-01-20,Australian Open,Hard,R128,Adam Walton,Carlos Alcaraz,Carlos Alcaraz,0,0.0476241372525692,0,Carlos Alcaraz
-2026-580-2,2026-01-20,Australian Open,Hard,R128,Yannick Hanfmann,Zachary Svajda,Yannick Hanfmann,1,0.7481203675270081,1,Yannick Hanfmann
-2026-580-3,2026-01-20,Australian Open,Hard,R128,Zhizhen Zhang,Sebastian Korda,Zhizhen Zhang,1,0.24217531085014343,0,Sebastian Korda
-2026-580-4,2026-01-20,Australian Open,Hard,R128,Corentin Moutet,Tristan Schoolkate,Corentin Moutet,1,0.6398797035217285,1,Corentin Moutet
-2026-580-5,2026-01-20,Australian Open,Hard,R128,Tommy Paul,Aleksandar Kovacevic,Tommy Paul,1,0.8616260886192322,1,Tommy Paul
-2026-580-6,2026-01-20,Australian Open,Hard,R128,Aleksandar Vukic,Thiago Tirante,Thiago Tirante,0,0.5827898383140564,1,Aleksandar Vukic
-2026-580-7,2026-01-20,Australian Open,Hard,R128,Reilly Opelka,Victor Lilov,Reilly Opelka,1,0.7793649435043335,1,Reilly Opelka
-2026-580-8,2026-01-20,Australian Open,Hard,R128,Alejandro Davidovich Fokina,Filip Misolic,Alejandro Davidovich Fokina,1,0.8234246969223022,1,Alejandro Davidovich Fokina
-2026-580-9,2026-01-20,Australian Open,Hard,R128,Alexander Bublik,Jenson Brooksby,Alexander Bublik,1,0.6005681157112122,1,Alexander Bublik
-2026-580-10,2026-01-20,Australian Open,Hard,R128,Marton Fucsovics,Federico Ugo Carabelli,Marton Fucsovics,1,0.5838894248008728,1,Marton Fucsovics
-2026-580-11,2026-01-20,Australian Open,Hard,R128,Tomas Martin Etcheverry,Miomir Kecmanovic,Tomas Martin Etcheverry,1,0.5578488111495972,1,Tomas Martin Etcheverry
-2026-580-12,2026-01-20,Australian Open,Hard,R128,Flavio Cobolli,Arthur Fery,Arthur Fery,0,0.7917891144752502,1,Flavio Cobolli
-2026-580-13,2026-01-20,Australian Open,Hard,R128,Jason Kubler,Frances Tiafoe,Frances Tiafoe,0,0.21275724470615387,0,Frances Tiafoe
-2026-580-14,2026-01-20,Australian Open,Hard,R128,Mackenzie Mcdonald,Alex De Minaur,Alex De Minaur,0,0.12613455951213837,0,Alex De Minaur
-2026-580-15,2026-01-20,Australian Open,Hard,R128,Alexander Zverev,Gabriel Diallo,Alexander Zverev,1,0.7261897325515747,1,Alexander Zverev
-2026-580-16,2026-01-20,Australian Open,Hard,R128,Alexei Popyrin,Arthur Muller,Arthur Muller,0,0.7842963337898254,1,Alexei Popyrin
-2026-580-17,2026-01-20,Australian Open,Hard,R128,Cameron Norrie,Benjamin Bonzi,Cameron Norrie,1,0.6315374374389648,1,Cameron Norrie
-2026-580-18,2026-01-20,Australian Open,Hard,R128,Zhizhen Zhang,Francisco Cerundolo,Francisco Cerundolo,0,0.2974608242511749,0,Francisco Cerundolo
-2026-580-19,2026-01-20,Australian Open,Hard,R128,Damir Dzumhur,Liam Draxl,Damir Dzumhur,1,0.6559341549873352,1,Damir Dzumhur
-2026-580-20,2026-01-20,Australian Open,Hard,R128,Jaime Faria,Aleksandar Blockx,Jaime Faria,1,0.42806628346443176,0,Aleksandar Blockx
-2026-580-21,2026-01-20,Australian Open,Hard,R128,Andrey Rublev,Matteo Arnaldi,Andrey Rublev,1,0.6553680896759033,1,Andrey Rublev
-2026-580-22,2026-01-20,Australian Open,Hard,R128,Daniil Medvedev,Jesper de Jong,Daniil Medvedev,1,0.8731791973114014,1,Daniil Medvedev
-2026-580-23,2026-01-20,Australian Open,Hard,R128,Quentin Halys,Alejandro Tabilo,Quentin Halys,1,0.4193268120288849,0,Alejandro Tabilo
-2026-580-24,2026-01-20,Australian Open,Hard,R128,Kamil Majchrzak,Jacob Fearnley,Kamil Majchrzak,1,0.6812080144882202,1,Kamil Majchrzak
-2026-580-25,2026-01-20,Australian Open,Hard,R128,Arthur Rinderknech,Fabian Marozsan,Fabian Marozsan,0,0.544039785861969,1,Arthur Rinderknech
-2026-580-26,2026-01-20,Australian Open,Hard,R128,Marcos Giron,Learner Tien,Learner Tien,0,0.46103888750076294,0,Learner Tien
-2026-580-27,2026-01-20,Australian Open,Hard,R128,Elias Ymer,Aleksandr Shevchenko,Aleksandr Shevchenko,0,0.38742685317993164,0,Aleksandr Shevchenko
-2026-580-28,2026-01-20,Australian Open,Hard,R128,Jordan Thompson,Juan Manuel Cerundolo,Jordan Thompson,1,0.6431429982185364,1,Jordan Thompson
-2026-580-29,2026-01-20,Australian Open,Hard,R128,Nuno Borges,Felix Auger Aliassime,Nuno Borges,1,0.21182063221931458,0,Felix Auger Aliassime
-2026-580-30,2026-01-20,Australian Open,Hard,R128,Lorenzo Musetti,Arthur Collignon,Lorenzo Musetti,1,0.724743127822876,1,Lorenzo Musetti
-2026-580-31,2026-01-20,Australian Open,Hard,R128,Carlos Taberner,Lorenzo Sonego,Lorenzo Sonego,0,0.22534024715423584,0,Lorenzo Sonego
-2026-580-32,2026-01-20,Australian Open,Hard,R128,Grigor Dimitrov,Tomas Machac,Tomas Machac,0,0.5780085325241089,1,Grigor Dimitrov
-2026-580-33,2026-01-20,Australian Open,Hard,R128,Stefanos Tsitsipas,Shintaro Mochizuki,Stefanos Tsitsipas,1,0.833855152130127,1,Stefanos Tsitsipas
-2026-580-34,2026-01-20,Australian Open,Hard,R128,Jiri Lehecka,Rodrigo Gea,Rodrigo Gea,0,0.8749383687973022,1,Jiri Lehecka
-2026-580-35,2026-01-20,Australian Open,Hard,R128,Stan Wawrinka,Laslo Djere,Stan Wawrinka,1,0.5752436518669128,1,Stan Wawrinka
-2026-580-36,2026-01-20,Australian Open,Hard,R128,Jan Lennard Struff,Vit Kopriva,Vit Kopriva,0,0.7609707117080688,1,Jan Lennard Struff
-2026-580-37,2026-01-20,Australian Open,Hard,R128,Taylor Fritz,Valentin Royer,Taylor Fritz,1,0.8917598128318787,1,Taylor Fritz
-2026-580-38,2026-01-20,Australian Open,Hard,R128,Pablo Carreno Busta,Jakub Mensik,Jakub Mensik,0,0.3038019835948944,0,Jakub Mensik
-2026-580-39,2026-01-20,Australian Open,Hard,R128,Rei Sakamoto,Rodrigo Jodar,Rodrigo Jodar,0,0.5924233794212341,1,Rei Sakamoto
-2026-580-40,2026-01-20,Australian Open,Hard,R128,Hubert Hurkacz,Zizou Bergs,Hubert Hurkacz,1,0.6944597363471985,1,Hubert Hurkacz
-2026-580-41,2026-01-20,Australian Open,Hard,R128,Tallon Griekspoor,Patrick Quinn,Patrick Quinn,0,0.7749371528625488,1,Tallon Griekspoor
-2026-580-42,2026-01-20,Australian Open,Hard,R128,Botic Van De Zandschulp,Brandon Nakashima,Botic Van De Zandschulp,1,0.37411734461784363,0,Brandon Nakashima
-2026-580-43,2026-01-20,Australian Open,Hard,R128,Roberto Bautista Agut,Juncheng Shang,Juncheng Shang,0,0.483686625957489,0,Juncheng Shang
-2026-580-44,2026-01-20,Australian Open,Hard,R128,Francesco Maestrelli,Terence Atmane,Francesco Maestrelli,1,0.37798240780830383,0,Terence Atmane
-2026-580-45,2026-01-20,Australian Open,Hard,R128,Novak Djokovic,Pedro Martinez,Novak Djokovic,1,0.9541816711425781,1,Novak Djokovic
-2026-580-46,2026-01-20,Australian Open,Hard,R128,Dane Sweeny,Ben Shelton,Ben Shelton,0,0.11240832507610321,0,Ben Shelton
-2026-580-47,2026-01-20,Australian Open,Hard,R128,Martin Damm,Elliot Vacherot,Elliot Vacherot,0,0.30055248737335205,0,Elliot Vacherot
-2026-580-48,2026-01-20,Australian Open,Hard,R128,Adrian Mannarino,Rinky Hijikata,Rinky Hijikata,0,0.6513340473175049,1,Adrian Mannarino
-2026-580-49,2026-01-20,Australian Open,Hard,R128,Denis Shapovalov,Bu Yunchaokete,Denis Shapovalov,1,0.5910125970840454,1,Denis Shapovalov
-2026-580-50,2026-01-20,Australian Open,Hard,R128,Marin Cilic,Daniel Altmaier,Marin Cilic,1,0.6762717962265015,1,Marin Cilic
-2026-580-51,2026-01-20,Australian Open,Hard,R128,Jaume Munar,Jakub Svrcina,Jaume Munar,1,0.8017812371253967,1,Jaume Munar
-2026-580-52,2026-01-20,Australian Open,Hard,R128,Casper Ruud,Mattia Bellucci,Casper Ruud,1,0.8091349601745605,1,Casper Ruud
-2026-580-53,2026-01-20,Australian Open,Hard,R128,Karen Khachanov,Alex Michelsen,Karen Khachanov,1,0.621649980545044,1,Karen Khachanov
-2026-580-54,2026-01-20,Australian Open,Hard,R128,Christopher Oconnell,Sumit Basavareddy,Sumit Basavareddy,0,0.5190989375114441,1,Christopher Oconnell
-2026-580-55,2026-01-20,Australian Open,Hard,R128,Sebastian Baez,Giovanni Mpetshi Perricard,Sebastian Baez,1,0.42358142137527466,0,Giovanni Mpetshi Perricard
-2026-580-56,2026-01-20,Australian Open,Hard,R128,Cristian Garin,Luciano Darderi,Luciano Darderi,0,0.5369327068328857,1,Cristian Garin
-2026-580-57,2026-01-20,Australian Open,Hard,R128,Yibing Wu,Edoardo Spizzirri,Edoardo Spizzirri,0,0.46231719851493835,0,Edoardo Spizzirri
-2026-580-58,2026-01-20,Australian Open,Hard,R128,Mariano Navone,Hamad Medjedovic,Hamad Medjedovic,0,0.3366391658782959,0,Hamad Medjedovic
-2026-580-59,2026-01-20,Australian Open,Hard,R128,Hugo Gaston,Jannik Sinner,Jannik Sinner,0,0.040059495717287064,0,Jannik Sinner
-2026-580-60,2026-01-20,Australian Open,Hard,R128,James Duckworth,Maximilian Marterer,James Duckworth,1,0.6913089752197266,1,James Duckworth
-2026-580-61,2026-01-20,Australian Open,Hard,R64,Yannick Hanfmann,Carlos Alcaraz,Carlos Alcaraz,0,0.049564410001039505,0,Carlos Alcaraz
-2026-580-62,2026-01-20,Australian Open,Hard,R64,Zhizhen Zhang,Corentin Moutet,Corentin Moutet,0,0.3459283709526062,0,Corentin Moutet
-2026-580-63,2026-01-20,Australian Open,Hard,R64,Reilly Opelka,Tommy Paul,Tommy Paul,0,0.3223525881767273,0,Tommy Paul
-2026-580-64,2026-01-20,Australian Open,Hard,R64,Alejandro Davidovich Fokina,Thiago Tirante,Alejandro Davidovich Fokina,1,0.8004107475280762,1,Alejandro Davidovich Fokina
-2026-580-65,2026-01-20,Australian Open,Hard,R64,Marton Fucsovics,Alexander Bublik,Alexander Bublik,0,0.23674413561820984,0,Alexander Bublik
-2026-580-66,2026-01-20,Australian Open,Hard,R64,Tomas Martin Etcheverry,Arthur Fery,Tomas Martin Etcheverry,1,0.7645041942596436,1,Tomas Martin Etcheverry
-2026-580-67,2026-01-20,Australian Open,Hard,R64,Jason Kubler,Frances Tiafoe,Frances Tiafoe,0,0.23098184168338776,0,Frances Tiafoe
-2026-580-68,2026-01-20,Australian Open,Hard,R64,Alex De Minaur,Hamad Medjedovic,Alex De Minaur,1,0.8276196718215942,1,Alex De Minaur
-2026-580-69,2026-01-20,Australian Open,Hard,R64,Alexander Zverev,Arthur Muller,Alexander Zverev,1,0.9463412165641785,1,Alexander Zverev
-2026-580-70,2026-01-20,Australian Open,Hard,R64,Cameron Norrie,Benjamin Bonzi,Cameron Norrie,1,0.6176910996437073,1,Cameron Norrie
-2026-580-71,2026-01-20,Australian Open,Hard,R64,Damir Dzumhur,Francisco Cerundolo,Francisco Cerundolo,0,0.22220757603645325,0,Francisco Cerundolo
-2026-580-72,2026-01-20,Australian Open,Hard,R64,Andrey Rublev,Jaime Faria,Andrey Rublev,1,0.8606858849525452,1,Andrey Rublev
-2026-580-73,2026-01-20,Australian Open,Hard,R64,Daniil Medvedev,Quentin Halys,Daniil Medvedev,1,0.8728995323181152,1,Daniil Medvedev
-2026-580-74,2026-01-20,Australian Open,Hard,R64,Kamil Majchrzak,Fabian Marozsan,Fabian Marozsan,0,0.38943642377853394,0,Fabian Marozsan
-2026-580-75,2026-01-20,Australian Open,Hard,R64,Aleksandr Shevchenko,Learner Tien,Learner Tien,0,0.2698078155517578,0,Learner Tien
-2026-580-76,2026-01-20,Australian Open,Hard,R64,Jordan Thompson,Nuno Borges,Nuno Borges,0,0.39694744348526,0,Nuno Borges
-2026-580-77,2026-01-20,Australian Open,Hard,R64,Lorenzo Sonego,Lorenzo Musetti,Lorenzo Musetti,0,0.29819831252098083,0,Lorenzo Musetti
-2026-580-78,2026-01-20,Australian Open,Hard,R64,Stefanos Tsitsipas,Tomas Machac,Tomas Machac,0,0.4851284921169281,0,Tomas Machac
-2026-580-79,2026-01-20,Australian Open,Hard,R64,Stan Wawrinka,Rodrigo Gea,Rodrigo Gea,0,0.6658816337585449,1,Stan Wawrinka
-2026-580-80,2026-01-20,Australian Open,Hard,R64,Taylor Fritz,Vit Kopriva,Taylor Fritz,1,0.8944079279899597,1,Taylor Fritz
-2026-580-81,2026-01-20,Australian Open,Hard,R64,Jakub Mensik,Rodrigo Jodar,Jakub Mensik,1,0.9175512790679932,1,Jakub Mensik
-2026-580-82,2026-01-20,Australian Open,Hard,R64,Hubert Hurkacz,Patrick Quinn,Hubert Hurkacz,1,0.86686772108078,1,Hubert Hurkacz
-2026-580-83,2026-01-20,Australian Open,Hard,R64,Botic Van De Zandschulp,Juncheng Shang,Botic Van De Zandschulp,1,0.5110273361206055,1,Botic Van De Zandschulp
-2026-580-84,2026-01-20,Australian Open,Hard,R64,Novak Djokovic,Francesco Maestrelli,Novak Djokovic,1,0.9603012800216675,1,Novak Djokovic
-2026-580-85,2026-01-20,Australian Open,Hard,R64,Dane Sweeny,Ben Shelton,Ben Shelton,0,0.0926513522863388,0,Ben Shelton
-2026-580-86,2026-01-20,Australian Open,Hard,R64,Elliot Vacherot,Rinky Hijikata,Elliot Vacherot,1,0.711458683013916,1,Elliot Vacherot
-2026-580-87,2026-01-20,Australian Open,Hard,R64,Denis Shapovalov,Bu Yunchaokete,Denis Shapovalov,1,0.5809776186943054,1,Denis Shapovalov
-2026-580-88,2026-01-20,Australian Open,Hard,R64,Marin Cilic,Jaume Munar,Marin Cilic,1,0.4455389976501465,0,Jaume Munar
-2026-580-89,2026-01-20,Australian Open,Hard,R64,Casper Ruud,Mattia Bellucci,Casper Ruud,1,0.8173717856407166,1,Casper Ruud
-2026-580-90,2026-01-20,Australian Open,Hard,R64,Karen Khachanov,Sumit Basavareddy,Karen Khachanov,1,0.7655599117279053,1,Karen Khachanov
-2026-580-91,2026-01-20,Australian Open,Hard,R64,Sebastian Baez,Luciano Darderi,Luciano Darderi,0,0.7260852456092834,1,Sebastian Baez
-2026-580-92,2026-01-20,Australian Open,Hard,R64,James Duckworth,Edoardo Spizzirri,Edoardo Spizzirri,0,0.41834038496017456,0,Edoardo Spizzirri
-2026-580-130,2026-01-20,Australian Open,Hard,R64,James Duckworth,Jannik Sinner,Jannik Sinner,0,0.03642529621720314,0,Jannik Sinner
-2026-580-93,2026-01-20,Australian Open,Hard,R32,Corentin Moutet,Carlos Alcaraz,Carlos Alcaraz,0,0.06463359296321869,0,Carlos Alcaraz
-2026-580-94,2026-01-20,Australian Open,Hard,R32,Tommy Paul,Alejandro Davidovich Fokina,Tommy Paul,1,0.5862153768539429,1,Tommy Paul
-2026-580-95,2026-01-20,Australian Open,Hard,R32,Alexander Bublik,Tomas Martin Etcheverry,Alexander Bublik,1,0.6842967867851257,1,Alexander Bublik
-2026-580-96,2026-01-20,Australian Open,Hard,R32,Frances Tiafoe,Alex De Minaur,Alex De Minaur,0,0.21590666472911835,0,Alex De Minaur
-2026-580-97,2026-01-20,Australian Open,Hard,R32,Alexander Zverev,Cameron Norrie,Alexander Zverev,1,0.7511911988258362,1,Alexander Zverev
-2026-580-98,2026-01-20,Australian Open,Hard,R32,Andrey Rublev,Francisco Cerundolo,Francisco Cerundolo,0,0.56031334400177,1,Andrey Rublev
-2026-580-99,2026-01-20,Australian Open,Hard,R32,Daniil Medvedev,Fabian Marozsan,Daniil Medvedev,1,0.7601318955421448,1,Daniil Medvedev
-2026-580-100,2026-01-20,Australian Open,Hard,R32,Nuno Borges,Learner Tien,Learner Tien,0,0.4551266133785248,0,Learner Tien
-2026-580-101,2026-01-20,Australian Open,Hard,R32,Lorenzo Musetti,Tomas Machac,Lorenzo Musetti,1,0.5421044826507568,1,Lorenzo Musetti
-2026-580-102,2026-01-20,Australian Open,Hard,R32,Stan Wawrinka,Taylor Fritz,Stan Wawrinka,1,0.272682785987854,0,Taylor Fritz
-2026-580-103,2026-01-20,Australian Open,Hard,R32,Jakub Mensik,Patrick Quinn,Jakub Mensik,1,0.8381760120391846,1,Jakub Mensik
-2026-580-104,2026-01-20,Australian Open,Hard,R32,Novak Djokovic,Botic Van De Zandschulp,Novak Djokovic,1,0.9260546565055847,1,Novak Djokovic
-2026-580-105,2026-01-20,Australian Open,Hard,R32,Elliot Vacherot,Ben Shelton,Ben Shelton,0,0.40721896290779114,0,Ben Shelton
-2026-580-106,2026-01-20,Australian Open,Hard,R32,Marin Cilic,Casper Ruud,Casper Ruud,0,0.3737257719039917,0,Casper Ruud
-2026-580-107,2026-01-20,Australian Open,Hard,R32,Karen Khachanov,Sebastian Baez,Karen Khachanov,1,0.6904338002204895,1,Karen Khachanov
-2026-580-108,2026-01-20,Australian Open,Hard,R32,Edoardo Spizzirri,Luciano Darderi,Luciano Darderi,0,0.5280662775039673,1,Edoardo Spizzirri
-2026-580-116,2026-01-20,Australian Open,Hard,R32,Karen Khachanov,Luciano Darderi,Luciano Darderi,0,0.7688466906547546,1,Karen Khachanov
-2026-580-131,2026-01-20,Australian Open,Hard,R32,Martin Damm,Jannik Sinner,Jannik Sinner,0,0.06860657036304474,0,Jannik Sinner
-2026-580-109,2026-01-20,Australian Open,Hard,R16,Tommy Paul,Carlos Alcaraz,Carlos Alcaraz,0,0.17708222568035126,0,Carlos Alcaraz
-2026-580-110,2026-01-20,Australian Open,Hard,R16,Alexander Bublik,Alex De Minaur,Alex De Minaur,0,0.44151005148887634,0,Alex De Minaur
-2026-580-111,2026-01-20,Australian Open,Hard,R16,Alexander Zverev,Francisco Cerundolo,Alexander Zverev,1,0.7720835208892822,1,Alexander Zverev
-2026-580-112,2026-01-20,Australian Open,Hard,R16,Daniil Medvedev,Learner Tien,Learner Tien,0,0.67830890417099,1,Daniil Medvedev
-2026-580-113,2026-01-20,Australian Open,Hard,R16,Stan Wawrinka,Lorenzo Musetti,Lorenzo Musetti,0,0.28219589591026306,0,Lorenzo Musetti
-2026-580-114,2026-01-20,Australian Open,Hard,R16,Novak Djokovic,Jakub Mensik,Novak Djokovic,1,0.7998527884483337,1,Novak Djokovic
-2026-580-115,2026-01-20,Australian Open,Hard,R16,Casper Ruud,Ben Shelton,Ben Shelton,0,0.5048041939735413,1,Casper Ruud
-2026-580-132,2026-01-20,Australian Open,Hard,R16,Jannik Sinner,Luciano Darderi,Jannik Sinner,1,0.9781855344772339,1,Jannik Sinner
-2026-580-117,2026-01-20,Australian Open,Hard,QF,Alex De Minaur,Carlos Alcaraz,Carlos Alcaraz,0,0.1535986065864563,0,Carlos Alcaraz
-2026-580-118,2026-01-20,Australian Open,Hard,QF,Alexander Zverev,Learner Tien,Alexander Zverev,1,0.7428619265556335,1,Alexander Zverev
-2026-580-119,2026-01-20,Australian Open,Hard,QF,Taylor Fritz,Lorenzo Musetti,Lorenzo Musetti,0,0.49930432438850403,0,Lorenzo Musetti
-2026-580-120,2026-01-20,Australian Open,Hard,QF,Novak Djokovic,Ben Shelton,Novak Djokovic,1,0.8022087812423706,1,Novak Djokovic
-2026-580-133,2026-01-20,Australian Open,Hard,QF,Jannik Sinner,Ben Shelton,Jannik Sinner,1,0.9483184814453125,1,Jannik Sinner
-2026-580-121,2026-01-20,Australian Open,Hard,SF,Alexander Zverev,Carlos Alcaraz,Carlos Alcaraz,0,0.2192509025335312,0,Carlos Alcaraz
-2026-580-122,2026-01-20,Australian Open,Hard,SF,Novak Djokovic,Jannik Sinner,Novak Djokovic,1,0.26189759373664856,0,Jannik Sinner
-2026-580-123,2026-01-20,Australian Open,Hard,F,Novak Djokovic,Carlos Alcaraz,Carlos Alcaraz,0,0.40791499614715576,0,Carlos Alcaraz
-2026-375-1,2026-02-03,Montpellier,Hard,R16,Stan Wawrinka,Felix Auger Aliassime,Felix Auger Aliassime,0,0.28830498456954956,0,Felix Auger Aliassime
-2026-375-2,2026-02-03,Montpellier,Hard,R16,Marton Fucsovics,Hugo Gaston,Hugo Gaston,0,0.6870318651199341,1,Marton Fucsovics
-2026-375-3,2026-02-03,Montpellier,Hard,R16,Valentin Royer,Arthur Fils,Arthur Fils,0,0.31696441769599915,0,Arthur Fils
-2026-375-4,2026-02-03,Montpellier,Hard,R16,Botic Van De Zandschulp,Ugo Humbert,Ugo Humbert,0,0.2582998275756836,0,Ugo Humbert
-2026-375-5,2026-02-03,Montpellier,Hard,R16,Andrea Vavassori,Ugo Blanchet,Ugo Blanchet,0,0.6995060443878174,1,Andrea Vavassori
-2026-375-6,2026-02-03,Montpellier,Hard,R16,Adrian Mannarino,Ugo Humbert,Adrian Mannarino,1,0.2969692349433899,0,Ugo Humbert
-2026-375-7,2026-02-03,Montpellier,Hard,R16,Jan Choinski,Timothee Droguet,Timothee Droguet,0,0.5428617000579834,1,Jan Choinski
-2026-375-8,2026-02-03,Montpellier,Hard,R16,Martin Damm,Hubert Hurkacz,Martin Damm,1,0.34088635444641113,0,Hubert Hurkacz
-2026-375-9,2026-02-03,Montpellier,Hard,R16,Pablo Carreno Busta,Miomir Kecmanovic,Pablo Carreno Busta,1,0.4639686942100525,0,Miomir Kecmanovic
-2026-375-10,2026-02-03,Montpellier,Hard,R16,Nikoloz Basilashvili,Luca Nardi,Luca Nardi,0,0.4999459981918335,0,Luca Nardi
-2026-375-11,2026-02-03,Montpellier,Hard,R16,Aleksandar Kovacevic,Maxime Kouame,Aleksandar Kovacevic,1,0.6845755577087402,1,Aleksandar Kovacevic
-2026-375-12,2026-02-03,Montpellier,Hard,R16,Tomas Machac,Rodrigo Gea,Rodrigo Gea,0,0.8359315991401672,1,Tomas Machac
-2026-375-13,2026-02-03,Montpellier,Hard,QF,Felix Auger Aliassime,Arthur Fils,Felix Auger Aliassime,1,0.5916684865951538,1,Felix Auger Aliassime
-2026-375-14,2026-02-03,Montpellier,Hard,QF,Flavio Cobolli,Luca Nardi,Luca Nardi,0,0.6505792140960693,1,Flavio Cobolli
-2026-375-15,2026-02-03,Montpellier,Hard,QF,Pablo Carreno Busta,Tallon Griekspoor,Tallon Griekspoor,0,0.507215142250061,1,Pablo Carreno Busta
-2026-375-16,2026-02-03,Montpellier,Hard,QF,Aleksandar Kovacevic,Timothee Droguet,Timothee Droguet,0,0.596013069152832,1,Aleksandar Kovacevic
-2026-375-17,2026-02-03,Montpellier,Hard,SF,Stan Wawrinka,Felix Auger Aliassime,Felix Auger Aliassime,0,0.2867230176925659,0,Felix Auger Aliassime
-2026-375-18,2026-02-03,Montpellier,Hard,SF,Adrian Mannarino,Marton Fucsovics,Adrian Mannarino,1,0.5139129161834717,1,Adrian Mannarino
-2026-375-19,2026-02-03,Montpellier,Hard,F,Adrian Mannarino,Felix Auger Aliassime,Felix Auger Aliassime,0,0.3291325867176056,0,Felix Auger Aliassime
-2026-506-1,2026-02-10,Buenos Aires,Clay,R16,Hugo Dellien,Francisco Cerundolo,Francisco Cerundolo,0,0.15384088456630707,0,Francisco Cerundolo
-2026-506-2,2026-02-10,Buenos Aires,Clay,R16,Matteo Berrettini,Vit Kopriva,Vit Kopriva,0,0.8229907155036926,1,Matteo Berrettini
-2026-506-3,2026-02-10,Buenos Aires,Clay,R16,Alejandro Tabilo,Joao Fonseca,Alejandro Tabilo,1,0.4584837853908539,0,Joao Fonseca
-2026-506-4,2026-02-10,Buenos Aires,Clay,R16,Tomas Martin Etcheverry,Renzo Burruchaga,Tomas Martin Etcheverry,1,0.647579550743103,1,Tomas Martin Etcheverry
-2026-506-5,2026-02-10,Buenos Aires,Clay,R16,Federico Ugo Carabelli,Mariano Navone,Federico Ugo Carabelli,1,0.3624429404735565,0,Mariano Navone
-2026-506-6,2026-02-10,Buenos Aires,Clay,R16,Sebastian Baez,Ignacio Buse,Sebastian Baez,1,0.592088520526886,1,Sebastian Baez
-2026-506-7,2026-02-10,Buenos Aires,Clay,R16,Pedro Martinez,Juan Manuel Cerundolo,Pedro Martinez,1,0.5624644160270691,1,Pedro Martinez
-2026-506-8,2026-02-10,Buenos Aires,Clay,R16,Tomas Barrios Vera,Luciano Darderi,Luciano Darderi,0,0.2235114425420761,0,Luciano Darderi
-2026-506-9,2026-02-10,Buenos Aires,Clay,QF,Vit Kopriva,Francisco Cerundolo,Francisco Cerundolo,0,0.24046111106872559,0,Francisco Cerundolo
-2026-506-10,2026-02-10,Buenos Aires,Clay,QF,Alejandro Tabilo,Tomas Martin Etcheverry,Tomas Martin Etcheverry,0,0.42806899547576904,0,Tomas Martin Etcheverry
-2026-506-11,2026-02-10,Buenos Aires,Clay,QF,Federico Ugo Carabelli,Sebastian Baez,Sebastian Baez,0,0.2696744203567505,0,Sebastian Baez
-2026-506-12,2026-02-10,Buenos Aires,Clay,QF,Pedro Martinez,Luciano Darderi,Luciano Darderi,0,0.38555094599723816,0,Luciano Darderi
-2026-506-13,2026-02-10,Buenos Aires,Clay,SF,Tomas Martin Etcheverry,Francisco Cerundolo,Francisco Cerundolo,0,0.36253494024276733,0,Francisco Cerundolo
-2026-506-14,2026-02-10,Buenos Aires,Clay,SF,Sebastian Baez,Luciano Darderi,Luciano Darderi,0,0.403103232383728,0,Luciano Darderi
-2026-506-15,2026-02-10,Buenos Aires,Clay,F,Francisco Cerundolo,Luciano Darderi,Francisco Cerundolo,1,0.5006373524665833,1,Francisco Cerundolo
-2026-424-1,2026-02-10,Dallas,Hard,R32,Marcos Giron,Taylor Fritz,Taylor Fritz,0,0.31918463110923767,0,Taylor Fritz
-2026-424-2,2026-02-10,Dallas,Hard,R32,Adrian Mannarino,Adam Walton,Adrian Mannarino,1,0.6549621224403381,1,Adrian Mannarino
-2026-424-3,2026-02-10,Dallas,Hard,R32,Alejandro Davidovich Fokina,Alex Michelsen,Alejandro Davidovich Fokina,1,0.6067399382591248,1,Alejandro Davidovich Fokina
-2026-424-4,2026-02-10,Dallas,Hard,R32,James Duckworth,Edoardo Spizzirri,Edoardo Spizzirri,0,0.44848453998565674,0,Edoardo Spizzirri
-2026-424-5,2026-02-10,Dallas,Hard,R32,Tommy Paul,Jenson Brooksby,Tommy Paul,1,0.62848299741745,1,Tommy Paul
-2026-424-6,2026-02-10,Dallas,Hard,R32,Zachary Svajda,Patrick Quinn,Patrick Quinn,0,0.5132130980491638,1,Zachary Svajda
-2026-424-7,2026-02-10,Dallas,Hard,R32,Denis Shapovalov,Rodrigo Jodar,Denis Shapovalov,1,0.7499355673789978,1,Denis Shapovalov
-2026-424-8,2026-02-10,Dallas,Hard,R32,Patrick Kypson,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.41296982765197754,0,Aleksandar Kovacevic
-2026-424-9,2026-02-10,Dallas,Hard,R32,Brandon Nakashima,Mattia Bellucci,Brandon Nakashima,1,0.6727954149246216,1,Brandon Nakashima
-2026-424-10,2026-02-10,Dallas,Hard,R32,Frances Tiafoe,Jack Pinnington Jones,Frances Tiafoe,1,0.7791736125946045,1,Frances Tiafoe
-2026-424-11,2026-02-10,Dallas,Hard,R32,Marin Cilic,Sebastian Korda,Sebastian Korda,0,0.45651116967201233,0,Sebastian Korda
-2026-424-12,2026-02-10,Dallas,Hard,R32,Corentin Moutet,Ben Shelton,Ben Shelton,0,0.3503427505493164,0,Ben Shelton
-2026-424-13,2026-02-10,Dallas,Hard,R32,Reilly Opelka,Miomir Kecmanovic,Miomir Kecmanovic,0,0.47682929039001465,0,Miomir Kecmanovic
-2026-424-14,2026-02-10,Dallas,Hard,R32,Flavio Cobolli,Jack Pinnington Jones,Jack Pinnington Jones,0,0.7729379534721375,1,Flavio Cobolli
-2026-424-15,2026-02-10,Dallas,Hard,R32,Marin Cilic,Patrick Quinn,Marin Cilic,1,0.7222063541412354,1,Marin Cilic
-2026-424-16,2026-02-10,Dallas,Hard,R32,Daniel Altmaier,Zachary Svajda,Zachary Svajda,0,0.5291727781295776,1,Daniel Altmaier
-2026-424-17,2026-02-10,Dallas,Hard,R16,Taylor Fritz,Brandon Nakashima,Taylor Fritz,1,0.6669812798500061,1,Taylor Fritz
-2026-424-18,2026-02-10,Dallas,Hard,R16,Frances Tiafoe,Sebastian Korda,Sebastian Korda,0,0.39082980155944824,0,Sebastian Korda
-2026-424-19,2026-02-10,Dallas,Hard,R16,Flavio Cobolli,Jack Pinnington Jones,Jack Pinnington Jones,0,0.6485316753387451,1,Flavio Cobolli
-2026-424-20,2026-02-10,Dallas,Hard,R16,Marin Cilic,Patrick Quinn,Marin Cilic,1,0.714012622833252,1,Marin Cilic
-2026-424-21,2026-02-10,Dallas,Hard,R16,Denis Shapovalov,Aleksandar Kovacevic,Denis Shapovalov,1,0.6957315802574158,1,Denis Shapovalov
-2026-424-22,2026-02-10,Dallas,Hard,R16,Alejandro Davidovich Fokina,Alex Michelsen,Alejandro Davidovich Fokina,1,0.6534743905067444,1,Alejandro Davidovich Fokina
-2026-424-23,2026-02-10,Dallas,Hard,R16,Tommy Paul,Miomir Kecmanovic,Miomir Kecmanovic,0,0.8043062090873718,1,Tommy Paul
-2026-424-24,2026-02-10,Dallas,Hard,R16,Adrian Mannarino,Ben Shelton,Ben Shelton,0,0.42404767870903015,0,Ben Shelton
-2026-424-25,2026-02-10,Dallas,Hard,QF,Taylor Fritz,Sebastian Korda,Taylor Fritz,1,0.4898059666156769,0,Sebastian Korda
-2026-424-26,2026-02-10,Dallas,Hard,QF,Marin Cilic,Jack Pinnington Jones,Marin Cilic,1,0.7546809911727905,1,Marin Cilic
-2026-424-27,2026-02-10,Dallas,Hard,QF,Denis Shapovalov,Alejandro Davidovich Fokina,Denis Shapovalov,1,0.42975303530693054,0,Alejandro Davidovich Fokina
-2026-424-28,2026-02-10,Dallas,Hard,QF,Miomir Kecmanovic,Ben Shelton,Ben Shelton,0,0.3117637038230896,0,Ben Shelton
-2026-424-29,2026-02-10,Dallas,Hard,SF,Marin Cilic,Taylor Fritz,Taylor Fritz,0,0.3301036059856415,0,Taylor Fritz
-2026-424-30,2026-02-10,Dallas,Hard,SF,Denis Shapovalov,Ben Shelton,Ben Shelton,0,0.5108757019042969,1,Denis Shapovalov
-2026-424-31,2026-02-10,Dallas,Hard,F,Taylor Fritz,Ben Shelton,Ben Shelton,0,0.5406931638717651,1,Taylor Fritz
-2026-407-1,2026-02-10,Rotterdam,Hard,R32,Alex De Minaur,Arthur Fils,Alex De Minaur,1,0.6093249917030334,1,Alex De Minaur
-2026-407-2,2026-02-10,Rotterdam,Hard,R32,Stan Wawrinka,Tom Boogaard,Stan Wawrinka,1,0.7067975997924805,1,Stan Wawrinka
-2026-407-3,2026-02-10,Rotterdam,Hard,R32,Botic Van De Zandschulp,Luka Pavlovic,Botic Van De Zandschulp,1,0.7562444806098938,1,Botic Van De Zandschulp
-2026-407-4,2026-02-10,Rotterdam,Hard,R32,Arthur Rinderknech,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.4103184640407562,0,Stefanos Tsitsipas
-2026-407-5,2026-02-10,Rotterdam,Hard,R32,Daniil Medvedev,Ugo Humbert,Ugo Humbert,0,0.5439596176147461,1,Daniil Medvedev
-2026-407-6,2026-02-10,Rotterdam,Hard,R32,Marton Fucsovics,Gijs den Ouden,Gijs den Ouden,0,0.7155254483222961,1,Marton Fucsovics
-2026-407-7,2026-02-10,Rotterdam,Hard,R32,Christopher Oconnell,Valentin Royer,Christopher Oconnell,1,0.5457266569137573,1,Christopher Oconnell
-2026-407-8,2026-02-10,Rotterdam,Hard,R32,Roberto Bautista Agut,Cameron Norrie,Cameron Norrie,0,0.28406020998954773,0,Cameron Norrie
-2026-407-9,2026-02-10,Rotterdam,Hard,R32,Karen Khachanov,Jesper de Jong,Karen Khachanov,1,0.6832031011581421,1,Karen Khachanov
-2026-407-10,2026-02-10,Rotterdam,Hard,R32,Jaume Munar,Victor Lilov,Jaume Munar,1,0.8002070188522339,1,Jaume Munar
-2026-407-11,2026-02-10,Rotterdam,Hard,R32,Jan Lennard Struff,Hugo Grenier,Jan Lennard Struff,1,0.7168367505073547,1,Jan Lennard Struff
-2026-407-12,2026-02-10,Rotterdam,Hard,R32,Alexander Bublik,Hubert Hurkacz,Alexander Bublik,1,0.4828837811946869,0,Hubert Hurkacz
-2026-407-13,2026-02-10,Rotterdam,Hard,R32,Tallon Griekspoor,Giovanni Mpetshi Perricard,Tallon Griekspoor,1,0.44327887892723083,0,Giovanni Mpetshi Perricard
-2026-407-14,2026-02-10,Rotterdam,Hard,R32,Quentin Halys,Mart Rottgering,Quentin Halys,1,0.6997155547142029,1,Quentin Halys
-2026-407-15,2026-02-10,Rotterdam,Hard,R32,Zizou Bergs,Hamad Medjedovic,Hamad Medjedovic,0,0.5741310715675354,1,Zizou Bergs
-2026-407-16,2026-02-10,Rotterdam,Hard,R32,Felix Auger Aliassime,Alexei Popyrin,Felix Auger Aliassime,1,0.7200821042060852,1,Felix Auger Aliassime
-2026-407-17,2026-02-10,Rotterdam,Hard,R16,Stan Wawrinka,Alex De Minaur,Alex De Minaur,0,0.23823243379592896,0,Alex De Minaur
-2026-407-18,2026-02-10,Rotterdam,Hard,R16,Botic Van De Zandschulp,Stefanos Tsitsipas,Botic Van De Zandschulp,1,0.37237977981567383,0,Stefanos Tsitsipas
-2026-407-19,2026-02-10,Rotterdam,Hard,R16,Ugo Humbert,Gijs den Ouden,Ugo Humbert,1,0.8730444312095642,1,Ugo Humbert
-2026-407-20,2026-02-10,Rotterdam,Hard,R16,Christopher Oconnell,Cameron Norrie,Christopher Oconnell,1,0.298402339220047,0,Cameron Norrie
-2026-407-21,2026-02-10,Rotterdam,Hard,R16,Karen Khachanov,Jaume Munar,Jaume Munar,0,0.4842676818370819,0,Jaume Munar
-2026-407-22,2026-02-10,Rotterdam,Hard,R16,Jan Lennard Struff,Alexander Bublik,Alexander Bublik,0,0.3248499929904938,0,Alexander Bublik
-2026-407-23,2026-02-10,Rotterdam,Hard,R16,Quentin Halys,Tallon Griekspoor,Tallon Griekspoor,0,0.4214990437030792,0,Tallon Griekspoor
-2026-407-24,2026-02-10,Rotterdam,Hard,R16,Felix Auger Aliassime,Hamad Medjedovic,Felix Auger Aliassime,1,0.7369416356086731,1,Felix Auger Aliassime
-2026-407-25,2026-02-10,Rotterdam,Hard,QF,Botic Van De Zandschulp,Alex De Minaur,Alex De Minaur,0,0.236906960606575,0,Alex De Minaur
-2026-407-26,2026-02-10,Rotterdam,Hard,QF,Christopher Oconnell,Ugo Humbert,Ugo Humbert,0,0.28328752517700195,0,Ugo Humbert
-2026-407-27,2026-02-10,Rotterdam,Hard,QF,Alexander Bublik,Jaume Munar,Alexander Bublik,1,0.6463064551353455,1,Alexander Bublik
-2026-407-28,2026-02-10,Rotterdam,Hard,QF,Tallon Griekspoor,Felix Auger Aliassime,Felix Auger Aliassime,0,0.28339889645576477,0,Felix Auger Aliassime
-2026-407-29,2026-02-10,Rotterdam,Hard,SF,Ugo Humbert,Alex De Minaur,Alex De Minaur,0,0.37358328700065613,0,Alex De Minaur
-2026-407-30,2026-02-10,Rotterdam,Hard,SF,Alexander Bublik,Felix Auger Aliassime,Felix Auger Aliassime,0,0.5040603876113892,1,Alexander Bublik
-2026-407-31,2026-02-10,Rotterdam,Hard,F,Felix Auger Aliassime,Alex De Minaur,Alex De Minaur,0,0.31492361426353455,0,Alex De Minaur
-2026-499-1,2026-02-17,Delray Beach,Hard,R16,Taylor Fritz,Rodrigo Jodar,Taylor Fritz,1,0.8405460715293884,1,Taylor Fritz
-2026-499-2,2026-02-17,Delray Beach,Hard,R16,Tommy Paul,Adam Walton,Tommy Paul,1,0.8511766195297241,1,Tommy Paul
-2026-499-3,2026-02-17,Delray Beach,Hard,R16,Frances Tiafoe,Zachary Svajda,Frances Tiafoe,1,0.6921716332435608,1,Frances Tiafoe
-2026-499-4,2026-02-17,Delray Beach,Hard,R16,Miomir Kecmanovic,Learner Tien,Learner Tien,0,0.38192352652549744,0,Learner Tien
-2026-499-5,2026-02-17,Delray Beach,Hard,R16,Marcos Giron,Casper Ruud,Casper Ruud,0,0.32124629616737366,0,Casper Ruud
-2026-499-6,2026-02-17,Delray Beach,Hard,R16,Sebastian Korda,Alex Michelsen,Sebastian Korda,1,0.6597930788993835,1,Sebastian Korda
-2026-499-7,2026-02-17,Delray Beach,Hard,R16,Brandon Nakashima,Coleman Wong,Coleman Wong,0,0.6451501846313477,1,Brandon Nakashima
-2026-499-8,2026-02-17,Delray Beach,Hard,R16,Flavio Cobolli,Terence Atmane,Flavio Cobolli,1,0.6302566528320312,1,Flavio Cobolli
-2026-499-9,2026-02-17,Delray Beach,Hard,QF,Taylor Fritz,Tommy Paul,Tommy Paul,0,0.6216821074485779,1,Taylor Fritz
-2026-499-10,2026-02-17,Delray Beach,Hard,QF,Frances Tiafoe,Learner Tien,Learner Tien,0,0.4746958017349243,0,Learner Tien
-2026-499-11,2026-02-17,Delray Beach,Hard,QF,Casper Ruud,Sebastian Korda,Sebastian Korda,0,0.43024295568466187,0,Sebastian Korda
-2026-499-12,2026-02-17,Delray Beach,Hard,QF,Flavio Cobolli,Coleman Wong,Flavio Cobolli,1,0.6233668923377991,1,Flavio Cobolli
-2026-499-13,2026-02-17,Delray Beach,Hard,SF,Tommy Paul,Learner Tien,Tommy Paul,1,0.6268628239631653,1,Tommy Paul
-2026-499-14,2026-02-17,Delray Beach,Hard,SF,Sebastian Korda,Flavio Cobolli,Sebastian Korda,1,0.6961414813995361,1,Sebastian Korda
-2026-499-15,2026-02-17,Delray Beach,Hard,F,Tommy Paul,Sebastian Korda,Sebastian Korda,0,0.467465877532959,0,Sebastian Korda
-2026-451-1,2026-02-17,Doha,Hard,R32,Arthur Rinderknech,Carlos Alcaraz,Carlos Alcaraz,0,0.0958280861377716,0,Carlos Alcaraz
-2026-451-2,2026-02-17,Doha,Hard,R32,Andrey Rublev,Jesper de Jong,Andrey Rublev,1,0.6602725386619568,1,Andrey Rublev
-2026-451-3,2026-02-17,Doha,Hard,R32,Jannik Sinner,Tomas Machac,Jannik Sinner,1,0.904316782951355,1,Jannik Sinner
-2026-451-4,2026-02-17,Doha,Hard,R32,Kamil Majchrzak,Arthur Fils,Arthur Fils,0,0.2872171401977539,0,Arthur Fils
-2026-451-5,2026-02-17,Doha,Hard,R32,Jan Choinski,Jakub Mensik,Jakub Mensik,0,0.15415535867214203,0,Jakub Mensik
-2026-451-6,2026-02-17,Doha,Hard,R32,Mousa Zayid,Alexei Popyrin,Alexei Popyrin,0,0.11240655183792114,0,Alexei Popyrin
-2026-451-7,2026-02-17,Doha,Hard,R32,Pierre Hugues Herbert,Valentin Royer,Valentin Royer,0,0.5501186847686768,1,Pierre Hugues Herbert
-2026-451-8,2026-02-17,Doha,Hard,R32,Zizou Bergs,Giovanni Mpetshi Perricard,Zizou Bergs,1,0.584254264831543,1,Zizou Bergs
-2026-451-9,2026-02-17,Doha,Hard,R32,Ugo Humbert,Fabian Marozsan,Fabian Marozsan,0,0.6720783710479736,1,Ugo Humbert
-2026-451-10,2026-02-17,Doha,Hard,R32,Roberto Carballes Baena,Zhizhen Zhang,Zhizhen Zhang,0,0.467843234539032,0,Zhizhen Zhang
-2026-451-11,2026-02-17,Doha,Hard,R32,Karen Khachanov,Shintaro Mochizuki,Karen Khachanov,1,0.8299671411514282,1,Karen Khachanov
-2026-451-12,2026-02-17,Doha,Hard,R32,Jenson Brooksby,Jiri Lehecka,Jiri Lehecka,0,0.3512190878391266,0,Jiri Lehecka
-2026-451-13,2026-02-17,Doha,Hard,R32,Pablo Carreno Busta,Quentin Halys,Quentin Halys,0,0.513059675693512,1,Pablo Carreno Busta
-2026-451-14,2026-02-17,Doha,Hard,R32,Marton Fucsovics,Hady Habib,Marton Fucsovics,1,0.6559897661209106,1,Marton Fucsovics
-2026-451-15,2026-02-17,Doha,Hard,R32,Mohamed Echargui,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.2530249357223511,0,Stefanos Tsitsipas
-2026-451-16,2026-02-17,Doha,Hard,R32,Daniil Medvedev,Juncheng Shang,Daniil Medvedev,1,0.8407900929450989,1,Daniil Medvedev
-2026-451-17,2026-02-17,Doha,Hard,R16,Carlos Alcaraz,Valentin Royer,Carlos Alcaraz,1,0.9429409503936768,1,Carlos Alcaraz
-2026-451-18,2026-02-17,Doha,Hard,R16,Alexei Popyrin,Jannik Sinner,Jannik Sinner,0,0.06856430321931839,0,Jannik Sinner
-2026-451-19,2026-02-17,Doha,Hard,R16,Zhizhen Zhang,Jakub Mensik,Jakub Mensik,0,0.27762678265571594,0,Jakub Mensik
-2026-451-20,2026-02-17,Doha,Hard,R16,Andrey Rublev,Fabian Marozsan,Andrey Rublev,1,0.5992284417152405,1,Andrey Rublev
-2026-451-21,2026-02-17,Doha,Hard,R16,Daniil Medvedev,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.6888165473937988,1,Daniil Medvedev
-2026-451-22,2026-02-17,Doha,Hard,R16,Zizou Bergs,Jiri Lehecka,Jiri Lehecka,0,0.39082071185112,0,Jiri Lehecka
-2026-451-23,2026-02-17,Doha,Hard,R16,Quentin Halys,Arthur Fils,Arthur Fils,0,0.26929178833961487,0,Arthur Fils
-2026-451-24,2026-02-17,Doha,Hard,R16,Marton Fucsovics,Karen Khachanov,Karen Khachanov,0,0.2819526493549347,0,Karen Khachanov
-2026-451-25,2026-02-17,Doha,Hard,QF,Karen Khachanov,Carlos Alcaraz,Carlos Alcaraz,0,0.1197342723608017,0,Carlos Alcaraz
-2026-451-26,2026-02-17,Doha,Hard,QF,Jannik Sinner,Jakub Mensik,Jannik Sinner,1,0.8901867270469666,1,Jannik Sinner
-2026-451-27,2026-02-17,Doha,Hard,QF,Andrey Rublev,Stefanos Tsitsipas,Andrey Rublev,1,0.4458940923213959,0,Stefanos Tsitsipas
-2026-451-28,2026-02-17,Doha,Hard,QF,Jiri Lehecka,Arthur Fils,Arthur Fils,0,0.4506792426109314,0,Arthur Fils
-2026-451-29,2026-02-17,Doha,Hard,SF,Andrey Rublev,Carlos Alcaraz,Carlos Alcaraz,0,0.13318628072738647,0,Carlos Alcaraz
-2026-451-30,2026-02-17,Doha,Hard,SF,Arthur Fils,Jakub Mensik,Arthur Fils,1,0.3794098198413849,0,Jakub Mensik
-2026-451-31,2026-02-17,Doha,Hard,F,Carlos Alcaraz,Arthur Fils,Carlos Alcaraz,1,0.891272783279419,1,Carlos Alcaraz
-2026-6932-1,2026-02-17,Rio de Janeiro,Clay,R32,Francisco Cerundolo,Mariano Navone,Francisco Cerundolo,1,0.6230300664901733,1,Francisco Cerundolo
-2026-6932-2,2026-02-17,Rio de Janeiro,Clay,R32,Cristian Garin,Thiago Tirante,Thiago Tirante,0,0.596238374710083,1,Cristian Garin
-2026-6932-3,2026-02-17,Rio de Janeiro,Clay,R32,Alejandro Tabilo,Marcos Nava,Alejandro Tabilo,1,0.6111918687820435,1,Alejandro Tabilo
-2026-6932-4,2026-02-17,Rio de Janeiro,Clay,R32,Federico Passaro,Duje Prizmic,Federico Passaro,1,0.47285112738609314,0,Duje Prizmic
-2026-6932-5,2026-02-17,Rio de Janeiro,Clay,R32,Thiago Monteiro,Joao Fonseca,Joao Fonseca,0,0.34045812487602234,0,Joao Fonseca
-2026-6932-6,2026-02-17,Rio de Janeiro,Clay,R32,Ivan Marcondes,Ignacio Buse,Ignacio Buse,0,0.4646878242492676,0,Ignacio Buse
-2026-6932-7,2026-02-17,Rio de Janeiro,Clay,R32,Matteo Berrettini,Tomas Barrios Vera,Matteo Berrettini,1,0.8780420422554016,1,Matteo Berrettini
-2026-6932-8,2026-02-17,Rio de Janeiro,Clay,R32,Dusan Lajovic,Daniel Altmaier,Dusan Lajovic,1,0.43957439064979553,0,Daniel Altmaier
-2026-6932-9,2026-02-17,Rio de Janeiro,Clay,R32,Tomas Martin Etcheverry,Pedro Comesana,Tomas Martin Etcheverry,1,0.5805964469909668,1,Tomas Martin Etcheverry
-2026-6932-10,2026-02-17,Rio de Janeiro,Clay,R32,Vitalii Gaubas,Thiago Agustin Queiroz Miguel,Vitalii Gaubas,1,0.6575676798820496,1,Vitalii Gaubas
-2026-6932-11,2026-02-17,Rio de Janeiro,Clay,R32,Damir Dzumhur,Pedro Martinez,Damir Dzumhur,1,0.3911133110523224,0,Pedro Martinez
-2026-6932-12,2026-02-17,Rio de Janeiro,Clay,R32,Sebastian Baez,Jaime Faria,Jaime Faria,0,0.8116058707237244,1,Sebastian Baez
-2026-6932-13,2026-02-17,Rio de Janeiro,Clay,R32,Federico Ugo Carabelli,Renzo Burruchaga,Renzo Burruchaga,0,0.4969780743122101,0,Renzo Burruchaga
-2026-6932-14,2026-02-17,Rio de Janeiro,Clay,R32,Vit Kopriva,Gustavo Heide,Vit Kopriva,1,0.6980467438697815,1,Vit Kopriva
-2026-6932-15,2026-02-17,Rio de Janeiro,Clay,R32,Yannick Hanfmann,Gustavo Reis Da Silva,Yannick Hanfmann,1,0.7466760277748108,1,Yannick Hanfmann
-2026-6932-16,2026-02-17,Rio de Janeiro,Clay,R32,Juan Manuel Cerundolo,Luciano Darderi,Juan Manuel Cerundolo,1,0.33485570549964905,0,Luciano Darderi
-2026-6932-17,2026-02-17,Rio de Janeiro,Clay,R16,Thiago Tirante,Francisco Cerundolo,Francisco Cerundolo,0,0.24246110022068024,0,Francisco Cerundolo
-2026-6932-18,2026-02-17,Rio de Janeiro,Clay,R16,Alejandro Tabilo,Federico Passaro,Alejandro Tabilo,1,0.605182409286499,1,Alejandro Tabilo
-2026-6932-19,2026-02-17,Rio de Janeiro,Clay,R16,Ignacio Buse,Joao Fonseca,Ignacio Buse,1,0.34778350591659546,0,Joao Fonseca
-2026-6932-20,2026-02-17,Rio de Janeiro,Clay,R16,Dusan Lajovic,Matteo Berrettini,Matteo Berrettini,0,0.20701947808265686,0,Matteo Berrettini
-2026-6932-21,2026-02-17,Rio de Janeiro,Clay,R16,Tomas Martin Etcheverry,Vitalii Gaubas,Tomas Martin Etcheverry,1,0.7166544795036316,1,Tomas Martin Etcheverry
-2026-6932-22,2026-02-17,Rio de Janeiro,Clay,R16,Damir Dzumhur,Jaime Faria,Jaime Faria,0,0.6793004870414734,1,Damir Dzumhur
-2026-6932-23,2026-02-17,Rio de Janeiro,Clay,R16,Vit Kopriva,Renzo Burruchaga,Vit Kopriva,1,0.5736015439033508,1,Vit Kopriva
-2026-6932-24,2026-02-17,Rio de Janeiro,Clay,R16,Yannick Hanfmann,Juan Manuel Cerundolo,Juan Manuel Cerundolo,0,0.5878306031227112,1,Yannick Hanfmann
-2026-6932-25,2026-02-17,Rio de Janeiro,Clay,QF,Alejandro Tabilo,Thiago Tirante,Alejandro Tabilo,1,0.5254045128822327,1,Alejandro Tabilo
-2026-6932-26,2026-02-17,Rio de Janeiro,Clay,QF,Matteo Berrettini,Ignacio Buse,Ignacio Buse,0,0.7233471274375916,1,Matteo Berrettini
-2026-6932-27,2026-02-17,Rio de Janeiro,Clay,QF,Tomas Martin Etcheverry,Jaime Faria,Tomas Martin Etcheverry,1,0.7466994524002075,1,Tomas Martin Etcheverry
-2026-6932-28,2026-02-17,Rio de Janeiro,Clay,QF,Vit Kopriva,Juan Manuel Cerundolo,Vit Kopriva,1,0.507567822933197,1,Vit Kopriva
-2026-6932-29,2026-02-17,Rio de Janeiro,Clay,SF,Alejandro Tabilo,Ignacio Buse,Alejandro Tabilo,1,0.48877450823783875,0,Ignacio Buse
-2026-6932-30,2026-02-17,Rio de Janeiro,Clay,SF,Tomas Martin Etcheverry,Vit Kopriva,Tomas Martin Etcheverry,1,0.675312340259552,1,Tomas Martin Etcheverry
-2026-6932-31,2026-02-17,Rio de Janeiro,Clay,F,Alejandro Tabilo,Tomas Martin Etcheverry,Tomas Martin Etcheverry,0,0.40775784850120544,0,Tomas Martin Etcheverry
-2026-807-1,2026-02-24,Acapulco,Hard,R32,Alexander Zverev,Corentin Moutet,Alexander Zverev,1,0.7429326176643372,1,Alexander Zverev
-2026-807-2,2026-02-24,Acapulco,Hard,R32,Miomir Kecmanovic,Tristan Schoolkate,Miomir Kecmanovic,1,0.6240869760513306,1,Miomir Kecmanovic
-2026-807-3,2026-02-24,Acapulco,Hard,R32,Grigor Dimitrov,Terence Atmane,Terence Atmane,0,0.7353711724281311,1,Grigor Dimitrov
-2026-807-4,2026-02-24,Acapulco,Hard,R32,Cameron Norrie,Rodrigo Jodar,Rodrigo Jodar,0,0.7518856525421143,1,Cameron Norrie
-2026-807-5,2026-02-24,Acapulco,Hard,R32,Casper Ruud,Yibing Wu,Yibing Wu,0,0.6728399991989136,1,Casper Ruud
-2026-807-6,2026-02-24,Acapulco,Hard,R32,Adrian Mannarino,Rei Shimabukuro,Rei Shimabukuro,0,0.7279396653175354,1,Adrian Mannarino
-2026-807-7,2026-02-24,Acapulco,Hard,R32,James Duckworth,Jakub Svrcina,Jakub Svrcina,0,0.6848944425582886,1,James Duckworth
-2026-807-8,2026-02-24,Acapulco,Hard,R32,Flavio Cobolli,Rodrigo Pacheco Mendez,Flavio Cobolli,1,0.6814036965370178,1,Flavio Cobolli
-2026-807-9,2026-02-24,Acapulco,Hard,R32,Frances Tiafoe,Nuno Borges,Frances Tiafoe,1,0.6209429502487183,1,Frances Tiafoe
-2026-807-10,2026-02-24,Acapulco,Hard,R32,Adam Walton,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.43894198536872864,0,Aleksandar Kovacevic
-2026-807-11,2026-02-24,Acapulco,Hard,R32,Rinky Hijikata,Mattia Bellucci,Mattia Bellucci,0,0.47563406825065613,0,Mattia Bellucci
-2026-807-12,2026-02-24,Acapulco,Hard,R32,Daniel Altmaier,Alejandro Davidovich Fokina,Alejandro Davidovich Fokina,0,0.2587739825248718,0,Alejandro Davidovich Fokina
-2026-807-13,2026-02-24,Acapulco,Hard,R32,Elliot Vacherot,Coleman Wong,Elliot Vacherot,1,0.5993040800094604,1,Elliot Vacherot
-2026-807-14,2026-02-24,Acapulco,Hard,R32,Gael Monfils,Damir Dzumhur,Gael Monfils,1,0.646806001663208,1,Gael Monfils
-2026-807-15,2026-02-24,Acapulco,Hard,R32,Elias Ymer,Brandon Nakashima,Brandon Nakashima,0,0.3035498559474945,0,Brandon Nakashima
-2026-807-16,2026-02-24,Acapulco,Hard,R32,Alex De Minaur,Patrick Kypson,Patrick Kypson,0,0.87131667137146,1,Alex De Minaur
-2026-807-17,2026-02-24,Acapulco,Hard,R16,Alexander Zverev,Miomir Kecmanovic,Miomir Kecmanovic,0,0.8743765950202942,1,Alexander Zverev
-2026-807-18,2026-02-24,Acapulco,Hard,R16,Terence Atmane,Rodrigo Jodar,Terence Atmane,1,0.4933215379714966,0,Rodrigo Jodar
-2026-807-19,2026-02-24,Acapulco,Hard,R16,Yibing Wu,Rei Shimabukuro,Yibing Wu,1,0.6118229627609253,1,Yibing Wu
-2026-807-20,2026-02-24,Acapulco,Hard,R16,Jakub Svrcina,Flavio Cobolli,Flavio Cobolli,0,0.2363961935043335,0,Flavio Cobolli
-2026-807-21,2026-02-24,Acapulco,Hard,R16,Frances Tiafoe,Aleksandar Kovacevic,Frances Tiafoe,1,0.7502874732017517,1,Frances Tiafoe
-2026-807-22,2026-02-24,Acapulco,Hard,R16,Alejandro Davidovich Fokina,Mattia Bellucci,Mattia Bellucci,0,0.795414924621582,1,Alejandro Davidovich Fokina
-2026-807-23,2026-02-24,Acapulco,Hard,R16,Gael Monfils,Elliot Vacherot,Elliot Vacherot,0,0.4658583998680115,0,Elliot Vacherot
-2026-807-24,2026-02-24,Acapulco,Hard,R16,Patrick Kypson,Brandon Nakashima,Brandon Nakashima,0,0.2813723087310791,0,Brandon Nakashima
-2026-807-25,2026-02-24,Acapulco,Hard,QF,Miomir Kecmanovic,Terence Atmane,Miomir Kecmanovic,1,0.5807503461837769,1,Miomir Kecmanovic
-2026-807-26,2026-02-24,Acapulco,Hard,QF,Yibing Wu,Flavio Cobolli,Flavio Cobolli,0,0.4305758476257324,0,Flavio Cobolli
-2026-807-27,2026-02-24,Acapulco,Hard,QF,Frances Tiafoe,Mattia Bellucci,Frances Tiafoe,1,0.5811729431152344,1,Frances Tiafoe
-2026-807-28,2026-02-24,Acapulco,Hard,QF,Elliot Vacherot,Brandon Nakashima,Brandon Nakashima,0,0.46539226174354553,0,Brandon Nakashima
-2026-807-29,2026-02-24,Acapulco,Hard,SF,Miomir Kecmanovic,Flavio Cobolli,Flavio Cobolli,0,0.5046705007553101,1,Miomir Kecmanovic
-2026-807-30,2026-02-24,Acapulco,Hard,SF,Frances Tiafoe,Brandon Nakashima,Frances Tiafoe,1,0.5435526371002197,1,Frances Tiafoe
-2026-807-31,2026-02-24,Acapulco,Hard,F,Frances Tiafoe,Flavio Cobolli,Flavio Cobolli,0,0.5337154269218445,1,Frances Tiafoe
-2026-495-1,2026-02-24,Dubai,Hard,R32,Zhizhen Zhang,Felix Auger Aliassime,Felix Auger Aliassime,0,0.18377557396888733,0,Felix Auger Aliassime
-2026-495-2,2026-02-24,Dubai,Hard,R32,Stan Wawrinka,Benjamin Hassan,Stan Wawrinka,1,0.703295886516571,1,Stan Wawrinka
-2026-495-3,2026-02-24,Dubai,Hard,R32,Maxime Echargui,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.32735905051231384,0,Giovanni Mpetshi Perricard
-2026-495-4,2026-02-24,Dubai,Hard,R32,Pablo Carreno Busta,Denis Shapovalov,Pablo Carreno Busta,1,0.39954861998558044,0,Denis Shapovalov
-2026-495-5,2026-02-24,Dubai,Hard,R32,Zizou Bergs,Jenson Brooksby,Jenson Brooksby,0,0.5558316707611084,1,Zizou Bergs
-2026-495-6,2026-02-24,Dubai,Hard,R32,Daniil Medvedev,Juncheng Shang,Daniil Medvedev,1,0.7976951003074646,1,Daniil Medvedev
-2026-495-7,2026-02-24,Dubai,Hard,R32,Karen Khachanov,Aleksandr Shevchenko,Karen Khachanov,1,0.6831260919570923,1,Karen Khachanov
-2026-495-8,2026-02-24,Dubai,Hard,R32,Arthur Rinderknech,Fabian Marozsan,Arthur Rinderknech,1,0.5357542037963867,1,Arthur Rinderknech
-2026-495-9,2026-02-24,Dubai,Hard,R32,Jan Lennard Struff,Alexander Bublik,Alexander Bublik,0,0.3579138517379761,0,Alexander Bublik
-2026-495-10,2026-02-24,Dubai,Hard,R32,Tallon Griekspoor,Otto Virtanen,Tallon Griekspoor,1,0.710453987121582,1,Tallon Griekspoor
-2026-495-11,2026-02-24,Dubai,Hard,R32,Jiri Lehecka,Luca Nardi,Jiri Lehecka,1,0.7100293636322021,1,Jiri Lehecka
-2026-495-12,2026-02-24,Dubai,Hard,R32,Stefanos Tsitsipas,Ugo Humbert,Ugo Humbert,0,0.3994865119457245,0,Ugo Humbert
-2026-495-13,2026-02-24,Dubai,Hard,R32,Kamil Majchrzak,Alexei Popyrin,Alexei Popyrin,0,0.4205409586429596,0,Alexei Popyrin
-2026-495-14,2026-02-24,Dubai,Hard,R32,Hubert Hurkacz,Jakub Mensik,Jakub Mensik,0,0.5190551280975342,1,Hubert Hurkacz
-2026-495-15,2026-02-24,Dubai,Hard,R32,Quentin Halys,Jack Draper,Jack Draper,0,0.16847899556159973,0,Jack Draper
-2026-495-16,2026-02-24,Dubai,Hard,R32,Andrey Rublev,Valentin Royer,Andrey Rublev,1,0.7577891945838928,1,Andrey Rublev
-2026-495-17,2026-02-24,Dubai,Hard,R16,Felix Auger Aliassime,Giovanni Mpetshi Perricard,Felix Auger Aliassime,1,0.7642304301261902,1,Felix Auger Aliassime
-2026-495-18,2026-02-24,Dubai,Hard,R16,Pablo Carreno Busta,Jiri Lehecka,Jiri Lehecka,0,0.34631848335266113,0,Jiri Lehecka
-2026-495-19,2026-02-24,Dubai,Hard,R16,Stan Wawrinka,Daniil Medvedev,Daniil Medvedev,0,0.2553548812866211,0,Daniil Medvedev
-2026-495-20,2026-02-24,Dubai,Hard,R16,Karen Khachanov,Jenson Brooksby,Jenson Brooksby,0,0.5773681402206421,1,Karen Khachanov
-2026-495-21,2026-02-24,Dubai,Hard,R16,Andrey Rublev,Ugo Humbert,Andrey Rublev,1,0.5223759412765503,1,Andrey Rublev
-2026-495-22,2026-02-24,Dubai,Hard,R16,Arthur Rinderknech,Jack Draper,Arthur Rinderknech,1,0.2363961935043335,0,Jack Draper
-2026-495-23,2026-02-24,Dubai,Hard,R16,Alexei Popyrin,Jakub Mensik,Jakub Mensik,0,0.28073856234550476,0,Jakub Mensik
-2026-495-24,2026-02-24,Dubai,Hard,R16,Alexander Bublik,Tallon Griekspoor,Tallon Griekspoor,0,0.7651947140693665,1,Alexander Bublik
-2026-495-25,2026-02-24,Dubai,Hard,QF,Felix Auger Aliassime,Jiri Lehecka,Felix Auger Aliassime,1,0.6465440988540649,1,Felix Auger Aliassime
-2026-495-26,2026-02-24,Dubai,Hard,QF,Daniil Medvedev,Jenson Brooksby,Daniil Medvedev,1,0.6813548803329468,1,Daniil Medvedev
-2026-495-27,2026-02-24,Dubai,Hard,QF,Andrey Rublev,Arthur Rinderknech,Andrey Rublev,1,0.5174253582954407,1,Andrey Rublev
-2026-495-28,2026-02-24,Dubai,Hard,QF,Tallon Griekspoor,Jakub Mensik,Tallon Griekspoor,1,0.3965180814266205,0,Jakub Mensik
-2026-495-29,2026-02-24,Dubai,Hard,SF,Daniil Medvedev,Felix Auger Aliassime,Daniil Medvedev,1,0.5086241960525513,1,Daniil Medvedev
-2026-495-30,2026-02-24,Dubai,Hard,SF,Andrey Rublev,Tallon Griekspoor,Tallon Griekspoor,0,0.6153391003608704,1,Andrey Rublev
-2026-495-31,2026-02-24,Dubai,Hard,F,Daniil Medvedev,Tallon Griekspoor,Daniil Medvedev,1,0.6997876167297363,1,Daniil Medvedev
-2026-8996-1,2026-02-24,Santiago,Clay,R16,Dusan Lajovic,Yannick Hanfmann,Yannick Hanfmann,0,0.3027254641056061,0,Yannick Hanfmann
-2026-8996-2,2026-02-24,Santiago,Clay,R16,Vitalii Gaubas,Marcelo Soto,Vitalii Gaubas,1,0.6808384656906128,1,Vitalii Gaubas
-2026-8996-3,2026-02-24,Santiago,Clay,R16,Nicolas Jarry,Duje Prizmic,Duje Prizmic,0,0.5338760614395142,1,Nicolas Jarry
-2026-8996-4,2026-02-24,Santiago,Clay,R16,Andrea Pellegrino,Alejandro Barrena,Andrea Pellegrino,1,0.6388348937034607,1,Andrea Pellegrino
-2026-8996-5,2026-02-24,Santiago,Clay,R16,Pedro Martinez,Pedro Comesana,Pedro Comesana,0,0.4927925765514374,0,Pedro Comesana
-2026-8996-6,2026-02-24,Santiago,Clay,R16,Matteo Berrettini,Marcos Nava,Marcos Nava,0,0.787268877029419,1,Matteo Berrettini
-2026-8996-7,2026-02-24,Santiago,Clay,R16,Renzo Burruchaga,Erik Moller,Erik Moller,0,0.6900611519813538,1,Renzo Burruchaga
-2026-8996-8,2026-02-24,Santiago,Clay,R16,Federico Passaro,Agustin Vallejo,Agustin Vallejo,0,0.6962392330169678,1,Federico Passaro
-2026-8996-9,2026-02-24,Santiago,Clay,R16,Cristian Garin,Juan Manuel Cerundolo,Cristian Garin,1,0.5513201951980591,1,Cristian Garin
-2026-8996-10,2026-02-24,Santiago,Clay,R16,Thiago Tirante,Ignacio Buse,Thiago Tirante,1,0.40599191188812256,0,Ignacio Buse
-2026-8996-11,2026-02-24,Santiago,Clay,R16,Vit Kopriva,Mariano Navone,Mariano Navone,0,0.46392253041267395,0,Mariano Navone
-2026-8996-12,2026-02-24,Santiago,Clay,R16,Alejandro Tabilo,Tomas Barrios Vera,Alejandro Tabilo,1,0.7928480505943298,1,Alejandro Tabilo
-2026-8996-13,2026-02-24,Santiago,Clay,QF,Francisco Cerundolo,Erik Moller,Francisco Cerundolo,1,0.869265615940094,1,Francisco Cerundolo
-2026-8996-14,2026-02-24,Santiago,Clay,QF,Cristian Garin,Sebastian Baez,Sebastian Baez,0,0.399859756231308,0,Sebastian Baez
-2026-8996-15,2026-02-24,Santiago,Clay,QF,Mariano Navone,Luciano Darderi,Luciano Darderi,0,0.364953875541687,0,Luciano Darderi
-2026-8996-16,2026-02-24,Santiago,Clay,QF,Yannick Hanfmann,Vitalii Gaubas,Yannick Hanfmann,1,0.7425865530967712,1,Yannick Hanfmann
-2026-8996-17,2026-02-24,Santiago,Clay,SF,Sebastian Baez,Luciano Darderi,Luciano Darderi,0,0.427279531955719,0,Luciano Darderi
-2026-8996-18,2026-02-24,Santiago,Clay,SF,Yannick Hanfmann,Francisco Cerundolo,Yannick Hanfmann,1,0.27168262004852295,0,Francisco Cerundolo
-2026-8996-19,2026-02-24,Santiago,Clay,F,Yannick Hanfmann,Luciano Darderi,Luciano Darderi,0,0.4502427577972412,0,Luciano Darderi
-2026-0404-62,2026-03-04,Indian Wells Masters,Hard,R128,Stefanos Tsitsipas,Denis Shapovalov,Denis Shapovalov,0,0.649940013885498,1,Stefanos Tsitsipas
-2026-0404-63,2026-03-04,Indian Wells Masters,Hard,R128,Marcos Giron,Tomas Martin Etcheverry,Marcos Giron,1,0.5582764148712158,1,Marcos Giron
-2026-0404-64,2026-03-04,Indian Wells Masters,Hard,R128,Quentin Halys,Adam Walton,Adam Walton,0,0.5878846049308777,1,Quentin Halys
-2026-0404-65,2026-03-04,Indian Wells Masters,Hard,R128,Martin Damm,Federico Ugo Carabelli,Federico Ugo Carabelli,0,0.5631592273712158,1,Martin Damm
-2026-0404-66,2026-03-04,Indian Wells Masters,Hard,R128,Daniel Altmaier,Miomir Kecmanovic,Miomir Kecmanovic,0,0.3479732573032379,0,Miomir Kecmanovic
-2026-0404-67,2026-03-04,Indian Wells Masters,Hard,R128,Jan Lennard Struff,Zizou Bergs,Zizou Bergs,0,0.3731077015399933,0,Zizou Bergs
-2026-0404-68,2026-03-04,Indian Wells Masters,Hard,R128,Reilly Opelka,Patrick Quinn,Reilly Opelka,1,0.7167270183563232,1,Reilly Opelka
-2026-0404-69,2026-03-04,Indian Wells Masters,Hard,R128,Mattia Bellucci,Gabriel Diallo,Gabriel Diallo,0,0.35361337661743164,0,Gabriel Diallo
-2026-0404-70,2026-03-04,Indian Wells Masters,Hard,R128,James Duckworth,Jakub Svrcina,Jakub Svrcina,0,0.6625514626502991,1,James Duckworth
-2026-0404-71,2026-03-04,Indian Wells Masters,Hard,R128,Marton Fucsovics,Christopher Oconnell,Marton Fucsovics,1,0.45664098858833313,0,Christopher Oconnell
-2026-0404-72,2026-03-04,Indian Wells Masters,Hard,R128,Adrian Mannarino,Matteo Berrettini,Matteo Berrettini,0,0.36542466282844543,0,Matteo Berrettini
-2026-0404-73,2026-03-04,Indian Wells Masters,Hard,R128,Tristan Schoolkate,Duje Prizmic,Duje Prizmic,0,0.5448932647705078,1,Tristan Schoolkate
-2026-0404-74,2026-03-04,Indian Wells Masters,Hard,R128,Alexei Popyrin,Jenson Brooksby,Jenson Brooksby,0,0.47660747170448303,0,Jenson Brooksby
-2026-0404-75,2026-03-04,Indian Wells Masters,Hard,R128,Gael Monfils,Alexis Galarneau,Gael Monfils,1,0.6321119666099548,1,Gael Monfils
-2026-0404-76,2026-03-04,Indian Wells Masters,Hard,R128,Marin Cilic,Zachary Svajda,Zachary Svajda,0,0.7647643089294434,1,Marin Cilic
-2026-0404-78,2026-03-04,Indian Wells Masters,Hard,R128,Daniel Merida Aguilar,Alex Michelsen,Alex Michelsen,0,0.4122064709663391,0,Alex Michelsen
-2026-0404-80,2026-03-04,Indian Wells Masters,Hard,R128,Roberto Bautista Agut,Fabian Marozsan,Roberto Bautista Agut,1,0.34719350934028625,0,Fabian Marozsan
-2026-0404-81,2026-03-04,Indian Wells Masters,Hard,R128,Kamil Majchrzak,Giovanni Mpetshi Perricard,Kamil Majchrzak,1,0.41738903522491455,0,Giovanni Mpetshi Perricard
-2026-0404-82,2026-03-04,Indian Wells Masters,Hard,R128,Hubert Hurkacz,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.8142932653427124,1,Hubert Hurkacz
-2026-0404-83,2026-03-04,Indian Wells Masters,Hard,R128,Damir Dzumhur,Jacob Fearnley,Jacob Fearnley,0,0.520089328289032,1,Damir Dzumhur
-2026-0404-84,2026-03-04,Indian Wells Masters,Hard,R128,Sebastian Baez,Chun Hsin Tseng,Sebastian Baez,1,0.7739964723587036,1,Sebastian Baez
-2026-0404-85,2026-03-04,Indian Wells Masters,Hard,R128,Alejandro Tabilo,Rodrigo Jodar,Alejandro Tabilo,1,0.6176369190216064,1,Alejandro Tabilo
-2026-0404-86,2026-03-04,Indian Wells Masters,Hard,R128,Sebastian Korda,Pedro Comesana,Sebastian Korda,1,0.6987407803535461,1,Sebastian Korda
-2026-0404-87,2026-03-04,Indian Wells Masters,Hard,R128,Mackenzie Mcdonald,Matteo Arnaldi,Mackenzie Mcdonald,1,0.45104432106018066,0,Matteo Arnaldi
-2026-0404-88,2026-03-04,Indian Wells Masters,Hard,R128,Rinky Hijikata,Francesco Maestrelli,Rinky Hijikata,1,0.5832189321517944,1,Rinky Hijikata
-2026-0404-90,2026-03-04,Indian Wells Masters,Hard,R128,Rei Shimabukuro,Aleksandr Shevchenko,Aleksandr Shevchenko,0,0.46811458468437195,0,Aleksandr Shevchenko
-2026-0404-92,2026-03-04,Indian Wells Masters,Hard,R128,Botic Van De Zandschulp,Francisco Cerundolo,Francisco Cerundolo,0,0.42532092332839966,0,Francisco Cerundolo
-2026-0404-93,2026-03-04,Indian Wells Masters,Hard,R128,Grigor Dimitrov,Terence Atmane,Grigor Dimitrov,1,0.77532559633255,1,Grigor Dimitrov
-2026-0404-31,2026-03-04,Indian Wells Masters,Hard,R64,Marcos Giron,Jakub Mensik,Jakub Mensik,0,0.32459473609924316,0,Jakub Mensik
-2026-0404-32,2026-03-04,Indian Wells Masters,Hard,R64,Jannik Sinner,Jakub Svrcina,Jannik Sinner,1,0.9400227665901184,1,Jannik Sinner
-2026-0404-33,2026-03-04,Indian Wells Masters,Hard,R64,Alejandro Davidovich Fokina,Zachary Svajda,Alejandro Davidovich Fokina,1,0.7783638834953308,1,Alejandro Davidovich Fokina
-2026-0404-34,2026-03-04,Indian Wells Masters,Hard,R64,Denis Shapovalov,Tomas Martin Etcheverry,Denis Shapovalov,1,0.5283544063568115,1,Denis Shapovalov
-2026-0404-35,2026-03-04,Indian Wells Masters,Hard,R64,Tommy Paul,Zizou Bergs,Tommy Paul,1,0.641322135925293,1,Tommy Paul
-2026-0404-36,2026-03-04,Indian Wells Masters,Hard,R64,Karen Khachanov,Joao Fonseca,Joao Fonseca,0,0.6006515026092529,1,Karen Khachanov
-2026-0404-37,2026-03-04,Indian Wells Masters,Hard,R64,Ugo Humbert,Alex Michelsen,Alex Michelsen,0,0.5871410369873047,1,Ugo Humbert
-2026-0404-38,2026-03-04,Indian Wells Masters,Hard,R64,Federico Ugo Carabelli,Brandon Nakashima,Brandon Nakashima,0,0.28399553894996643,0,Brandon Nakashima
-2026-0404-39,2026-03-04,Indian Wells Masters,Hard,R64,Adam Walton,Learner Tien,Learner Tien,0,0.2426104098558426,0,Learner Tien
-2026-0404-40,2026-03-04,Indian Wells Masters,Hard,R64,Alexander Zverev,Matteo Berrettini,Alexander Zverev,1,0.6731600165367126,1,Alexander Zverev
-2026-0404-41,2026-03-04,Indian Wells Masters,Hard,R64,Reilly Opelka,Ben Shelton,Ben Shelton,0,0.30788934230804443,0,Ben Shelton
-2026-0404-42,2026-03-04,Indian Wells Masters,Hard,R64,Arthur Fils,Duje Prizmic,Arthur Fils,1,0.8334159255027771,1,Arthur Fils
-2026-0404-43,2026-03-04,Indian Wells Masters,Hard,R64,Frances Tiafoe,Jenson Brooksby,Frances Tiafoe,1,0.43289536237716675,0,Jenson Brooksby
-2026-0404-44,2026-03-04,Indian Wells Masters,Hard,R64,Miomir Kecmanovic,Flavio Cobolli,Flavio Cobolli,0,0.497368186712265,0,Flavio Cobolli
-2026-0404-45,2026-03-04,Indian Wells Masters,Hard,R64,Gael Monfils,Felix Auger Aliassime,Felix Auger Aliassime,0,0.37697404623031616,0,Felix Auger Aliassime
-2026-0404-46,2026-03-04,Indian Wells Masters,Hard,R64,Andrey Rublev,Gabriel Diallo,Gabriel Diallo,0,0.6494432687759399,1,Andrey Rublev
-2026-0404-47,2026-03-04,Indian Wells Masters,Hard,R64,Marton Fucsovics,Lorenzo Musetti,Marton Fucsovics,1,0.3040548861026764,0,Lorenzo Musetti
-2026-0404-48,2026-03-04,Indian Wells Masters,Hard,R64,Taylor Fritz,Jacob Fearnley,Taylor Fritz,1,0.7856647968292236,1,Taylor Fritz
-2026-0404-49,2026-03-04,Indian Wells Masters,Hard,R64,Sebastian Baez,Jiri Lehecka,Sebastian Baez,1,0.251544713973999,0,Jiri Lehecka
-2026-0404-50,2026-03-04,Indian Wells Masters,Hard,R64,Daniil Medvedev,Alejandro Tabilo,Daniil Medvedev,1,0.7867993712425232,1,Daniil Medvedev
-2026-0404-51,2026-03-04,Indian Wells Masters,Hard,R64,Roberto Bautista Agut,Jack Draper,Jack Draper,0,0.1957245171070099,0,Jack Draper
-2026-0404-52,2026-03-04,Indian Wells Masters,Hard,R64,Corentin Moutet,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.5880645513534546,1,Corentin Moutet
-2026-0404-53,2026-03-04,Indian Wells Masters,Hard,R64,Novak Djokovic,Kamil Majchrzak,Novak Djokovic,1,0.8674283623695374,1,Novak Djokovic
-2026-0404-54,2026-03-04,Indian Wells Masters,Hard,R64,Alex De Minaur,Sebastian Korda,Alex De Minaur,1,0.7112403512001038,1,Alex De Minaur
-2026-0404-55,2026-03-04,Indian Wells Masters,Hard,R64,Mackenzie Mcdonald,Cameron Norrie,Cameron Norrie,0,0.2761271893978119,0,Cameron Norrie
-2026-0404-56,2026-03-04,Indian Wells Masters,Hard,R64,Rinky Hijikata,Luciano Darderi,Rinky Hijikata,1,0.503170907497406,1,Rinky Hijikata
-2026-0404-57,2026-03-04,Indian Wells Masters,Hard,R64,Alexander Bublik,Vit Kopriva,Alexander Bublik,1,0.7841636538505554,1,Alexander Bublik
-2026-0404-58,2026-03-04,Indian Wells Masters,Hard,R64,Casper Ruud,Aleksandr Shevchenko,Casper Ruud,1,0.6741332411766052,1,Casper Ruud
-2026-0404-59,2026-03-04,Indian Wells Masters,Hard,R64,Arthur Rinderknech,Elliot Vacherot,Arthur Rinderknech,1,0.5091873407363892,1,Arthur Rinderknech
-2026-0404-60,2026-03-04,Indian Wells Masters,Hard,R64,Nuno Borges,Francisco Cerundolo,Francisco Cerundolo,0,0.3313461244106293,0,Francisco Cerundolo
-2026-0404-61,2026-03-04,Indian Wells Masters,Hard,R64,Grigor Dimitrov,Carlos Alcaraz,Carlos Alcaraz,0,0.13351644575595856,0,Carlos Alcaraz
-2026-0404-15,2026-03-04,Indian Wells Masters,Hard,R32,Jannik Sinner,Brandon Nakashima,Jannik Sinner,1,0.9340164065361023,1,Jannik Sinner
-2026-0404-16,2026-03-04,Indian Wells Masters,Hard,R32,Tommy Paul,Denis Shapovalov,Tommy Paul,1,0.612861156463623,1,Tommy Paul
-2026-0404-17,2026-03-04,Indian Wells Masters,Hard,R32,Jakub Mensik,Joao Fonseca,Jakub Mensik,1,0.6602118611335754,1,Jakub Mensik
-2026-0404-18,2026-03-04,Indian Wells Masters,Hard,R32,Alejandro Davidovich Fokina,Learner Tien,Learner Tien,0,0.5422220826148987,1,Alejandro Davidovich Fokina
-2026-0404-19,2026-03-04,Indian Wells Masters,Hard,R32,Alexander Zverev,Ben Shelton,Alexander Zverev,1,0.65030837059021,1,Alexander Zverev
-2026-0404-20,2026-03-04,Indian Wells Masters,Hard,R32,Frances Tiafoe,Flavio Cobolli,Flavio Cobolli,0,0.5498830080032349,1,Frances Tiafoe
-2026-0404-21,2026-03-04,Indian Wells Masters,Hard,R32,Felix Auger Aliassime,Gabriel Diallo,Gabriel Diallo,0,0.7389022707939148,1,Felix Auger Aliassime
-2026-0404-22,2026-03-04,Indian Wells Masters,Hard,R32,Marton Fucsovics,Arthur Fils,Arthur Fils,0,0.2894696295261383,0,Arthur Fils
-2026-0404-23,2026-03-04,Indian Wells Masters,Hard,R32,Taylor Fritz,Alex Michelsen,Alex Michelsen,0,0.7159754633903503,1,Taylor Fritz
-2026-0404-24,2026-03-04,Indian Wells Masters,Hard,R32,Daniil Medvedev,Sebastian Baez,Daniil Medvedev,1,0.8323599100112915,1,Daniil Medvedev
-2026-0404-25,2026-03-04,Indian Wells Masters,Hard,R32,Francisco Cerundolo,Jack Draper,Francisco Cerundolo,1,0.30568504333496094,0,Jack Draper
-2026-0404-26,2026-03-04,Indian Wells Masters,Hard,R32,Novak Djokovic,Aleksandar Kovacevic,Novak Djokovic,1,0.903197169303894,1,Novak Djokovic
-2026-0404-27,2026-03-04,Indian Wells Masters,Hard,R32,Cameron Norrie,Alex De Minaur,Cameron Norrie,1,0.22059310972690582,0,Alex De Minaur
-2026-0404-28,2026-03-04,Indian Wells Masters,Hard,R32,Alexander Bublik,Rinky Hijikata,Alexander Bublik,1,0.7572588920593262,1,Alexander Bublik
-2026-0404-29,2026-03-04,Indian Wells Masters,Hard,R32,Casper Ruud,Elliot Vacherot,Elliot Vacherot,0,0.498056024312973,0,Elliot Vacherot
-2026-0404-30,2026-03-04,Indian Wells Masters,Hard,R32,Arthur Rinderknech,Carlos Alcaraz,Carlos Alcaraz,0,0.08053327351808548,0,Carlos Alcaraz
-2026-0404-7,2026-03-04,Indian Wells Masters,Hard,R16,Jannik Sinner,Joao Fonseca,Jannik Sinner,1,0.8957194685935974,1,Jannik Sinner
-2026-0404-8,2026-03-04,Indian Wells Masters,Hard,R16,Alejandro Davidovich Fokina,Learner Tien,Learner Tien,0,0.4861038029193878,0,Learner Tien
-2026-0404-9,2026-03-04,Indian Wells Masters,Hard,R16,Alexander Zverev,Frances Tiafoe,Alexander Zverev,1,0.8484712839126587,1,Alexander Zverev
-2026-0404-10,2026-03-04,Indian Wells Masters,Hard,R16,Felix Auger Aliassime,Arthur Fils,Arthur Fils,0,0.6728034019470215,1,Felix Auger Aliassime
-2026-0404-11,2026-03-04,Indian Wells Masters,Hard,R16,Daniil Medvedev,Alex Michelsen,Daniil Medvedev,1,0.7711732983589172,1,Daniil Medvedev
-2026-0404-12,2026-03-04,Indian Wells Masters,Hard,R16,Novak Djokovic,Jack Draper,Novak Djokovic,1,0.7089284062385559,1,Novak Djokovic
-2026-0404-13,2026-03-04,Indian Wells Masters,Hard,R16,Cameron Norrie,Rinky Hijikata,Rinky Hijikata,0,0.7202149033546448,1,Cameron Norrie
-2026-0404-14,2026-03-04,Indian Wells Masters,Hard,R16,Casper Ruud,Carlos Alcaraz,Carlos Alcaraz,0,0.121367909014225,0,Carlos Alcaraz
-2026-0404-3,2026-03-04,Indian Wells Masters,Hard,QF,Jannik Sinner,Learner Tien,Jannik Sinner,1,0.897266685962677,1,Jannik Sinner
-2026-0404-4,2026-03-04,Indian Wells Masters,Hard,QF,Alexander Zverev,Arthur Fils,Arthur Fils,0,0.7309330105781555,1,Alexander Zverev
-2026-0404-5,2026-03-04,Indian Wells Masters,Hard,QF,Novak Djokovic,Daniil Medvedev,Daniil Medvedev,0,0.7629931569099426,1,Novak Djokovic
-2026-0404-6,2026-03-04,Indian Wells Masters,Hard,QF,Carlos Alcaraz,Rinky Hijikata,Carlos Alcaraz,1,0.9500076174736023,1,Carlos Alcaraz
-2026-0404-1,2026-03-04,Indian Wells Masters,Hard,SF,Jannik Sinner,Arthur Fils,Jannik Sinner,1,0.8625921607017517,1,Jannik Sinner
-2026-0404-2,2026-03-04,Indian Wells Masters,Hard,SF,Daniil Medvedev,Carlos Alcaraz,Carlos Alcaraz,0,0.280735582113266,0,Carlos Alcaraz
+2026-9900-1,2026-01-02,United Cup,Hard,RR,Jaume Munar,Sebastian Baez,Sebastian Baez,0,0.6932595372200012,1,Jaume Munar
+2026-9900-2,2026-01-02,United Cup,Hard,RR,Stefanos Tsitsipas,Shintaro Mochizuki,Stefanos Tsitsipas,1,0.7081860303878784,1,Stefanos Tsitsipas
+2026-9900-3,2026-01-03,United Cup,Hard,RR,Zhizhen Zhang,Zizou Bergs,Zhizhen Zhang,1,0.31062954664230347,0,Zizou Bergs
+2026-9900-4,2026-01-03,United Cup,Hard,RR,Stan Wawrinka,Arthur Rinderknech,Stan Wawrinka,1,0.23782368004322052,0,Arthur Rinderknech
+2026-9900-5,2026-01-03,United Cup,Hard,RR,Taylor Fritz,Sebastian Baez,Sebastian Baez,0,0.847773015499115,1,Taylor Fritz
+2026-9900-6,2026-01-03,United Cup,Hard,RR,Casper Ruud,Alex de Minaur,Casper Ruud,1,0.34501442313194275,0,Alex de Minaur
+2026-339-1,2026-01-04,Brisbane,Hard,R32,Frances Tiafoe,Aleksandar Vukic,Frances Tiafoe,1,0.6068905472755433,1,Frances Tiafoe
+2026-339-2,2026-01-04,Brisbane,Hard,R32,Camilo Ugo Carabelli,Learner Tien,Learner Tien,0,0.15778803303837777,0,Learner Tien
+2026-9900-7,2026-01-04,United Cup,Hard,RR,Billy Harris,Shintaro Mochizuki,Billy Harris,1,0.39901861548423767,0,Shintaro Mochizuki
+2026-9900-8,2026-01-04,United Cup,Hard,RR,Alexander Zverev,Tallon Griekspoor,Alexander Zverev,1,0.7605557441711426,1,Alexander Zverev
+2026-9900-9,2026-01-04,United Cup,Hard,RR,Zhizhen Zhang,Felix Auger-Aliassime,Felix Auger-Aliassime,0,0.15265311300754547,0,Felix Auger-Aliassime
+2026-9900-10,2026-01-04,United Cup,Hard,RR,Stan Wawrinka,Flavio Cobolli,Flavio Cobolli,0,0.2609286904335022,0,Flavio Cobolli
+2026-339-3,2026-01-05,Brisbane,Hard,R32,Quentin Halys,Alexei Popyrin,Quentin Halys,1,0.30179097652435305,0,Alexei Popyrin
+2026-339-4,2026-01-05,Brisbane,Hard,R32,Tomas Machac,Jiri Lehecka,Jiri Lehecka,0,0.2770876795053482,0,Jiri Lehecka
+2026-339-5,2026-01-05,Brisbane,Hard,R32,Valentin Vacherot,Sebastian Korda,Sebastian Korda,0,0.4702289000153541,0,Sebastian Korda
+2026-339-6,2026-01-05,Brisbane,Hard,R32,Kamil Majchrzak,Daniel Altmaier,Kamil Majchrzak,1,0.5334325820207596,1,Kamil Majchrzak
+2026-339-7,2026-01-05,Brisbane,Hard,R32,James Duckworth,Alex Michelsen,Alex Michelsen,0,0.2860414370894432,0,Alex Michelsen
+2026-339-8,2026-01-05,Brisbane,Hard,R32,Reilly Opelka,Dane Sweeny,Reilly Opelka,1,0.6590656012296677,1,Reilly Opelka
+2026-339-9,2026-01-05,Brisbane,Hard,R32,Marton Fucsovics,Daniil Medvedev,Daniil Medvedev,0,0.2361216112971306,0,Daniil Medvedev
+2026-336-1,2026-01-05,Hong Kong,Hard,R32,Damir Dzumhur,Nuno Borges,Nuno Borges,0,0.2646200150251388,0,Nuno Borges
+2026-336-2,2026-01-05,Hong Kong,Hard,R32,Adrian Mannarino,Marin Cilic,Marin Cilic,0,0.41561066582798956,0,Marin Cilic
+2026-336-3,2026-01-05,Hong Kong,Hard,R32,Yibing Wu,Fabian Marozsan,Yibing Wu,1,0.27008399963378904,0,Fabian Marozsan
+2026-9900-11,2026-01-05,United Cup,Hard,RR,Taylor Fritz,Jaume Munar,Taylor Fritz,1,0.7126140594482422,1,Taylor Fritz
+2026-9900-12,2026-01-05,United Cup,Hard,RR,Alexander Zverev,Hubert Hurkacz,Hubert Hurkacz,0,0.6903290748596191,1,Alexander Zverev
+2026-9900-13,2026-01-05,United Cup,Hard,RR,Casper Ruud,Jakub Mensik,Jakub Mensik,0,0.5723686218261719,1,Casper Ruud
+2026-9900-14,2026-01-05,United Cup,Hard,RR,Billy Harris,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.23859627544879913,0,Stefanos Tsitsipas
+2026-339-10,2026-01-06,Brisbane,Hard,R32,Alejandro Davidovich Fokina,Brandon Nakashima,Brandon Nakashima,0,0.6674559473991394,1,Alejandro Davidovich Fokina
+2026-339-11,2026-01-06,Brisbane,Hard,R32,Denis Shapovalov,Raphael Collignon,Raphael Collignon,0,0.4679345779120922,0,Raphael Collignon
+2026-339-12,2026-01-06,Brisbane,Hard,R32,Grigor Dimitrov,Pablo Carreno Busta,Grigor Dimitrov,1,0.7410910367965698,1,Grigor Dimitrov
+2026-339-13,2026-01-06,Brisbane,Hard,R32,Tommy Paul,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.3658833608031273,0,Giovanni Mpetshi Perricard
+2026-339-14,2026-01-06,Brisbane,Hard,R32,Cameron Norrie,Ugo Humbert,Cameron Norrie,1,0.3780814573168754,0,Ugo Humbert
+2026-339-15,2026-01-06,Brisbane,Hard,R32,Adam Walton,Rinky Hijikata,Rinky Hijikata,0,0.4481696426868439,0,Rinky Hijikata
+2026-339-16,2026-01-06,Brisbane,Hard,R32,Nick Kyrgios,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.7962872505187988,1,Nick Kyrgios
+2026-336-4,2026-01-06,Hong Kong,Hard,R32,Michael Mmoh,Alejandro Tabilo,Michael Mmoh,1,0.3171530425548553,0,Alejandro Tabilo
+2026-336-5,2026-01-06,Hong Kong,Hard,R32,Rei Sakamoto,Lorenzo Sonego,Lorenzo Sonego,0,0.28490957319736476,0,Lorenzo Sonego
+2026-336-6,2026-01-06,Hong Kong,Hard,R32,Jesper de Jong,Gabriel Diallo,Gabriel Diallo,0,0.24513075947761537,0,Gabriel Diallo
+2026-336-7,2026-01-06,Hong Kong,Hard,R32,Alexandre Muller,Miomir Kecmanovic,Alexandre Muller,1,0.4624183148145675,0,Miomir Kecmanovic
+2026-336-8,2026-01-06,Hong Kong,Hard,R32,Tomas Martin Etcheverry,Valentin Royer,Tomas Martin Etcheverry,1,0.6425653278827668,1,Tomas Martin Etcheverry
+2026-336-9,2026-01-06,Hong Kong,Hard,R32,Mariano Navone,Coleman Wong,Coleman Wong,0,0.4939552336931229,0,Coleman Wong
+2026-336-10,2026-01-06,Hong Kong,Hard,R32,Francisco Comesana,Juncheng Shang,Juncheng Shang,0,0.4217104703187942,0,Juncheng Shang
+2026-336-11,2026-01-06,Hong Kong,Hard,R32,Marcos Giron,Laslo Djere,Marcos Giron,1,0.5226495146751404,1,Marcos Giron
+2026-336-12,2026-01-06,Hong Kong,Hard,R32,Jan-Lennard Struff,Botic van de Zandschulp,Botic van de Zandschulp,0,0.5129106998443604,1,Jan-Lennard Struff
+2026-9900-15,2026-01-06,United Cup,Hard,RR,Felix Auger-Aliassime,Zizou Bergs,Zizou Bergs,0,0.7459163665771484,1,Felix Auger-Aliassime
+2026-9900-16,2026-01-06,United Cup,Hard,RR,Arthur Rinderknech,Flavio Cobolli,Arthur Rinderknech,1,0.4711553454399109,0,Flavio Cobolli
+2026-9900-17,2026-01-06,United Cup,Hard,RR,Alex de Minaur,Jakub Mensik,Alex de Minaur,1,0.5385215282440186,1,Alex de Minaur
+2026-339-17,2026-01-07,Brisbane,Hard,R16,Daniil Medvedev,Frances Tiafoe,Daniil Medvedev,1,0.7969005048274994,1,Daniil Medvedev
+2026-339-18,2026-01-07,Brisbane,Hard,R16,Sebastian Korda,Jiri Lehecka,Sebastian Korda,1,0.2918609991669655,0,Jiri Lehecka
+2026-339-19,2026-01-07,Brisbane,Hard,R16,Alex Michelsen,Learner Tien,Alex Michelsen,1,0.406553652882576,0,Learner Tien
+2026-339-20,2026-01-07,Brisbane,Hard,R16,Kamil Majchrzak,Reilly Opelka,Kamil Majchrzak,1,0.3599072426557541,0,Reilly Opelka
+2026-336-13,2026-01-07,Hong Kong,Hard,R16,Tomas Martin Etcheverry,Lorenzo Musetti,Lorenzo Musetti,0,0.2216760389506817,0,Lorenzo Musetti
+2026-336-14,2026-01-07,Hong Kong,Hard,R16,Marin Cilic,Nuno Borges,Nuno Borges,0,0.45210620760917664,0,Nuno Borges
+2026-336-15,2026-01-07,Hong Kong,Hard,R16,Gabriel Diallo,Coleman Wong,Coleman Wong,0,0.6471948027610779,1,Gabriel Diallo
+2026-336-16,2026-01-07,Hong Kong,Hard,R16,Andrey Rublev,Yibing Wu,Andrey Rublev,1,0.517107617855072,1,Andrey Rublev
+2026-9900-19,2026-01-07,United Cup,Hard,RR,Hubert Hurkacz,Tallon Griekspoor,Hubert Hurkacz,1,0.6891775131225586,1,Hubert Hurkacz
+2026-9900-18,2026-01-07,United Cup,Hard,QF,Taylor Fritz,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.6173602938652039,1,Taylor Fritz
+2026-9900-20,2026-01-07,United Cup,Hard,QF,Stan Wawrinka,Sebastian Baez,Sebastian Baez,0,0.4872837960720062,0,Sebastian Baez
+2026-339-21,2026-01-08,Brisbane,Hard,R16,Cameron Norrie,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.7831065773963928,1,Cameron Norrie
+2026-339-22,2026-01-08,Brisbane,Hard,R16,Quentin Halys,Brandon Nakashima,Brandon Nakashima,0,0.28210342228412627,0,Brandon Nakashima
+2026-339-23,2026-01-08,Brisbane,Hard,R16,Rinky Hijikata,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.3188586473464966,0,Giovanni Mpetshi Perricard
+2026-339-24,2026-01-08,Brisbane,Hard,R16,Grigor Dimitrov,Raphael Collignon,Raphael Collignon,0,0.6714597344398499,1,Grigor Dimitrov
+2026-336-17,2026-01-08,Hong Kong,Hard,R16,Marcos Giron,Alexandre Muller,Marcos Giron,1,0.6149060189723968,1,Marcos Giron
+2026-336-18,2026-01-08,Hong Kong,Hard,R16,Lorenzo Sonego,Juncheng Shang,Juncheng Shang,0,0.523482009768486,1,Lorenzo Sonego
+2026-336-19,2026-01-08,Hong Kong,Hard,R16,Botic Van De Zandschulp,Alexander Bublik,Alexander Bublik,0,0.3478882767260075,0,Alexander Bublik
+2026-336-20,2026-01-08,Hong Kong,Hard,R16,Karen Khachanov,Michael Mmoh,Michael Mmoh,0,0.5889234095811844,1,Karen Khachanov
+2026-9900-21,2026-01-08,United Cup,Hard,QF,Zizou Bergs,Jakub Mensik,Zizou Bergs,1,0.4238094985485077,0,Jakub Mensik
+2026-339-25,2026-01-09,Brisbane,Hard,QF,Aleksandar Kovacevic,Giovanni Mpetshi Perricard,Aleksandar Kovacevic,1,0.21634104400873183,0,Giovanni Mpetshi Perricard
+2026-339-26,2026-01-09,Brisbane,Hard,QF,Brandon Nakashima,Raphael Collignon,Brandon Nakashima,1,0.6208784222602844,1,Brandon Nakashima
+2026-339-27,2026-01-09,Brisbane,Hard,QF,Sebastian Korda,Alex Michelsen,Alex Michelsen,0,0.4612839192152023,0,Alex Michelsen
+2026-339-28,2026-01-09,Brisbane,Hard,QF,Daniil Medvedev,Kamil Majchrzak,Daniil Medvedev,1,0.8150770545005798,1,Daniil Medvedev
+2026-336-21,2026-01-09,Hong Kong,Hard,QF,Lorenzo Musetti,Coleman Wong,Lorenzo Musetti,1,0.6390011280775071,1,Lorenzo Musetti
+2026-336-22,2026-01-09,Hong Kong,Hard,QF,Andrey Rublev,Nuno Borges,Andrey Rublev,1,0.7001857280731201,1,Andrey Rublev
+2026-336-23,2026-01-09,Hong Kong,Hard,QF,Marcos Giron,Michael Mmoh,Marcos Giron,1,0.6603388905525207,1,Marcos Giron
+2026-336-24,2026-01-09,Hong Kong,Hard,QF,Alexander Bublik,Juncheng Shang,Alexander Bublik,1,0.726065170764923,1,Alexander Bublik
+2026-9900-22,2026-01-09,United Cup,Hard,QF,Hubert Hurkacz,Alex de Minaur,Alex de Minaur,0,0.3873651921749115,0,Alex de Minaur
+2026-339-29,2026-01-10,Brisbane,Hard,SF,Aleksandar Kovacevic,Brandon Nakashima,Brandon Nakashima,0,0.22931701242923735,0,Brandon Nakashima
+2026-339-30,2026-01-10,Brisbane,Hard,SF,Daniil Medvedev,Alex Michelsen,Daniil Medvedev,1,0.7654802024364471,1,Daniil Medvedev
+2026-336-25,2026-01-10,Hong Kong,Hard,SF,Andrey Rublev,Lorenzo Musetti,Lorenzo Musetti,0,0.3604048758745193,0,Lorenzo Musetti
+2026-336-26,2026-01-10,Hong Kong,Hard,SF,Marcos Giron,Alexander Bublik,Alexander Bublik,0,0.4211793214082718,0,Alexander Bublik
+2026-9900-23,2026-01-10,United Cup,Hard,SF,Stan Wawrinka,Zizou Bergs,Zizou Bergs,0,0.21187753975391388,0,Zizou Bergs
+2026-9900-24,2026-01-10,United Cup,Hard,SF,Taylor Fritz,Hubert Hurkacz,Hubert Hurkacz,0,0.4436887204647064,0,Hubert Hurkacz
+2026-339-31,2026-01-11,Brisbane,Hard,F,Daniil Medvedev,Brandon Nakashima,Daniil Medvedev,1,0.7464047014713288,1,Daniil Medvedev
+2026-336-27,2026-01-11,Hong Kong,Hard,F,Alexander Bublik,Lorenzo Musetti,Alexander Bublik,1,0.4279935956001282,0,Lorenzo Musetti
+2026-9900-25,2026-01-11,United Cup,Hard,F,Stan Wawrinka,Hubert Hurkacz,Hubert Hurkacz,0,0.14736869931221008,0,Hubert Hurkacz
+2026-8998-1,2026-01-12,Adelaide,Hard,R32,Reilly Opelka,Alexei Popyrin,Reilly Opelka,1,0.37629565149545663,0,Alexei Popyrin
+2026-8998-2,2026-01-12,Adelaide,Hard,R32,Miomir Kecmanovic,Valentin Vacherot,Valentin Vacherot,0,0.31947399079799654,0,Valentin Vacherot
+2026-8998-3,2026-01-12,Adelaide,Hard,R32,Daniel Altmaier,Jaume Munar,Jaume Munar,0,0.304506978392601,0,Jaume Munar
+2026-8998-4,2026-01-12,Adelaide,Hard,R32,Thanasi Kokkinakis,Sebastian Korda,Thanasi Kokkinakis,1,0.22554714381694793,0,Sebastian Korda
+2026-8998-5,2026-01-12,Adelaide,Hard,R32,Ugo Humbert,Terence Atmane,Ugo Humbert,1,0.5779731750488282,1,Ugo Humbert
+2026-301-1,2026-01-12,Auckland,Hard,R32,Cameron Norrie,Hugo Gaston,Cameron Norrie,1,0.8055184662342071,1,Cameron Norrie
+2026-301-2,2026-01-12,Auckland,Hard,R32,Jenson Brooksby,James Watt,Jenson Brooksby,1,0.7011353313922882,1,Jenson Brooksby
+2026-301-3,2026-01-12,Auckland,Hard,R32,Francisco Comesana,Valentin Royer,Francisco Comesana,1,0.5148072063922882,1,Francisco Comesana
+2026-301-4,2026-01-12,Auckland,Hard,R32,Adrian Mannarino,Eliot Spizzirri,Eliot Spizzirri,0,0.5230664372444153,1,Adrian Mannarino
+2026-301-5,2026-01-12,Auckland,Hard,R32,Sebastian Baez,Emilio Nava,Sebastian Baez,1,0.5382120430469514,1,Sebastian Baez
+2026-8998-6,2026-01-13,Adelaide,Hard,R32,James Duckworth,Tomas Machac,Tomas Machac,0,0.30231292396783827,0,Tomas Machac
+2026-8998-7,2026-01-13,Adelaide,Hard,R32,Quentin Halys,Jacob Fearnley,Quentin Halys,1,0.5265103697776794,1,Quentin Halys
+2026-8998-8,2026-01-13,Adelaide,Hard,R32,Rinky Hijikata,Tristan Schoolkate,Rinky Hijikata,1,0.5951938569545746,1,Rinky Hijikata
+2026-8998-9,2026-01-13,Adelaide,Hard,R32,Damir Dzumhur,Alexander Shevchenko,Alexander Shevchenko,0,0.3380393877625465,0,Alexander Shevchenko
+2026-8998-10,2026-01-13,Adelaide,Hard,R32,Stefanos Tsitsipas,Aleksandar Vukic,Aleksandar Vukic,0,0.7707813084125519,1,Stefanos Tsitsipas
+2026-8998-11,2026-01-13,Adelaide,Hard,R32,Marton Fucsovics,Ethan Quinn,Marton Fucsovics,1,0.41877223998308183,0,Ethan Quinn
+2026-8998-12,2026-01-13,Adelaide,Hard,R32,Andrea Vavassori,Gabriel Diallo,Andrea Vavassori,1,0.14448146000504494,0,Gabriel Diallo
+2026-301-6,2026-01-13,Auckland,Hard,R32,Gael Monfils,Fabian Marozsan,Fabian Marozsan,0,0.2358306936919689,0,Fabian Marozsan
+2026-301-7,2026-01-13,Auckland,Hard,R32,Mariano Navone,Alex Michelsen,Alex Michelsen,0,0.15279531851410866,0,Alex Michelsen
+2026-301-8,2026-01-13,Auckland,Hard,R32,Marcos Giron,Alexandre Muller,Marcos Giron,1,0.7138033270835877,1,Marcos Giron
+2026-301-9,2026-01-13,Auckland,Hard,R32,Aleksandar Kovacevic,Hamad Medjedovic,Hamad Medjedovic,0,0.30869836248457433,0,Hamad Medjedovic
+2026-301-10,2026-01-13,Auckland,Hard,R32,Roberto Bautista Agut,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.2216234244406223,0,Giovanni Mpetshi Perricard
+2026-301-11,2026-01-13,Auckland,Hard,R32,Alejandro Tabilo,Camilo Ugo Carabelli,Alejandro Tabilo,1,0.5876202642917633,1,Alejandro Tabilo
+2026-301-12,2026-01-13,Auckland,Hard,R32,Nuno Borges,Tomas Martin Etcheverry,Nuno Borges,1,0.4304916113615036,0,Tomas Martin Etcheverry
+2026-8998-13,2026-01-14,Adelaide,Hard,R16,Alejandro Davidovich Fokina,Rinky Hijikata,Alejandro Davidovich Fokina,1,0.5509526818990708,1,Alejandro Davidovich Fokina
+2026-8998-14,2026-01-14,Adelaide,Hard,R16,Reilly Opelka,Tommy Paul,Tommy Paul,0,0.4097101092338562,0,Tommy Paul
+2026-8998-15,2026-01-14,Adelaide,Hard,R16,Jaume Munar,Francisco Cerundolo,Jaume Munar,1,0.4905310720205307,0,Francisco Cerundolo
+2026-8998-16,2026-01-14,Adelaide,Hard,R16,Tallon Griekspoor,Ugo Humbert,Ugo Humbert,0,0.26167605072259903,0,Ugo Humbert
+2026-8998-17,2026-01-14,Adelaide,Hard,R16,Thanasi Kokkinakis,Valentin Vacherot,Valentin Vacherot,0,0.43531679511070254,0,Valentin Vacherot
+2026-8998-18,2026-01-14,Adelaide,Hard,R16,Quentin Halys,Tomas Machac,Tomas Machac,0,0.2702263385057449,0,Tomas Machac
+2026-8998-19,2026-01-14,Adelaide,Hard,R16,Marton Fucsovics,Alexander Shevchenko,Alexander Shevchenko,0,0.35910256356000897,0,Alexander Shevchenko
+2026-8998-20,2026-01-14,Adelaide,Hard,R16,Aleksandar Vukic,Andrea Vavassori,Aleksandar Vukic,1,0.47483288645744326,0,Andrea Vavassori
+2026-301-13,2026-01-14,Auckland,Hard,R16,Hamad Medjedovic,Jakub Mensik,Jakub Mensik,0,0.25361097902059554,0,Jakub Mensik
+2026-301-14,2026-01-14,Auckland,Hard,R16,Francisco Comesana,Ben Shelton,Ben Shelton,0,0.19383514486253262,0,Ben Shelton
+2026-301-15,2026-01-14,Auckland,Hard,R16,Casper Ruud,Fabian Marozsan,Fabian Marozsan,0,0.571987247467041,1,Casper Ruud
+2026-301-16,2026-01-14,Auckland,Hard,R16,Alejandro Tabilo,Luciano Darderi,Luciano Darderi,0,0.7128459334373474,1,Alejandro Tabilo
+2026-301-17,2026-01-14,Auckland,Hard,R16,Cameron Norrie,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.4386889606714248,0,Giovanni Mpetshi Perricard
+2026-301-18,2026-01-14,Auckland,Hard,R16,Marcos Giron,Alex Michelsen,Marcos Giron,1,0.37107080966234207,0,Alex Michelsen
+2026-301-19,2026-01-14,Auckland,Hard,R16,Sebastian Baez,Jenson Brooksby,Sebastian Baez,1,0.3097643256187439,0,Jenson Brooksby
+2026-301-20,2026-01-14,Auckland,Hard,R16,Nuno Borges,Eliot Spizzirri,Eliot Spizzirri,0,0.5374131679534913,1,Nuno Borges
+2026-8998-21,2026-01-15,Adelaide,Hard,QF,Jaume Munar,Tomas Machac,Tomas Machac,0,0.5488340675830841,1,Jaume Munar
+2026-8998-22,2026-01-15,Adelaide,Hard,QF,Tommy Paul,Aleksandar Vukic,Tommy Paul,1,0.7191951990127563,1,Tommy Paul
+2026-8998-23,2026-01-15,Adelaide,Hard,QF,Ugo Humbert,Alexander Shevchenko,Ugo Humbert,1,0.573637729883194,1,Ugo Humbert
+2026-8998-24,2026-01-15,Adelaide,Hard,QF,Alejandro Davidovich Fokina,Valentin Vacherot,Alejandro Davidovich Fokina,1,0.4680553376674652,0,Valentin Vacherot
+2026-301-21,2026-01-15,Auckland,Hard,QF,Marcos Giron,Luciano Darderi,Marcos Giron,1,0.7891736328601837,1,Marcos Giron
+2026-8998-25,2026-01-16,Adelaide,Hard,SF,Tommy Paul,Tomas Machac,Tomas Machac,0,0.4880011409521103,0,Tomas Machac
+2026-8998-26,2026-01-16,Adelaide,Hard,SF,Ugo Humbert,Alejandro Davidovich Fokina,Ugo Humbert,1,0.4650240957736969,0,Alejandro Davidovich Fokina
+2026-301-24,2026-01-16,Auckland,Hard,QF,Sebastian Baez,Ben Shelton,Sebastian Baez,1,0.13689315244555472,0,Ben Shelton
+2026-301-25,2026-01-16,Auckland,Hard,QF,Giovanni Mpetshi Perricard,Jakub Mensik,Jakub Mensik,0,0.2867913037538528,0,Jakub Mensik
+2026-301-26,2026-01-16,Auckland,Hard,QF,Fabian Marozsan,Eliot Spizzirri,Fabian Marozsan,1,0.5910001873970032,1,Fabian Marozsan
+2026-301-22,2026-01-16,Auckland,Hard,SF,Fabian Marozsan,Jakub Mensik,Jakub Mensik,0,0.2816721647977829,0,Jakub Mensik
+2026-301-23,2026-01-16,Auckland,Hard,SF,Marcos Giron,Sebastian Baez,Sebastian Baez,0,0.4693197995424271,0,Sebastian Baez
+2026-8998-27,2026-01-17,Adelaide,Hard,F,Ugo Humbert,Tomas Machac,Tomas Machac,0,0.615584871172905,1,Ugo Humbert
+2026-301-27,2026-01-17,Auckland,Hard,F,Sebastian Baez,Jakub Mensik,Jakub Mensik,0,0.19752781391143798,0,Jakub Mensik
+2026-580-1,2026-01-20,Australian Open,Hard,R128,Adam Walton,Carlos Alcaraz,Carlos Alcaraz,0,0.03252499923110008,0,Carlos Alcaraz
+2026-580-2,2026-01-20,Australian Open,Hard,R128,Yannick Hanfmann,Zachary Svajda,Yannick Hanfmann,1,0.7692499160766602,1,Yannick Hanfmann
+2026-580-3,2026-01-20,Australian Open,Hard,R128,Zhizhen Zhang,Sebastian Korda,Zhizhen Zhang,1,0.205203115940094,0,Sebastian Korda
+2026-580-4,2026-01-20,Australian Open,Hard,R128,Corentin Moutet,Tristan Schoolkate,Corentin Moutet,1,0.6924240589141846,1,Corentin Moutet
+2026-580-5,2026-01-20,Australian Open,Hard,R128,Tommy Paul,Aleksandar Kovacevic,Tommy Paul,1,0.7981389760971069,1,Tommy Paul
+2026-580-6,2026-01-20,Australian Open,Hard,R128,Aleksandar Vukic,Thiago Tirante,Thiago Tirante,0,0.5983819961547852,1,Aleksandar Vukic
+2026-580-7,2026-01-20,Australian Open,Hard,R128,Reilly Opelka,Victor Lilov,Reilly Opelka,1,0.8419026732444763,1,Reilly Opelka
+2026-580-8,2026-01-20,Australian Open,Hard,R128,Alejandro Davidovich Fokina,Filip Misolic,Alejandro Davidovich Fokina,1,0.8422600030899048,1,Alejandro Davidovich Fokina
+2026-580-9,2026-01-20,Australian Open,Hard,R128,Alexander Bublik,Jenson Brooksby,Alexander Bublik,1,0.6238406300544739,1,Alexander Bublik
+2026-580-10,2026-01-20,Australian Open,Hard,R128,Marton Fucsovics,Federico Ugo Carabelli,Marton Fucsovics,1,0.6588802933692932,1,Marton Fucsovics
+2026-580-11,2026-01-20,Australian Open,Hard,R128,Tomas Martin Etcheverry,Miomir Kecmanovic,Tomas Martin Etcheverry,1,0.5272682905197144,1,Tomas Martin Etcheverry
+2026-580-12,2026-01-20,Australian Open,Hard,R128,Flavio Cobolli,Arthur Fery,Arthur Fery,0,0.7899945974349976,1,Flavio Cobolli
+2026-580-13,2026-01-20,Australian Open,Hard,R128,Jason Kubler,Frances Tiafoe,Frances Tiafoe,0,0.1881154477596283,0,Frances Tiafoe
+2026-580-14,2026-01-20,Australian Open,Hard,R128,Mackenzie Mcdonald,Alex De Minaur,Alex De Minaur,0,0.08577506989240646,0,Alex De Minaur
+2026-580-15,2026-01-20,Australian Open,Hard,R128,Alexander Zverev,Gabriel Diallo,Alexander Zverev,1,0.8328943848609924,1,Alexander Zverev
+2026-580-16,2026-01-20,Australian Open,Hard,R128,Alexei Popyrin,Arthur Muller,Arthur Muller,0,0.854978084564209,1,Alexei Popyrin
+2026-580-17,2026-01-20,Australian Open,Hard,R128,Cameron Norrie,Benjamin Bonzi,Cameron Norrie,1,0.6268577575683594,1,Cameron Norrie
+2026-580-18,2026-01-20,Australian Open,Hard,R128,Zhizhen Zhang,Francisco Cerundolo,Francisco Cerundolo,0,0.27604857087135315,0,Francisco Cerundolo
+2026-580-19,2026-01-20,Australian Open,Hard,R128,Damir Dzumhur,Liam Draxl,Damir Dzumhur,1,0.752937376499176,1,Damir Dzumhur
+2026-580-20,2026-01-20,Australian Open,Hard,R128,Jaime Faria,Aleksandar Blockx,Jaime Faria,1,0.4202909767627716,0,Aleksandar Blockx
+2026-580-21,2026-01-20,Australian Open,Hard,R128,Andrey Rublev,Matteo Arnaldi,Andrey Rublev,1,0.6970183253288269,1,Andrey Rublev
+2026-580-22,2026-01-20,Australian Open,Hard,R128,Daniil Medvedev,Jesper de Jong,Daniil Medvedev,1,0.89104163646698,1,Daniil Medvedev
+2026-580-23,2026-01-20,Australian Open,Hard,R128,Quentin Halys,Alejandro Tabilo,Quentin Halys,1,0.38870421051979065,0,Alejandro Tabilo
+2026-580-24,2026-01-20,Australian Open,Hard,R128,Kamil Majchrzak,Jacob Fearnley,Kamil Majchrzak,1,0.7682390213012695,1,Kamil Majchrzak
+2026-580-25,2026-01-20,Australian Open,Hard,R128,Arthur Rinderknech,Fabian Marozsan,Fabian Marozsan,0,0.5010932087898254,1,Arthur Rinderknech
+2026-580-26,2026-01-20,Australian Open,Hard,R128,Marcos Giron,Learner Tien,Learner Tien,0,0.5247769355773926,1,Marcos Giron
+2026-580-27,2026-01-20,Australian Open,Hard,R128,Elias Ymer,Aleksandr Shevchenko,Aleksandr Shevchenko,0,0.33958423137664795,0,Aleksandr Shevchenko
+2026-580-28,2026-01-20,Australian Open,Hard,R128,Jordan Thompson,Juan Manuel Cerundolo,Jordan Thompson,1,0.7284567952156067,1,Jordan Thompson
+2026-580-29,2026-01-20,Australian Open,Hard,R128,Nuno Borges,Felix Auger Aliassime,Nuno Borges,1,0.24028654396533966,0,Felix Auger Aliassime
+2026-580-30,2026-01-20,Australian Open,Hard,R128,Lorenzo Musetti,Arthur Collignon,Lorenzo Musetti,1,0.7333841323852539,1,Lorenzo Musetti
+2026-580-31,2026-01-20,Australian Open,Hard,R128,Carlos Taberner,Lorenzo Sonego,Lorenzo Sonego,0,0.18878036737442017,0,Lorenzo Sonego
+2026-580-32,2026-01-20,Australian Open,Hard,R128,Grigor Dimitrov,Tomas Machac,Tomas Machac,0,0.5491238832473755,1,Grigor Dimitrov
+2026-580-33,2026-01-20,Australian Open,Hard,R128,Stefanos Tsitsipas,Shintaro Mochizuki,Stefanos Tsitsipas,1,0.8247987031936646,1,Stefanos Tsitsipas
+2026-580-34,2026-01-20,Australian Open,Hard,R128,Jiri Lehecka,Rodrigo Gea,Rodrigo Gea,0,0.9122803211212158,1,Jiri Lehecka
+2026-580-35,2026-01-20,Australian Open,Hard,R128,Stan Wawrinka,Laslo Djere,Stan Wawrinka,1,0.6518663763999939,1,Stan Wawrinka
+2026-580-36,2026-01-20,Australian Open,Hard,R128,Jan Lennard Struff,Vit Kopriva,Vit Kopriva,0,0.7005174160003662,1,Jan Lennard Struff
+2026-580-37,2026-01-20,Australian Open,Hard,R128,Taylor Fritz,Valentin Royer,Taylor Fritz,1,0.9306173324584961,1,Taylor Fritz
+2026-580-38,2026-01-20,Australian Open,Hard,R128,Pablo Carreno Busta,Jakub Mensik,Jakub Mensik,0,0.30249908566474915,0,Jakub Mensik
+2026-580-39,2026-01-20,Australian Open,Hard,R128,Rei Sakamoto,Rodrigo Jodar,Rodrigo Jodar,0,0.7026094794273376,1,Rei Sakamoto
+2026-580-40,2026-01-20,Australian Open,Hard,R128,Hubert Hurkacz,Zizou Bergs,Hubert Hurkacz,1,0.6876152157783508,1,Hubert Hurkacz
+2026-580-41,2026-01-20,Australian Open,Hard,R128,Tallon Griekspoor,Patrick Quinn,Patrick Quinn,0,0.6868599653244019,1,Tallon Griekspoor
+2026-580-42,2026-01-20,Australian Open,Hard,R128,Botic Van De Zandschulp,Brandon Nakashima,Botic Van De Zandschulp,1,0.403494268655777,0,Brandon Nakashima
+2026-580-43,2026-01-20,Australian Open,Hard,R128,Roberto Bautista Agut,Juncheng Shang,Juncheng Shang,0,0.42996081709861755,0,Juncheng Shang
+2026-580-44,2026-01-20,Australian Open,Hard,R128,Francesco Maestrelli,Terence Atmane,Francesco Maestrelli,1,0.392706036567688,0,Terence Atmane
+2026-580-45,2026-01-20,Australian Open,Hard,R128,Novak Djokovic,Pedro Martinez,Novak Djokovic,1,0.9745358824729919,1,Novak Djokovic
+2026-580-46,2026-01-20,Australian Open,Hard,R128,Dane Sweeny,Ben Shelton,Ben Shelton,0,0.09505336731672287,0,Ben Shelton
+2026-580-47,2026-01-20,Australian Open,Hard,R128,Martin Damm,Elliot Vacherot,Elliot Vacherot,0,0.31104186177253723,0,Elliot Vacherot
+2026-580-48,2026-01-20,Australian Open,Hard,R128,Adrian Mannarino,Rinky Hijikata,Rinky Hijikata,0,0.5587759017944336,1,Adrian Mannarino
+2026-580-49,2026-01-20,Australian Open,Hard,R128,Denis Shapovalov,Bu Yunchaokete,Denis Shapovalov,1,0.5760068893432617,1,Denis Shapovalov
+2026-580-50,2026-01-20,Australian Open,Hard,R128,Marin Cilic,Daniel Altmaier,Marin Cilic,1,0.6798451542854309,1,Marin Cilic
+2026-580-51,2026-01-20,Australian Open,Hard,R128,Jaume Munar,Jakub Svrcina,Jaume Munar,1,0.7710684537887573,1,Jaume Munar
+2026-580-52,2026-01-20,Australian Open,Hard,R128,Casper Ruud,Mattia Bellucci,Casper Ruud,1,0.8288694620132446,1,Casper Ruud
+2026-580-53,2026-01-20,Australian Open,Hard,R128,Karen Khachanov,Alex Michelsen,Karen Khachanov,1,0.5592080950737,1,Karen Khachanov
+2026-580-54,2026-01-20,Australian Open,Hard,R128,Christopher Oconnell,Sumit Basavareddy,Sumit Basavareddy,0,0.580515444278717,1,Christopher Oconnell
+2026-580-55,2026-01-20,Australian Open,Hard,R128,Sebastian Baez,Giovanni Mpetshi Perricard,Sebastian Baez,1,0.47067490220069885,0,Giovanni Mpetshi Perricard
+2026-580-56,2026-01-20,Australian Open,Hard,R128,Cristian Garin,Luciano Darderi,Luciano Darderi,0,0.5339173674583435,1,Cristian Garin
+2026-580-57,2026-01-20,Australian Open,Hard,R128,Yibing Wu,Edoardo Spizzirri,Edoardo Spizzirri,0,0.4239197075366974,0,Edoardo Spizzirri
+2026-580-58,2026-01-20,Australian Open,Hard,R128,Mariano Navone,Hamad Medjedovic,Hamad Medjedovic,0,0.3328847289085388,0,Hamad Medjedovic
+2026-580-59,2026-01-20,Australian Open,Hard,R128,Hugo Gaston,Jannik Sinner,Jannik Sinner,0,0.024703646078705788,0,Jannik Sinner
+2026-580-60,2026-01-20,Australian Open,Hard,R128,James Duckworth,Maximilian Marterer,James Duckworth,1,0.6901979446411133,1,James Duckworth
+2026-580-61,2026-01-20,Australian Open,Hard,R64,Yannick Hanfmann,Carlos Alcaraz,Carlos Alcaraz,0,0.06137796491384506,0,Carlos Alcaraz
+2026-580-62,2026-01-20,Australian Open,Hard,R64,Zhizhen Zhang,Corentin Moutet,Corentin Moutet,0,0.3099692761898041,0,Corentin Moutet
+2026-580-63,2026-01-20,Australian Open,Hard,R64,Reilly Opelka,Tommy Paul,Tommy Paul,0,0.2948026955127716,0,Tommy Paul
+2026-580-64,2026-01-20,Australian Open,Hard,R64,Alejandro Davidovich Fokina,Thiago Tirante,Alejandro Davidovich Fokina,1,0.8184661269187927,1,Alejandro Davidovich Fokina
+2026-580-65,2026-01-20,Australian Open,Hard,R64,Marton Fucsovics,Alexander Bublik,Alexander Bublik,0,0.2554610073566437,0,Alexander Bublik
+2026-580-66,2026-01-20,Australian Open,Hard,R64,Tomas Martin Etcheverry,Arthur Fery,Tomas Martin Etcheverry,1,0.753480851650238,1,Tomas Martin Etcheverry
+2026-580-67,2026-01-20,Australian Open,Hard,R64,Jason Kubler,Frances Tiafoe,Frances Tiafoe,0,0.19847998023033142,0,Frances Tiafoe
+2026-580-68,2026-01-20,Australian Open,Hard,R64,Alex De Minaur,Hamad Medjedovic,Alex De Minaur,1,0.8305177688598633,1,Alex De Minaur
+2026-580-69,2026-01-20,Australian Open,Hard,R64,Alexander Zverev,Arthur Muller,Alexander Zverev,1,0.9721739292144775,1,Alexander Zverev
+2026-580-70,2026-01-20,Australian Open,Hard,R64,Cameron Norrie,Benjamin Bonzi,Cameron Norrie,1,0.5344979166984558,1,Cameron Norrie
+2026-580-71,2026-01-20,Australian Open,Hard,R64,Damir Dzumhur,Francisco Cerundolo,Francisco Cerundolo,0,0.23136606812477112,0,Francisco Cerundolo
+2026-580-72,2026-01-20,Australian Open,Hard,R64,Andrey Rublev,Jaime Faria,Andrey Rublev,1,0.8673388957977295,1,Andrey Rublev
+2026-580-73,2026-01-20,Australian Open,Hard,R64,Daniil Medvedev,Quentin Halys,Daniil Medvedev,1,0.9145601391792297,1,Daniil Medvedev
+2026-580-74,2026-01-20,Australian Open,Hard,R64,Kamil Majchrzak,Fabian Marozsan,Fabian Marozsan,0,0.34242722392082214,0,Fabian Marozsan
+2026-580-75,2026-01-20,Australian Open,Hard,R64,Aleksandr Shevchenko,Learner Tien,Learner Tien,0,0.24796205759048462,0,Learner Tien
+2026-580-76,2026-01-20,Australian Open,Hard,R64,Jordan Thompson,Nuno Borges,Nuno Borges,0,0.41463276743888855,0,Nuno Borges
+2026-580-77,2026-01-20,Australian Open,Hard,R64,Lorenzo Sonego,Lorenzo Musetti,Lorenzo Musetti,0,0.275592565536499,0,Lorenzo Musetti
+2026-580-78,2026-01-20,Australian Open,Hard,R64,Stefanos Tsitsipas,Tomas Machac,Tomas Machac,0,0.48784762620925903,0,Tomas Machac
+2026-580-79,2026-01-20,Australian Open,Hard,R64,Stan Wawrinka,Rodrigo Gea,Rodrigo Gea,0,0.7121893763542175,1,Stan Wawrinka
+2026-580-80,2026-01-20,Australian Open,Hard,R64,Taylor Fritz,Vit Kopriva,Taylor Fritz,1,0.881147027015686,1,Taylor Fritz
+2026-580-81,2026-01-20,Australian Open,Hard,R64,Jakub Mensik,Rodrigo Jodar,Jakub Mensik,1,0.9625893235206604,1,Jakub Mensik
+2026-580-82,2026-01-20,Australian Open,Hard,R64,Hubert Hurkacz,Patrick Quinn,Hubert Hurkacz,1,0.9049190878868103,1,Hubert Hurkacz
+2026-580-83,2026-01-20,Australian Open,Hard,R64,Botic Van De Zandschulp,Juncheng Shang,Botic Van De Zandschulp,1,0.4564817547798157,0,Juncheng Shang
+2026-580-84,2026-01-20,Australian Open,Hard,R64,Novak Djokovic,Francesco Maestrelli,Novak Djokovic,1,0.971238374710083,1,Novak Djokovic
+2026-580-85,2026-01-20,Australian Open,Hard,R64,Dane Sweeny,Ben Shelton,Ben Shelton,0,0.09467768669128418,0,Ben Shelton
+2026-580-86,2026-01-20,Australian Open,Hard,R64,Elliot Vacherot,Rinky Hijikata,Elliot Vacherot,1,0.7222369909286499,1,Elliot Vacherot
+2026-580-87,2026-01-20,Australian Open,Hard,R64,Denis Shapovalov,Bu Yunchaokete,Denis Shapovalov,1,0.5404893159866333,1,Denis Shapovalov
+2026-580-88,2026-01-20,Australian Open,Hard,R64,Marin Cilic,Jaume Munar,Marin Cilic,1,0.4278430640697479,0,Jaume Munar
+2026-580-89,2026-01-20,Australian Open,Hard,R64,Casper Ruud,Mattia Bellucci,Casper Ruud,1,0.7824157476425171,1,Casper Ruud
+2026-580-90,2026-01-20,Australian Open,Hard,R64,Karen Khachanov,Sumit Basavareddy,Karen Khachanov,1,0.738139271736145,1,Karen Khachanov
+2026-580-91,2026-01-20,Australian Open,Hard,R64,Sebastian Baez,Luciano Darderi,Luciano Darderi,0,0.7014092803001404,1,Sebastian Baez
+2026-580-92,2026-01-20,Australian Open,Hard,R64,James Duckworth,Edoardo Spizzirri,Edoardo Spizzirri,0,0.42528262734413147,0,Edoardo Spizzirri
+2026-580-130,2026-01-20,Australian Open,Hard,R64,James Duckworth,Jannik Sinner,Jannik Sinner,0,0.04475089907646179,0,Jannik Sinner
+2026-580-93,2026-01-20,Australian Open,Hard,R32,Corentin Moutet,Carlos Alcaraz,Carlos Alcaraz,0,0.06625718623399734,0,Carlos Alcaraz
+2026-580-94,2026-01-20,Australian Open,Hard,R32,Tommy Paul,Alejandro Davidovich Fokina,Tommy Paul,1,0.5967608094215393,1,Tommy Paul
+2026-580-95,2026-01-20,Australian Open,Hard,R32,Alexander Bublik,Tomas Martin Etcheverry,Alexander Bublik,1,0.7181534171104431,1,Alexander Bublik
+2026-580-96,2026-01-20,Australian Open,Hard,R32,Frances Tiafoe,Alex De Minaur,Alex De Minaur,0,0.20708684623241425,0,Alex De Minaur
+2026-580-97,2026-01-20,Australian Open,Hard,R32,Alexander Zverev,Cameron Norrie,Alexander Zverev,1,0.8191956281661987,1,Alexander Zverev
+2026-580-98,2026-01-20,Australian Open,Hard,R32,Andrey Rublev,Francisco Cerundolo,Francisco Cerundolo,0,0.6132963299751282,1,Andrey Rublev
+2026-580-99,2026-01-20,Australian Open,Hard,R32,Daniil Medvedev,Fabian Marozsan,Daniil Medvedev,1,0.8266729712486267,1,Daniil Medvedev
+2026-580-100,2026-01-20,Australian Open,Hard,R32,Nuno Borges,Learner Tien,Learner Tien,0,0.3982163071632385,0,Learner Tien
+2026-580-101,2026-01-20,Australian Open,Hard,R32,Lorenzo Musetti,Tomas Machac,Lorenzo Musetti,1,0.47056299448013306,0,Tomas Machac
+2026-580-102,2026-01-20,Australian Open,Hard,R32,Stan Wawrinka,Taylor Fritz,Stan Wawrinka,1,0.30363255739212036,0,Taylor Fritz
+2026-580-103,2026-01-20,Australian Open,Hard,R32,Jakub Mensik,Patrick Quinn,Jakub Mensik,1,0.8447748422622681,1,Jakub Mensik
+2026-580-104,2026-01-20,Australian Open,Hard,R32,Novak Djokovic,Botic Van De Zandschulp,Novak Djokovic,1,0.9504717588424683,1,Novak Djokovic
+2026-580-105,2026-01-20,Australian Open,Hard,R32,Elliot Vacherot,Ben Shelton,Ben Shelton,0,0.5239704847335815,1,Elliot Vacherot
+2026-580-106,2026-01-20,Australian Open,Hard,R32,Marin Cilic,Casper Ruud,Casper Ruud,0,0.3775836229324341,0,Casper Ruud
+2026-580-107,2026-01-20,Australian Open,Hard,R32,Karen Khachanov,Sebastian Baez,Karen Khachanov,1,0.647700309753418,1,Karen Khachanov
+2026-580-108,2026-01-20,Australian Open,Hard,R32,Edoardo Spizzirri,Luciano Darderi,Luciano Darderi,0,0.5875996351242065,1,Edoardo Spizzirri
+2026-580-116,2026-01-20,Australian Open,Hard,R32,Karen Khachanov,Luciano Darderi,Luciano Darderi,0,0.8103896975517273,1,Karen Khachanov
+2026-580-131,2026-01-20,Australian Open,Hard,R32,Martin Damm,Jannik Sinner,Jannik Sinner,0,0.05416674166917801,0,Jannik Sinner
+2026-580-109,2026-01-20,Australian Open,Hard,R16,Tommy Paul,Carlos Alcaraz,Carlos Alcaraz,0,0.15108612179756165,0,Carlos Alcaraz
+2026-580-110,2026-01-20,Australian Open,Hard,R16,Alexander Bublik,Alex De Minaur,Alex De Minaur,0,0.4203183650970459,0,Alex De Minaur
+2026-580-111,2026-01-20,Australian Open,Hard,R16,Alexander Zverev,Francisco Cerundolo,Alexander Zverev,1,0.836244523525238,1,Alexander Zverev
+2026-580-112,2026-01-20,Australian Open,Hard,R16,Daniil Medvedev,Learner Tien,Learner Tien,0,0.7419706583023071,1,Daniil Medvedev
+2026-580-113,2026-01-20,Australian Open,Hard,R16,Stan Wawrinka,Lorenzo Musetti,Lorenzo Musetti,0,0.2820044755935669,0,Lorenzo Musetti
+2026-580-114,2026-01-20,Australian Open,Hard,R16,Novak Djokovic,Jakub Mensik,Novak Djokovic,1,0.797896683216095,1,Novak Djokovic
+2026-580-115,2026-01-20,Australian Open,Hard,R16,Casper Ruud,Ben Shelton,Ben Shelton,0,0.5184094905853271,1,Casper Ruud
+2026-580-132,2026-01-20,Australian Open,Hard,R16,Jannik Sinner,Luciano Darderi,Jannik Sinner,1,0.9792831540107727,1,Jannik Sinner
+2026-580-117,2026-01-20,Australian Open,Hard,QF,Alex De Minaur,Carlos Alcaraz,Carlos Alcaraz,0,0.16428875923156738,0,Carlos Alcaraz
+2026-580-118,2026-01-20,Australian Open,Hard,QF,Alexander Zverev,Learner Tien,Alexander Zverev,1,0.7407007813453674,1,Alexander Zverev
+2026-580-119,2026-01-20,Australian Open,Hard,QF,Taylor Fritz,Lorenzo Musetti,Lorenzo Musetti,0,0.49675217270851135,0,Lorenzo Musetti
+2026-580-120,2026-01-20,Australian Open,Hard,QF,Novak Djokovic,Ben Shelton,Novak Djokovic,1,0.8094886541366577,1,Novak Djokovic
+2026-580-133,2026-01-20,Australian Open,Hard,QF,Jannik Sinner,Ben Shelton,Jannik Sinner,1,0.9261952638626099,1,Jannik Sinner
+2026-580-121,2026-01-20,Australian Open,Hard,SF,Alexander Zverev,Carlos Alcaraz,Carlos Alcaraz,0,0.2606307566165924,0,Carlos Alcaraz
+2026-580-122,2026-01-20,Australian Open,Hard,SF,Novak Djokovic,Jannik Sinner,Novak Djokovic,1,0.2698614001274109,0,Jannik Sinner
+2026-580-123,2026-01-20,Australian Open,Hard,F,Novak Djokovic,Carlos Alcaraz,Carlos Alcaraz,0,0.5279960036277771,1,Novak Djokovic
+2026-375-1,2026-02-03,Montpellier,Hard,R16,Stan Wawrinka,Felix Auger Aliassime,Felix Auger Aliassime,0,0.17314440300688147,0,Felix Auger Aliassime
+2026-375-2,2026-02-03,Montpellier,Hard,R16,Marton Fucsovics,Hugo Gaston,Hugo Gaston,0,0.7163059890270234,1,Marton Fucsovics
+2026-375-3,2026-02-03,Montpellier,Hard,R16,Valentin Royer,Arthur Fils,Arthur Fils,0,0.3874590054154396,0,Arthur Fils
+2026-375-4,2026-02-03,Montpellier,Hard,R16,Botic Van De Zandschulp,Ugo Humbert,Ugo Humbert,0,0.1368343871086836,0,Ugo Humbert
+2026-375-5,2026-02-03,Montpellier,Hard,R16,Andrea Vavassori,Ugo Blanchet,Ugo Blanchet,0,0.6178236544132233,1,Andrea Vavassori
+2026-375-6,2026-02-03,Montpellier,Hard,R16,Adrian Mannarino,Ugo Humbert,Adrian Mannarino,1,0.20572232231497764,0,Ugo Humbert
+2026-375-7,2026-02-03,Montpellier,Hard,R16,Jan Choinski,Timothee Droguet,Timothee Droguet,0,0.5327654719352721,1,Jan Choinski
+2026-375-8,2026-02-03,Montpellier,Hard,R16,Martin Damm,Hubert Hurkacz,Martin Damm,1,0.3477754175662994,0,Hubert Hurkacz
+2026-375-9,2026-02-03,Montpellier,Hard,R16,Pablo Carreno Busta,Miomir Kecmanovic,Pablo Carreno Busta,1,0.5272384941577911,1,Pablo Carreno Busta
+2026-375-10,2026-02-03,Montpellier,Hard,R16,Nikoloz Basilashvili,Luca Nardi,Luca Nardi,0,0.5761015713214874,1,Nikoloz Basilashvili
+2026-375-11,2026-02-03,Montpellier,Hard,R16,Aleksandar Kovacevic,Maxime Kouame,Aleksandar Kovacevic,1,0.771613484621048,1,Aleksandar Kovacevic
+2026-375-12,2026-02-03,Montpellier,Hard,R16,Tomas Machac,Rodrigo Gea,Rodrigo Gea,0,0.859352672100067,1,Tomas Machac
+2026-375-13,2026-02-03,Montpellier,Hard,QF,Felix Auger Aliassime,Arthur Fils,Felix Auger Aliassime,1,0.5556539416313171,1,Felix Auger Aliassime
+2026-375-14,2026-02-03,Montpellier,Hard,QF,Flavio Cobolli,Luca Nardi,Luca Nardi,0,0.6005118608474731,1,Flavio Cobolli
+2026-375-15,2026-02-03,Montpellier,Hard,QF,Pablo Carreno Busta,Tallon Griekspoor,Tallon Griekspoor,0,0.46884998083114626,0,Tallon Griekspoor
+2026-375-16,2026-02-03,Montpellier,Hard,QF,Aleksandar Kovacevic,Timothee Droguet,Timothee Droguet,0,0.6146001696586609,1,Aleksandar Kovacevic
+2026-375-17,2026-02-03,Montpellier,Hard,SF,Stan Wawrinka,Felix Auger Aliassime,Felix Auger Aliassime,0,0.16684491978958246,0,Felix Auger Aliassime
+2026-375-18,2026-02-03,Montpellier,Hard,SF,Adrian Mannarino,Marton Fucsovics,Adrian Mannarino,1,0.4090425163507462,0,Marton Fucsovics
+2026-375-19,2026-02-03,Montpellier,Hard,F,Adrian Mannarino,Felix Auger Aliassime,Felix Auger Aliassime,0,0.23161037415266034,0,Felix Auger Aliassime
+2026-506-1,2026-02-10,Buenos Aires,Clay,R16,Hugo Dellien,Francisco Cerundolo,Francisco Cerundolo,0,0.11852856546640396,0,Francisco Cerundolo
+2026-506-2,2026-02-10,Buenos Aires,Clay,R16,Matteo Berrettini,Vit Kopriva,Vit Kopriva,0,0.8399426859617234,1,Matteo Berrettini
+2026-506-3,2026-02-10,Buenos Aires,Clay,R16,Alejandro Tabilo,Joao Fonseca,Alejandro Tabilo,1,0.4261568051576614,0,Joao Fonseca
+2026-506-4,2026-02-10,Buenos Aires,Clay,R16,Tomas Martin Etcheverry,Renzo Burruchaga,Tomas Martin Etcheverry,1,0.6079521179199219,1,Tomas Martin Etcheverry
+2026-506-5,2026-02-10,Buenos Aires,Clay,R16,Federico Ugo Carabelli,Mariano Navone,Federico Ugo Carabelli,1,0.32158301264047623,0,Mariano Navone
+2026-506-6,2026-02-10,Buenos Aires,Clay,R16,Sebastian Baez,Ignacio Buse,Sebastian Baez,1,0.5083456492424011,1,Sebastian Baez
+2026-506-7,2026-02-10,Buenos Aires,Clay,R16,Pedro Martinez,Juan Manuel Cerundolo,Pedro Martinez,1,0.6219860690832139,1,Pedro Martinez
+2026-506-8,2026-02-10,Buenos Aires,Clay,R16,Tomas Barrios Vera,Luciano Darderi,Luciano Darderi,0,0.2362830923497677,0,Luciano Darderi
+2026-506-9,2026-02-10,Buenos Aires,Clay,QF,Vit Kopriva,Francisco Cerundolo,Francisco Cerundolo,0,0.1858296264708042,0,Francisco Cerundolo
+2026-506-10,2026-02-10,Buenos Aires,Clay,QF,Alejandro Tabilo,Tomas Martin Etcheverry,Tomas Martin Etcheverry,0,0.45840316206216813,0,Tomas Martin Etcheverry
+2026-506-11,2026-02-10,Buenos Aires,Clay,QF,Federico Ugo Carabelli,Sebastian Baez,Sebastian Baez,0,0.22307048618793487,0,Sebastian Baez
+2026-506-12,2026-02-10,Buenos Aires,Clay,QF,Pedro Martinez,Luciano Darderi,Luciano Darderi,0,0.3484952703118324,0,Luciano Darderi
+2026-506-13,2026-02-10,Buenos Aires,Clay,SF,Tomas Martin Etcheverry,Francisco Cerundolo,Francisco Cerundolo,0,0.31319869816303253,0,Francisco Cerundolo
+2026-506-14,2026-02-10,Buenos Aires,Clay,SF,Sebastian Baez,Luciano Darderi,Luciano Darderi,0,0.3867272812128067,0,Luciano Darderi
+2026-506-15,2026-02-10,Buenos Aires,Clay,F,Francisco Cerundolo,Luciano Darderi,Francisco Cerundolo,1,0.6222081625461579,1,Francisco Cerundolo
+2026-424-1,2026-02-10,Dallas,Hard,R32,Marcos Giron,Taylor Fritz,Taylor Fritz,0,0.3865647315979004,0,Taylor Fritz
+2026-424-2,2026-02-10,Dallas,Hard,R32,Adrian Mannarino,Adam Walton,Adrian Mannarino,1,0.5695874691009521,1,Adrian Mannarino
+2026-424-3,2026-02-10,Dallas,Hard,R32,Alejandro Davidovich Fokina,Alex Michelsen,Alejandro Davidovich Fokina,1,0.5747683644294739,1,Alejandro Davidovich Fokina
+2026-424-4,2026-02-10,Dallas,Hard,R32,James Duckworth,Edoardo Spizzirri,Edoardo Spizzirri,0,0.43212857842445374,0,Edoardo Spizzirri
+2026-424-5,2026-02-10,Dallas,Hard,R32,Tommy Paul,Jenson Brooksby,Tommy Paul,1,0.6406607627868652,1,Tommy Paul
+2026-424-6,2026-02-10,Dallas,Hard,R32,Zachary Svajda,Patrick Quinn,Patrick Quinn,0,0.5201820135116577,1,Zachary Svajda
+2026-424-7,2026-02-10,Dallas,Hard,R32,Denis Shapovalov,Rodrigo Jodar,Denis Shapovalov,1,0.8431282043457031,1,Denis Shapovalov
+2026-424-8,2026-02-10,Dallas,Hard,R32,Patrick Kypson,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.3621547818183899,0,Aleksandar Kovacevic
+2026-424-9,2026-02-10,Dallas,Hard,R32,Brandon Nakashima,Mattia Bellucci,Brandon Nakashima,1,0.5869845747947693,1,Brandon Nakashima
+2026-424-10,2026-02-10,Dallas,Hard,R32,Frances Tiafoe,Jack Pinnington Jones,Frances Tiafoe,1,0.8436384201049805,1,Frances Tiafoe
+2026-424-11,2026-02-10,Dallas,Hard,R32,Marin Cilic,Sebastian Korda,Sebastian Korda,0,0.4034092426300049,0,Sebastian Korda
+2026-424-12,2026-02-10,Dallas,Hard,R32,Corentin Moutet,Ben Shelton,Ben Shelton,0,0.31132885813713074,0,Ben Shelton
+2026-424-13,2026-02-10,Dallas,Hard,R32,Reilly Opelka,Miomir Kecmanovic,Miomir Kecmanovic,0,0.436748206615448,0,Miomir Kecmanovic
+2026-424-14,2026-02-10,Dallas,Hard,R32,Flavio Cobolli,Jack Pinnington Jones,Jack Pinnington Jones,0,0.7332829236984253,1,Flavio Cobolli
+2026-424-15,2026-02-10,Dallas,Hard,R32,Marin Cilic,Patrick Quinn,Marin Cilic,1,0.755448579788208,1,Marin Cilic
+2026-424-16,2026-02-10,Dallas,Hard,R32,Daniel Altmaier,Zachary Svajda,Zachary Svajda,0,0.44566676020622253,0,Zachary Svajda
+2026-424-17,2026-02-10,Dallas,Hard,R16,Taylor Fritz,Brandon Nakashima,Taylor Fritz,1,0.6399838328361511,1,Taylor Fritz
+2026-424-18,2026-02-10,Dallas,Hard,R16,Frances Tiafoe,Sebastian Korda,Sebastian Korda,0,0.3552938401699066,0,Sebastian Korda
+2026-424-19,2026-02-10,Dallas,Hard,R16,Flavio Cobolli,Jack Pinnington Jones,Jack Pinnington Jones,0,0.6856264472007751,1,Flavio Cobolli
+2026-424-20,2026-02-10,Dallas,Hard,R16,Marin Cilic,Patrick Quinn,Marin Cilic,1,0.7523787617683411,1,Marin Cilic
+2026-424-21,2026-02-10,Dallas,Hard,R16,Denis Shapovalov,Aleksandar Kovacevic,Denis Shapovalov,1,0.6499025225639343,1,Denis Shapovalov
+2026-424-22,2026-02-10,Dallas,Hard,R16,Alejandro Davidovich Fokina,Alex Michelsen,Alejandro Davidovich Fokina,1,0.621614396572113,1,Alejandro Davidovich Fokina
+2026-424-23,2026-02-10,Dallas,Hard,R16,Tommy Paul,Miomir Kecmanovic,Miomir Kecmanovic,0,0.7776690125465393,1,Tommy Paul
+2026-424-24,2026-02-10,Dallas,Hard,R16,Adrian Mannarino,Ben Shelton,Ben Shelton,0,0.4087345600128174,0,Ben Shelton
+2026-424-25,2026-02-10,Dallas,Hard,QF,Taylor Fritz,Sebastian Korda,Taylor Fritz,1,0.5053295493125916,1,Taylor Fritz
+2026-424-26,2026-02-10,Dallas,Hard,QF,Marin Cilic,Jack Pinnington Jones,Marin Cilic,1,0.7969542145729065,1,Marin Cilic
+2026-424-27,2026-02-10,Dallas,Hard,QF,Denis Shapovalov,Alejandro Davidovich Fokina,Denis Shapovalov,1,0.3710041344165802,0,Alejandro Davidovich Fokina
+2026-424-28,2026-02-10,Dallas,Hard,QF,Miomir Kecmanovic,Ben Shelton,Ben Shelton,0,0.32012227177619934,0,Ben Shelton
+2026-424-29,2026-02-10,Dallas,Hard,SF,Marin Cilic,Taylor Fritz,Taylor Fritz,0,0.3306518495082855,0,Taylor Fritz
+2026-424-30,2026-02-10,Dallas,Hard,SF,Denis Shapovalov,Ben Shelton,Ben Shelton,0,0.34151533246040344,0,Ben Shelton
+2026-424-31,2026-02-10,Dallas,Hard,F,Taylor Fritz,Ben Shelton,Ben Shelton,0,0.516578197479248,1,Taylor Fritz
+2026-407-1,2026-02-10,Rotterdam,Hard,R32,Alex De Minaur,Arthur Fils,Alex De Minaur,1,0.6056572198867798,1,Alex De Minaur
+2026-407-2,2026-02-10,Rotterdam,Hard,R32,Stan Wawrinka,Tom Boogaard,Stan Wawrinka,1,0.8323879837989807,1,Stan Wawrinka
+2026-407-3,2026-02-10,Rotterdam,Hard,R32,Botic Van De Zandschulp,Luka Pavlovic,Botic Van De Zandschulp,1,0.82294100522995,1,Botic Van De Zandschulp
+2026-407-4,2026-02-10,Rotterdam,Hard,R32,Arthur Rinderknech,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.37585100531578064,0,Stefanos Tsitsipas
+2026-407-5,2026-02-10,Rotterdam,Hard,R32,Daniil Medvedev,Ugo Humbert,Ugo Humbert,0,0.5063589215278625,1,Daniil Medvedev
+2026-407-6,2026-02-10,Rotterdam,Hard,R32,Marton Fucsovics,Gijs den Ouden,Gijs den Ouden,0,0.8075234293937683,1,Marton Fucsovics
+2026-407-7,2026-02-10,Rotterdam,Hard,R32,Christopher Oconnell,Valentin Royer,Christopher Oconnell,1,0.6276257634162903,1,Christopher Oconnell
+2026-407-8,2026-02-10,Rotterdam,Hard,R32,Roberto Bautista Agut,Cameron Norrie,Cameron Norrie,0,0.29235824942588806,0,Cameron Norrie
+2026-407-9,2026-02-10,Rotterdam,Hard,R32,Karen Khachanov,Jesper de Jong,Karen Khachanov,1,0.5674586892127991,1,Karen Khachanov
+2026-407-10,2026-02-10,Rotterdam,Hard,R32,Jaume Munar,Victor Lilov,Jaume Munar,1,0.7654361724853516,1,Jaume Munar
+2026-407-11,2026-02-10,Rotterdam,Hard,R32,Jan Lennard Struff,Hugo Grenier,Jan Lennard Struff,1,0.6255791187286377,1,Jan Lennard Struff
+2026-407-12,2026-02-10,Rotterdam,Hard,R32,Alexander Bublik,Hubert Hurkacz,Alexander Bublik,1,0.44050532579421997,0,Hubert Hurkacz
+2026-407-13,2026-02-10,Rotterdam,Hard,R32,Tallon Griekspoor,Giovanni Mpetshi Perricard,Tallon Griekspoor,1,0.40060147643089294,0,Giovanni Mpetshi Perricard
+2026-407-14,2026-02-10,Rotterdam,Hard,R32,Quentin Halys,Mart Rottgering,Quentin Halys,1,0.7610777616500854,1,Quentin Halys
+2026-407-15,2026-02-10,Rotterdam,Hard,R32,Zizou Bergs,Hamad Medjedovic,Hamad Medjedovic,0,0.5944747924804688,1,Zizou Bergs
+2026-407-16,2026-02-10,Rotterdam,Hard,R32,Felix Auger Aliassime,Alexei Popyrin,Felix Auger Aliassime,1,0.709359347820282,1,Felix Auger Aliassime
+2026-407-17,2026-02-10,Rotterdam,Hard,R16,Stan Wawrinka,Alex De Minaur,Alex De Minaur,0,0.2549101412296295,0,Alex De Minaur
+2026-407-18,2026-02-10,Rotterdam,Hard,R16,Botic Van De Zandschulp,Stefanos Tsitsipas,Botic Van De Zandschulp,1,0.22755247354507446,0,Stefanos Tsitsipas
+2026-407-19,2026-02-10,Rotterdam,Hard,R16,Ugo Humbert,Gijs den Ouden,Ugo Humbert,1,0.8977565169334412,1,Ugo Humbert
+2026-407-20,2026-02-10,Rotterdam,Hard,R16,Christopher Oconnell,Cameron Norrie,Christopher Oconnell,1,0.3173527121543884,0,Cameron Norrie
+2026-407-21,2026-02-10,Rotterdam,Hard,R16,Karen Khachanov,Jaume Munar,Jaume Munar,0,0.4991540312767029,0,Jaume Munar
+2026-407-22,2026-02-10,Rotterdam,Hard,R16,Jan Lennard Struff,Alexander Bublik,Alexander Bublik,0,0.1949721723794937,0,Alexander Bublik
+2026-407-23,2026-02-10,Rotterdam,Hard,R16,Quentin Halys,Tallon Griekspoor,Tallon Griekspoor,0,0.40619605779647827,0,Tallon Griekspoor
+2026-407-24,2026-02-10,Rotterdam,Hard,R16,Felix Auger Aliassime,Hamad Medjedovic,Felix Auger Aliassime,1,0.7387412190437317,1,Felix Auger Aliassime
+2026-407-25,2026-02-10,Rotterdam,Hard,QF,Botic Van De Zandschulp,Alex De Minaur,Alex De Minaur,0,0.2314060479402542,0,Alex De Minaur
+2026-407-26,2026-02-10,Rotterdam,Hard,QF,Christopher Oconnell,Ugo Humbert,Ugo Humbert,0,0.29319021105766296,0,Ugo Humbert
+2026-407-27,2026-02-10,Rotterdam,Hard,QF,Alexander Bublik,Jaume Munar,Alexander Bublik,1,0.6086598038673401,1,Alexander Bublik
+2026-407-28,2026-02-10,Rotterdam,Hard,QF,Tallon Griekspoor,Felix Auger Aliassime,Felix Auger Aliassime,0,0.29054054617881775,0,Felix Auger Aliassime
+2026-407-29,2026-02-10,Rotterdam,Hard,SF,Ugo Humbert,Alex De Minaur,Alex De Minaur,0,0.40703070163726807,0,Alex De Minaur
+2026-407-30,2026-02-10,Rotterdam,Hard,SF,Alexander Bublik,Felix Auger Aliassime,Felix Auger Aliassime,0,0.46838197112083435,0,Felix Auger Aliassime
+2026-407-31,2026-02-10,Rotterdam,Hard,F,Felix Auger Aliassime,Alex De Minaur,Alex De Minaur,0,0.3672843277454376,0,Alex De Minaur
+2026-499-1,2026-02-17,Delray Beach,Hard,R16,Taylor Fritz,Rodrigo Jodar,Taylor Fritz,1,0.9077959597110749,1,Taylor Fritz
+2026-499-2,2026-02-17,Delray Beach,Hard,R16,Tommy Paul,Adam Walton,Tommy Paul,1,0.7108532786369324,1,Tommy Paul
+2026-499-3,2026-02-17,Delray Beach,Hard,R16,Frances Tiafoe,Zachary Svajda,Frances Tiafoe,1,0.660407954454422,1,Frances Tiafoe
+2026-499-4,2026-02-17,Delray Beach,Hard,R16,Miomir Kecmanovic,Learner Tien,Learner Tien,0,0.5064576417207718,1,Miomir Kecmanovic
+2026-499-5,2026-02-17,Delray Beach,Hard,R16,Marcos Giron,Casper Ruud,Casper Ruud,0,0.3070297636091709,0,Casper Ruud
+2026-499-6,2026-02-17,Delray Beach,Hard,R16,Sebastian Korda,Alex Michelsen,Sebastian Korda,1,0.5737198829650878,1,Sebastian Korda
+2026-499-7,2026-02-17,Delray Beach,Hard,R16,Brandon Nakashima,Coleman Wong,Coleman Wong,0,0.7346493899822235,1,Brandon Nakashima
+2026-499-8,2026-02-17,Delray Beach,Hard,R16,Flavio Cobolli,Terence Atmane,Flavio Cobolli,1,0.5062367513775825,1,Flavio Cobolli
+2026-499-9,2026-02-17,Delray Beach,Hard,QF,Taylor Fritz,Tommy Paul,Tommy Paul,0,0.6243978559970855,1,Taylor Fritz
+2026-499-10,2026-02-17,Delray Beach,Hard,QF,Frances Tiafoe,Learner Tien,Learner Tien,0,0.4908766686916351,0,Learner Tien
+2026-499-11,2026-02-17,Delray Beach,Hard,QF,Casper Ruud,Sebastian Korda,Sebastian Korda,0,0.3532656252384186,0,Sebastian Korda
+2026-499-12,2026-02-17,Delray Beach,Hard,QF,Flavio Cobolli,Coleman Wong,Flavio Cobolli,1,0.5770521283149719,1,Flavio Cobolli
+2026-499-13,2026-02-17,Delray Beach,Hard,SF,Tommy Paul,Learner Tien,Tommy Paul,1,0.5430415600538254,1,Tommy Paul
+2026-499-14,2026-02-17,Delray Beach,Hard,SF,Sebastian Korda,Flavio Cobolli,Sebastian Korda,1,0.6136236637830734,1,Sebastian Korda
+2026-499-15,2026-02-17,Delray Beach,Hard,F,Tommy Paul,Sebastian Korda,Sebastian Korda,0,0.4262717664241791,0,Sebastian Korda
+2026-451-1,2026-02-17,Doha,Hard,R32,Arthur Rinderknech,Carlos Alcaraz,Carlos Alcaraz,0,0.09112731367349625,0,Carlos Alcaraz
+2026-451-2,2026-02-17,Doha,Hard,R32,Andrey Rublev,Jesper de Jong,Andrey Rublev,1,0.6525846123695374,1,Andrey Rublev
+2026-451-3,2026-02-17,Doha,Hard,R32,Jannik Sinner,Tomas Machac,Jannik Sinner,1,0.8945935368537903,1,Jannik Sinner
+2026-451-4,2026-02-17,Doha,Hard,R32,Kamil Majchrzak,Arthur Fils,Arthur Fils,0,0.28959566354751587,0,Arthur Fils
+2026-451-5,2026-02-17,Doha,Hard,R32,Jan Choinski,Jakub Mensik,Jakub Mensik,0,0.11176910251379013,0,Jakub Mensik
+2026-451-6,2026-02-17,Doha,Hard,R32,Mousa Zayid,Alexei Popyrin,Alexei Popyrin,0,0.17501036822795868,0,Alexei Popyrin
+2026-451-7,2026-02-17,Doha,Hard,R32,Pierre Hugues Herbert,Valentin Royer,Valentin Royer,0,0.5972821712493896,1,Pierre Hugues Herbert
+2026-451-8,2026-02-17,Doha,Hard,R32,Zizou Bergs,Giovanni Mpetshi Perricard,Zizou Bergs,1,0.594084620475769,1,Zizou Bergs
+2026-451-9,2026-02-17,Doha,Hard,R32,Ugo Humbert,Fabian Marozsan,Fabian Marozsan,0,0.688650906085968,1,Ugo Humbert
+2026-451-10,2026-02-17,Doha,Hard,R32,Roberto Carballes Baena,Zhizhen Zhang,Zhizhen Zhang,0,0.43100282549858093,0,Zhizhen Zhang
+2026-451-11,2026-02-17,Doha,Hard,R32,Karen Khachanov,Shintaro Mochizuki,Karen Khachanov,1,0.7235589623451233,1,Karen Khachanov
+2026-451-12,2026-02-17,Doha,Hard,R32,Jenson Brooksby,Jiri Lehecka,Jiri Lehecka,0,0.2876201570034027,0,Jiri Lehecka
+2026-451-13,2026-02-17,Doha,Hard,R32,Pablo Carreno Busta,Quentin Halys,Quentin Halys,0,0.5058827996253967,1,Pablo Carreno Busta
+2026-451-14,2026-02-17,Doha,Hard,R32,Marton Fucsovics,Hady Habib,Marton Fucsovics,1,0.670509934425354,1,Marton Fucsovics
+2026-451-15,2026-02-17,Doha,Hard,R32,Mohamed Echargui,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.1480863094329834,0,Stefanos Tsitsipas
+2026-451-16,2026-02-17,Doha,Hard,R32,Daniil Medvedev,Juncheng Shang,Daniil Medvedev,1,0.7804465889930725,1,Daniil Medvedev
+2026-451-17,2026-02-17,Doha,Hard,R16,Carlos Alcaraz,Valentin Royer,Carlos Alcaraz,1,0.9416512846946716,1,Carlos Alcaraz
+2026-451-18,2026-02-17,Doha,Hard,R16,Alexei Popyrin,Jannik Sinner,Jannik Sinner,0,0.12237727642059326,0,Jannik Sinner
+2026-451-19,2026-02-17,Doha,Hard,R16,Zhizhen Zhang,Jakub Mensik,Jakub Mensik,0,0.23294778168201447,0,Jakub Mensik
+2026-451-20,2026-02-17,Doha,Hard,R16,Andrey Rublev,Fabian Marozsan,Andrey Rublev,1,0.5842309594154358,1,Andrey Rublev
+2026-451-21,2026-02-17,Doha,Hard,R16,Daniil Medvedev,Stefanos Tsitsipas,Stefanos Tsitsipas,0,0.7224875688552856,1,Daniil Medvedev
+2026-451-22,2026-02-17,Doha,Hard,R16,Zizou Bergs,Jiri Lehecka,Jiri Lehecka,0,0.408431738615036,0,Jiri Lehecka
+2026-451-23,2026-02-17,Doha,Hard,R16,Quentin Halys,Arthur Fils,Arthur Fils,0,0.2184135615825653,0,Arthur Fils
+2026-451-24,2026-02-17,Doha,Hard,R16,Marton Fucsovics,Karen Khachanov,Karen Khachanov,0,0.30580759048461914,0,Karen Khachanov
+2026-451-25,2026-02-17,Doha,Hard,QF,Karen Khachanov,Carlos Alcaraz,Carlos Alcaraz,0,0.10605219006538391,0,Carlos Alcaraz
+2026-451-26,2026-02-17,Doha,Hard,QF,Jannik Sinner,Jakub Mensik,Jannik Sinner,1,0.8516956567764282,1,Jannik Sinner
+2026-451-27,2026-02-17,Doha,Hard,QF,Andrey Rublev,Stefanos Tsitsipas,Andrey Rublev,1,0.5113003253936768,1,Andrey Rublev
+2026-451-28,2026-02-17,Doha,Hard,QF,Jiri Lehecka,Arthur Fils,Arthur Fils,0,0.4517061710357666,0,Arthur Fils
+2026-451-29,2026-02-17,Doha,Hard,SF,Andrey Rublev,Carlos Alcaraz,Carlos Alcaraz,0,0.13621525466442108,0,Carlos Alcaraz
+2026-451-30,2026-02-17,Doha,Hard,SF,Arthur Fils,Jakub Mensik,Arthur Fils,1,0.3461999297142029,0,Jakub Mensik
+2026-451-31,2026-02-17,Doha,Hard,F,Carlos Alcaraz,Arthur Fils,Carlos Alcaraz,1,0.879397988319397,1,Carlos Alcaraz
+2026-6932-1,2026-02-17,Rio de Janeiro,Clay,R32,Francisco Cerundolo,Mariano Navone,Francisco Cerundolo,1,0.7143253743648529,1,Francisco Cerundolo
+2026-6932-2,2026-02-17,Rio de Janeiro,Clay,R32,Cristian Garin,Thiago Tirante,Thiago Tirante,0,0.5735337793827057,1,Cristian Garin
+2026-6932-3,2026-02-17,Rio de Janeiro,Clay,R32,Alejandro Tabilo,Marcos Nava,Alejandro Tabilo,1,0.6885206520557403,1,Alejandro Tabilo
+2026-6932-4,2026-02-17,Rio de Janeiro,Clay,R32,Federico Passaro,Duje Prizmic,Federico Passaro,1,0.5142185926437378,1,Federico Passaro
+2026-6932-5,2026-02-17,Rio de Janeiro,Clay,R32,Thiago Monteiro,Joao Fonseca,Joao Fonseca,0,0.41968925595283507,0,Joao Fonseca
+2026-6932-6,2026-02-17,Rio de Janeiro,Clay,R32,Ivan Marcondes,Ignacio Buse,Ignacio Buse,0,0.47932434678077696,0,Ignacio Buse
+2026-6932-7,2026-02-17,Rio de Janeiro,Clay,R32,Matteo Berrettini,Tomas Barrios Vera,Matteo Berrettini,1,0.8226892292499542,1,Matteo Berrettini
+2026-6932-8,2026-02-17,Rio de Janeiro,Clay,R32,Dusan Lajovic,Daniel Altmaier,Dusan Lajovic,1,0.4317379742860794,0,Daniel Altmaier
+2026-6932-9,2026-02-17,Rio de Janeiro,Clay,R32,Tomas Martin Etcheverry,Pedro Comesana,Tomas Martin Etcheverry,1,0.5894015669822693,1,Tomas Martin Etcheverry
+2026-6932-10,2026-02-17,Rio de Janeiro,Clay,R32,Vitalii Gaubas,Thiago Agustin Queiroz Miguel,Vitalii Gaubas,1,0.7629850506782532,1,Vitalii Gaubas
+2026-6932-11,2026-02-17,Rio de Janeiro,Clay,R32,Damir Dzumhur,Pedro Martinez,Damir Dzumhur,1,0.36808847784996035,0,Pedro Martinez
+2026-6932-12,2026-02-17,Rio de Janeiro,Clay,R32,Sebastian Baez,Jaime Faria,Jaime Faria,0,0.7923515975475312,1,Sebastian Baez
+2026-6932-13,2026-02-17,Rio de Janeiro,Clay,R32,Federico Ugo Carabelli,Renzo Burruchaga,Renzo Burruchaga,0,0.475010883808136,0,Renzo Burruchaga
+2026-6932-14,2026-02-17,Rio de Janeiro,Clay,R32,Vit Kopriva,Gustavo Heide,Vit Kopriva,1,0.6751522362232208,1,Vit Kopriva
+2026-6932-15,2026-02-17,Rio de Janeiro,Clay,R32,Yannick Hanfmann,Gustavo Reis Da Silva,Yannick Hanfmann,1,0.8245743095874786,1,Yannick Hanfmann
+2026-6932-16,2026-02-17,Rio de Janeiro,Clay,R32,Juan Manuel Cerundolo,Luciano Darderi,Juan Manuel Cerundolo,1,0.2791404202580452,0,Luciano Darderi
+2026-6932-17,2026-02-17,Rio de Janeiro,Clay,R16,Thiago Tirante,Francisco Cerundolo,Francisco Cerundolo,0,0.22992814481258392,0,Francisco Cerundolo
+2026-6932-18,2026-02-17,Rio de Janeiro,Clay,R16,Alejandro Tabilo,Federico Passaro,Alejandro Tabilo,1,0.6837126910686493,1,Alejandro Tabilo
+2026-6932-19,2026-02-17,Rio de Janeiro,Clay,R16,Ignacio Buse,Joao Fonseca,Ignacio Buse,1,0.3039116352796555,0,Joao Fonseca
+2026-6932-20,2026-02-17,Rio de Janeiro,Clay,R16,Dusan Lajovic,Matteo Berrettini,Matteo Berrettini,0,0.19921988099813462,0,Matteo Berrettini
+2026-6932-21,2026-02-17,Rio de Janeiro,Clay,R16,Tomas Martin Etcheverry,Vitalii Gaubas,Tomas Martin Etcheverry,1,0.7664558112621307,1,Tomas Martin Etcheverry
+2026-6932-22,2026-02-17,Rio de Janeiro,Clay,R16,Damir Dzumhur,Jaime Faria,Jaime Faria,0,0.6832827925682068,1,Damir Dzumhur
+2026-6932-23,2026-02-17,Rio de Janeiro,Clay,R16,Vit Kopriva,Renzo Burruchaga,Vit Kopriva,1,0.4927321463823318,0,Renzo Burruchaga
+2026-6932-24,2026-02-17,Rio de Janeiro,Clay,R16,Yannick Hanfmann,Juan Manuel Cerundolo,Juan Manuel Cerundolo,0,0.5979157626628876,1,Yannick Hanfmann
+2026-6932-25,2026-02-17,Rio de Janeiro,Clay,QF,Alejandro Tabilo,Thiago Tirante,Alejandro Tabilo,1,0.5586362242698669,1,Alejandro Tabilo
+2026-6932-26,2026-02-17,Rio de Janeiro,Clay,QF,Matteo Berrettini,Ignacio Buse,Ignacio Buse,0,0.709289014339447,1,Matteo Berrettini
+2026-6932-27,2026-02-17,Rio de Janeiro,Clay,QF,Tomas Martin Etcheverry,Jaime Faria,Tomas Martin Etcheverry,1,0.7804217100143434,1,Tomas Martin Etcheverry
+2026-6932-28,2026-02-17,Rio de Janeiro,Clay,QF,Vit Kopriva,Juan Manuel Cerundolo,Vit Kopriva,1,0.5273367941379548,1,Vit Kopriva
+2026-6932-29,2026-02-17,Rio de Janeiro,Clay,SF,Alejandro Tabilo,Ignacio Buse,Alejandro Tabilo,1,0.5583549678325653,1,Alejandro Tabilo
+2026-6932-30,2026-02-17,Rio de Janeiro,Clay,SF,Tomas Martin Etcheverry,Vit Kopriva,Tomas Martin Etcheverry,1,0.5812096476554871,1,Tomas Martin Etcheverry
+2026-6932-31,2026-02-17,Rio de Janeiro,Clay,F,Alejandro Tabilo,Tomas Martin Etcheverry,Tomas Martin Etcheverry,0,0.4530072957277298,0,Tomas Martin Etcheverry
+2026-807-1,2026-02-24,Acapulco,Hard,R32,Alexander Zverev,Corentin Moutet,Alexander Zverev,1,0.7791053056716919,1,Alexander Zverev
+2026-807-2,2026-02-24,Acapulco,Hard,R32,Miomir Kecmanovic,Tristan Schoolkate,Miomir Kecmanovic,1,0.6074179410934448,1,Miomir Kecmanovic
+2026-807-3,2026-02-24,Acapulco,Hard,R32,Grigor Dimitrov,Terence Atmane,Terence Atmane,0,0.7623533010482788,1,Grigor Dimitrov
+2026-807-4,2026-02-24,Acapulco,Hard,R32,Cameron Norrie,Rodrigo Jodar,Rodrigo Jodar,0,0.8111411333084106,1,Cameron Norrie
+2026-807-5,2026-02-24,Acapulco,Hard,R32,Casper Ruud,Yibing Wu,Yibing Wu,0,0.7064944505691528,1,Casper Ruud
+2026-807-6,2026-02-24,Acapulco,Hard,R32,Adrian Mannarino,Rei Shimabukuro,Rei Shimabukuro,0,0.7112448215484619,1,Adrian Mannarino
+2026-807-7,2026-02-24,Acapulco,Hard,R32,James Duckworth,Jakub Svrcina,Jakub Svrcina,0,0.6306148171424866,1,James Duckworth
+2026-807-8,2026-02-24,Acapulco,Hard,R32,Flavio Cobolli,Rodrigo Pacheco Mendez,Flavio Cobolli,1,0.7181109189987183,1,Flavio Cobolli
+2026-807-9,2026-02-24,Acapulco,Hard,R32,Frances Tiafoe,Nuno Borges,Frances Tiafoe,1,0.6038888096809387,1,Frances Tiafoe
+2026-807-10,2026-02-24,Acapulco,Hard,R32,Adam Walton,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.3558964729309082,0,Aleksandar Kovacevic
+2026-807-11,2026-02-24,Acapulco,Hard,R32,Rinky Hijikata,Mattia Bellucci,Mattia Bellucci,0,0.5119426846504211,1,Rinky Hijikata
+2026-807-12,2026-02-24,Acapulco,Hard,R32,Daniel Altmaier,Alejandro Davidovich Fokina,Alejandro Davidovich Fokina,0,0.24515721201896667,0,Alejandro Davidovich Fokina
+2026-807-13,2026-02-24,Acapulco,Hard,R32,Elliot Vacherot,Coleman Wong,Elliot Vacherot,1,0.6073591113090515,1,Elliot Vacherot
+2026-807-14,2026-02-24,Acapulco,Hard,R32,Gael Monfils,Damir Dzumhur,Gael Monfils,1,0.6340544819831848,1,Gael Monfils
+2026-807-15,2026-02-24,Acapulco,Hard,R32,Elias Ymer,Brandon Nakashima,Brandon Nakashima,0,0.3162946105003357,0,Brandon Nakashima
+2026-807-16,2026-02-24,Acapulco,Hard,R32,Alex De Minaur,Patrick Kypson,Patrick Kypson,0,0.8633463978767395,1,Alex De Minaur
+2026-807-17,2026-02-24,Acapulco,Hard,R16,Alexander Zverev,Miomir Kecmanovic,Miomir Kecmanovic,0,0.8467048406600952,1,Alexander Zverev
+2026-807-18,2026-02-24,Acapulco,Hard,R16,Terence Atmane,Rodrigo Jodar,Terence Atmane,1,0.5603911876678467,1,Terence Atmane
+2026-807-19,2026-02-24,Acapulco,Hard,R16,Yibing Wu,Rei Shimabukuro,Yibing Wu,1,0.6559170484542847,1,Yibing Wu
+2026-807-20,2026-02-24,Acapulco,Hard,R16,Jakub Svrcina,Flavio Cobolli,Flavio Cobolli,0,0.231440931558609,0,Flavio Cobolli
+2026-807-21,2026-02-24,Acapulco,Hard,R16,Frances Tiafoe,Aleksandar Kovacevic,Frances Tiafoe,1,0.6661692261695862,1,Frances Tiafoe
+2026-807-22,2026-02-24,Acapulco,Hard,R16,Alejandro Davidovich Fokina,Mattia Bellucci,Mattia Bellucci,0,0.7944997549057007,1,Alejandro Davidovich Fokina
+2026-807-23,2026-02-24,Acapulco,Hard,R16,Gael Monfils,Elliot Vacherot,Elliot Vacherot,0,0.4011163115501404,0,Elliot Vacherot
+2026-807-24,2026-02-24,Acapulco,Hard,R16,Patrick Kypson,Brandon Nakashima,Brandon Nakashima,0,0.24900993704795837,0,Brandon Nakashima
+2026-807-25,2026-02-24,Acapulco,Hard,QF,Miomir Kecmanovic,Terence Atmane,Miomir Kecmanovic,1,0.5923718810081482,1,Miomir Kecmanovic
+2026-807-26,2026-02-24,Acapulco,Hard,QF,Yibing Wu,Flavio Cobolli,Flavio Cobolli,0,0.46686989068984985,0,Flavio Cobolli
+2026-807-27,2026-02-24,Acapulco,Hard,QF,Frances Tiafoe,Mattia Bellucci,Frances Tiafoe,1,0.5659434795379639,1,Frances Tiafoe
+2026-807-28,2026-02-24,Acapulco,Hard,QF,Elliot Vacherot,Brandon Nakashima,Brandon Nakashima,0,0.44898897409439087,0,Brandon Nakashima
+2026-807-29,2026-02-24,Acapulco,Hard,SF,Miomir Kecmanovic,Flavio Cobolli,Flavio Cobolli,0,0.513144314289093,1,Miomir Kecmanovic
+2026-807-30,2026-02-24,Acapulco,Hard,SF,Frances Tiafoe,Brandon Nakashima,Frances Tiafoe,1,0.5355793237686157,1,Frances Tiafoe
+2026-807-31,2026-02-24,Acapulco,Hard,F,Frances Tiafoe,Flavio Cobolli,Flavio Cobolli,0,0.5714349746704102,1,Frances Tiafoe
+2026-495-1,2026-02-24,Dubai,Hard,R32,Zhizhen Zhang,Felix Auger Aliassime,Felix Auger Aliassime,0,0.16216562688350677,0,Felix Auger Aliassime
+2026-495-2,2026-02-24,Dubai,Hard,R32,Stan Wawrinka,Benjamin Hassan,Stan Wawrinka,1,0.7449221014976501,1,Stan Wawrinka
+2026-495-3,2026-02-24,Dubai,Hard,R32,Maxime Echargui,Giovanni Mpetshi Perricard,Giovanni Mpetshi Perricard,0,0.16184012591838837,0,Giovanni Mpetshi Perricard
+2026-495-4,2026-02-24,Dubai,Hard,R32,Pablo Carreno Busta,Denis Shapovalov,Pablo Carreno Busta,1,0.45709842443466187,0,Denis Shapovalov
+2026-495-5,2026-02-24,Dubai,Hard,R32,Zizou Bergs,Jenson Brooksby,Jenson Brooksby,0,0.5435156226158142,1,Zizou Bergs
+2026-495-6,2026-02-24,Dubai,Hard,R32,Daniil Medvedev,Juncheng Shang,Daniil Medvedev,1,0.7724494338035583,1,Daniil Medvedev
+2026-495-7,2026-02-24,Dubai,Hard,R32,Karen Khachanov,Aleksandr Shevchenko,Karen Khachanov,1,0.6934810876846313,1,Karen Khachanov
+2026-495-8,2026-02-24,Dubai,Hard,R32,Arthur Rinderknech,Fabian Marozsan,Arthur Rinderknech,1,0.49001413583755493,0,Fabian Marozsan
+2026-495-9,2026-02-24,Dubai,Hard,R32,Jan Lennard Struff,Alexander Bublik,Alexander Bublik,0,0.2675769329071045,0,Alexander Bublik
+2026-495-10,2026-02-24,Dubai,Hard,R32,Tallon Griekspoor,Otto Virtanen,Tallon Griekspoor,1,0.7752231955528259,1,Tallon Griekspoor
+2026-495-11,2026-02-24,Dubai,Hard,R32,Jiri Lehecka,Luca Nardi,Jiri Lehecka,1,0.667917013168335,1,Jiri Lehecka
+2026-495-12,2026-02-24,Dubai,Hard,R32,Stefanos Tsitsipas,Ugo Humbert,Ugo Humbert,0,0.35679662227630615,0,Ugo Humbert
+2026-495-13,2026-02-24,Dubai,Hard,R32,Kamil Majchrzak,Alexei Popyrin,Alexei Popyrin,0,0.44543972611427307,0,Alexei Popyrin
+2026-495-14,2026-02-24,Dubai,Hard,R32,Hubert Hurkacz,Jakub Mensik,Jakub Mensik,0,0.5244107246398926,1,Hubert Hurkacz
+2026-495-15,2026-02-24,Dubai,Hard,R32,Quentin Halys,Jack Draper,Jack Draper,0,0.19138948619365692,0,Jack Draper
+2026-495-16,2026-02-24,Dubai,Hard,R32,Andrey Rublev,Valentin Royer,Andrey Rublev,1,0.7949548363685608,1,Andrey Rublev
+2026-495-17,2026-02-24,Dubai,Hard,R16,Felix Auger Aliassime,Giovanni Mpetshi Perricard,Felix Auger Aliassime,1,0.6763499975204468,1,Felix Auger Aliassime
+2026-495-18,2026-02-24,Dubai,Hard,R16,Pablo Carreno Busta,Jiri Lehecka,Jiri Lehecka,0,0.31941652297973633,0,Jiri Lehecka
+2026-495-19,2026-02-24,Dubai,Hard,R16,Stan Wawrinka,Daniil Medvedev,Daniil Medvedev,0,0.17989706993103027,0,Daniil Medvedev
+2026-495-20,2026-02-24,Dubai,Hard,R16,Karen Khachanov,Jenson Brooksby,Jenson Brooksby,0,0.6052011847496033,1,Karen Khachanov
+2026-495-21,2026-02-24,Dubai,Hard,R16,Andrey Rublev,Ugo Humbert,Andrey Rublev,1,0.5209367871284485,1,Andrey Rublev
+2026-495-22,2026-02-24,Dubai,Hard,R16,Arthur Rinderknech,Jack Draper,Arthur Rinderknech,1,0.2806796431541443,0,Jack Draper
+2026-495-23,2026-02-24,Dubai,Hard,R16,Alexei Popyrin,Jakub Mensik,Jakub Mensik,0,0.33758917450904846,0,Jakub Mensik
+2026-495-24,2026-02-24,Dubai,Hard,R16,Alexander Bublik,Tallon Griekspoor,Tallon Griekspoor,0,0.6861187815666199,1,Alexander Bublik
+2026-495-25,2026-02-24,Dubai,Hard,QF,Felix Auger Aliassime,Jiri Lehecka,Felix Auger Aliassime,1,0.5822291970252991,1,Felix Auger Aliassime
+2026-495-26,2026-02-24,Dubai,Hard,QF,Daniil Medvedev,Jenson Brooksby,Daniil Medvedev,1,0.7239183187484741,1,Daniil Medvedev
+2026-495-27,2026-02-24,Dubai,Hard,QF,Andrey Rublev,Arthur Rinderknech,Andrey Rublev,1,0.5512237548828125,1,Andrey Rublev
+2026-495-28,2026-02-24,Dubai,Hard,QF,Tallon Griekspoor,Jakub Mensik,Tallon Griekspoor,1,0.3670356571674347,0,Jakub Mensik
+2026-495-29,2026-02-24,Dubai,Hard,SF,Daniil Medvedev,Felix Auger Aliassime,Daniil Medvedev,1,0.5488960146903992,1,Daniil Medvedev
+2026-495-30,2026-02-24,Dubai,Hard,SF,Andrey Rublev,Tallon Griekspoor,Tallon Griekspoor,0,0.6496506929397583,1,Andrey Rublev
+2026-495-31,2026-02-24,Dubai,Hard,F,Daniil Medvedev,Tallon Griekspoor,Daniil Medvedev,1,0.7082386612892151,1,Daniil Medvedev
+2026-8996-1,2026-02-24,Santiago,Clay,R16,Dusan Lajovic,Yannick Hanfmann,Yannick Hanfmann,0,0.41059172570705416,0,Yannick Hanfmann
+2026-8996-2,2026-02-24,Santiago,Clay,R16,Vitalii Gaubas,Marcelo Soto,Vitalii Gaubas,1,0.7072159963846207,1,Vitalii Gaubas
+2026-8996-3,2026-02-24,Santiago,Clay,R16,Nicolas Jarry,Duje Prizmic,Duje Prizmic,0,0.5130434727668762,1,Nicolas Jarry
+2026-8996-4,2026-02-24,Santiago,Clay,R16,Andrea Pellegrino,Alejandro Barrena,Andrea Pellegrino,1,0.626679334640503,1,Andrea Pellegrino
+2026-8996-5,2026-02-24,Santiago,Clay,R16,Pedro Martinez,Pedro Comesana,Pedro Comesana,0,0.42915372401475904,0,Pedro Comesana
+2026-8996-6,2026-02-24,Santiago,Clay,R16,Matteo Berrettini,Marcos Nava,Marcos Nava,0,0.7638208496570587,1,Matteo Berrettini
+2026-8996-7,2026-02-24,Santiago,Clay,R16,Renzo Burruchaga,Erik Moller,Erik Moller,0,0.7495302844047547,1,Renzo Burruchaga
+2026-8996-8,2026-02-24,Santiago,Clay,R16,Federico Passaro,Agustin Vallejo,Agustin Vallejo,0,0.7820410233736038,1,Federico Passaro
+2026-8996-9,2026-02-24,Santiago,Clay,R16,Cristian Garin,Juan Manuel Cerundolo,Cristian Garin,1,0.41283304572105406,0,Juan Manuel Cerundolo
+2026-8996-10,2026-02-24,Santiago,Clay,R16,Thiago Tirante,Ignacio Buse,Thiago Tirante,1,0.42373339504003527,0,Ignacio Buse
+2026-8996-11,2026-02-24,Santiago,Clay,R16,Vit Kopriva,Mariano Navone,Mariano Navone,0,0.3750316259264946,0,Mariano Navone
+2026-8996-12,2026-02-24,Santiago,Clay,R16,Alejandro Tabilo,Tomas Barrios Vera,Alejandro Tabilo,1,0.8379364019632339,1,Alejandro Tabilo
+2026-8996-13,2026-02-24,Santiago,Clay,QF,Francisco Cerundolo,Erik Moller,Francisco Cerundolo,1,0.9528928631544112,1,Francisco Cerundolo
+2026-8996-14,2026-02-24,Santiago,Clay,QF,Cristian Garin,Sebastian Baez,Sebastian Baez,0,0.3495085513591767,0,Sebastian Baez
+2026-8996-15,2026-02-24,Santiago,Clay,QF,Mariano Navone,Luciano Darderi,Luciano Darderi,0,0.3715372458100319,0,Luciano Darderi
+2026-8996-16,2026-02-24,Santiago,Clay,QF,Yannick Hanfmann,Vitalii Gaubas,Yannick Hanfmann,1,0.7468102490901947,1,Yannick Hanfmann
+2026-8996-17,2026-02-24,Santiago,Clay,SF,Sebastian Baez,Luciano Darderi,Luciano Darderi,0,0.3989680925011635,0,Luciano Darderi
+2026-8996-18,2026-02-24,Santiago,Clay,SF,Yannick Hanfmann,Francisco Cerundolo,Yannick Hanfmann,1,0.3680361279845238,0,Francisco Cerundolo
+2026-8996-19,2026-02-24,Santiago,Clay,F,Yannick Hanfmann,Luciano Darderi,Luciano Darderi,0,0.4894490849971772,0,Luciano Darderi
+2026-0404-62,2026-03-04,Indian Wells Masters,Hard,R128,Stefanos Tsitsipas,Denis Shapovalov,Denis Shapovalov,0,0.6365789175033569,1,Stefanos Tsitsipas
+2026-0404-63,2026-03-04,Indian Wells Masters,Hard,R128,Marcos Giron,Tomas Martin Etcheverry,Marcos Giron,1,0.5569566488265991,1,Marcos Giron
+2026-0404-64,2026-03-04,Indian Wells Masters,Hard,R128,Quentin Halys,Adam Walton,Adam Walton,0,0.5949601531028748,1,Quentin Halys
+2026-0404-65,2026-03-04,Indian Wells Masters,Hard,R128,Martin Damm,Federico Ugo Carabelli,Federico Ugo Carabelli,0,0.5177265405654907,1,Martin Damm
+2026-0404-66,2026-03-04,Indian Wells Masters,Hard,R128,Daniel Altmaier,Miomir Kecmanovic,Miomir Kecmanovic,0,0.25722622871398926,0,Miomir Kecmanovic
+2026-0404-67,2026-03-04,Indian Wells Masters,Hard,R128,Jan Lennard Struff,Zizou Bergs,Zizou Bergs,0,0.35315147042274475,0,Zizou Bergs
+2026-0404-68,2026-03-04,Indian Wells Masters,Hard,R128,Reilly Opelka,Patrick Quinn,Reilly Opelka,1,0.658484697341919,1,Reilly Opelka
+2026-0404-69,2026-03-04,Indian Wells Masters,Hard,R128,Mattia Bellucci,Gabriel Diallo,Gabriel Diallo,0,0.3383328914642334,0,Gabriel Diallo
+2026-0404-70,2026-03-04,Indian Wells Masters,Hard,R128,James Duckworth,Jakub Svrcina,Jakub Svrcina,0,0.6076014637947083,1,James Duckworth
+2026-0404-71,2026-03-04,Indian Wells Masters,Hard,R128,Marton Fucsovics,Christopher Oconnell,Marton Fucsovics,1,0.4442664384841919,0,Christopher Oconnell
+2026-0404-72,2026-03-04,Indian Wells Masters,Hard,R128,Adrian Mannarino,Matteo Berrettini,Matteo Berrettini,0,0.37131258845329285,0,Matteo Berrettini
+2026-0404-73,2026-03-04,Indian Wells Masters,Hard,R128,Tristan Schoolkate,Duje Prizmic,Duje Prizmic,0,0.4921008050441742,0,Duje Prizmic
+2026-0404-74,2026-03-04,Indian Wells Masters,Hard,R128,Alexei Popyrin,Jenson Brooksby,Jenson Brooksby,0,0.45003846287727356,0,Jenson Brooksby
+2026-0404-75,2026-03-04,Indian Wells Masters,Hard,R128,Gael Monfils,Alexis Galarneau,Gael Monfils,1,0.6118593811988831,1,Gael Monfils
+2026-0404-76,2026-03-04,Indian Wells Masters,Hard,R128,Marin Cilic,Zachary Svajda,Zachary Svajda,0,0.6537144780158997,1,Marin Cilic
+2026-0404-78,2026-03-04,Indian Wells Masters,Hard,R128,Daniel Merida Aguilar,Alex Michelsen,Alex Michelsen,0,0.2523094117641449,0,Alex Michelsen
+2026-0404-80,2026-03-04,Indian Wells Masters,Hard,R128,Roberto Bautista Agut,Fabian Marozsan,Roberto Bautista Agut,1,0.38766759634017944,0,Fabian Marozsan
+2026-0404-81,2026-03-04,Indian Wells Masters,Hard,R128,Kamil Majchrzak,Giovanni Mpetshi Perricard,Kamil Majchrzak,1,0.5002362132072449,1,Kamil Majchrzak
+2026-0404-82,2026-03-04,Indian Wells Masters,Hard,R128,Hubert Hurkacz,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.7427948713302612,1,Hubert Hurkacz
+2026-0404-83,2026-03-04,Indian Wells Masters,Hard,R128,Damir Dzumhur,Jacob Fearnley,Jacob Fearnley,0,0.5367231369018555,1,Damir Dzumhur
+2026-0404-84,2026-03-04,Indian Wells Masters,Hard,R128,Sebastian Baez,Chun Hsin Tseng,Sebastian Baez,1,0.7306382060050964,1,Sebastian Baez
+2026-0404-85,2026-03-04,Indian Wells Masters,Hard,R128,Alejandro Tabilo,Rodrigo Jodar,Alejandro Tabilo,1,0.705261766910553,1,Alejandro Tabilo
+2026-0404-86,2026-03-04,Indian Wells Masters,Hard,R128,Sebastian Korda,Pedro Comesana,Sebastian Korda,1,0.7049172520637512,1,Sebastian Korda
+2026-0404-87,2026-03-04,Indian Wells Masters,Hard,R128,Mackenzie Mcdonald,Matteo Arnaldi,Mackenzie Mcdonald,1,0.39629030227661133,0,Matteo Arnaldi
+2026-0404-88,2026-03-04,Indian Wells Masters,Hard,R128,Rinky Hijikata,Francesco Maestrelli,Rinky Hijikata,1,0.602615237236023,1,Rinky Hijikata
+2026-0404-90,2026-03-04,Indian Wells Masters,Hard,R128,Rei Shimabukuro,Aleksandr Shevchenko,Aleksandr Shevchenko,0,0.38320887088775635,0,Aleksandr Shevchenko
+2026-0404-92,2026-03-04,Indian Wells Masters,Hard,R128,Botic Van De Zandschulp,Francisco Cerundolo,Francisco Cerundolo,0,0.4190252125263214,0,Francisco Cerundolo
+2026-0404-93,2026-03-04,Indian Wells Masters,Hard,R128,Grigor Dimitrov,Terence Atmane,Grigor Dimitrov,1,0.7736031413078308,1,Grigor Dimitrov
+2026-0404-31,2026-03-04,Indian Wells Masters,Hard,R64,Marcos Giron,Jakub Mensik,Jakub Mensik,0,0.3709495961666107,0,Jakub Mensik
+2026-0404-32,2026-03-04,Indian Wells Masters,Hard,R64,Jannik Sinner,Jakub Svrcina,Jannik Sinner,1,0.9082766771316528,1,Jannik Sinner
+2026-0404-33,2026-03-04,Indian Wells Masters,Hard,R64,Alejandro Davidovich Fokina,Zachary Svajda,Alejandro Davidovich Fokina,1,0.7385465502738953,1,Alejandro Davidovich Fokina
+2026-0404-34,2026-03-04,Indian Wells Masters,Hard,R64,Denis Shapovalov,Tomas Martin Etcheverry,Denis Shapovalov,1,0.5201488733291626,1,Denis Shapovalov
+2026-0404-35,2026-03-04,Indian Wells Masters,Hard,R64,Tommy Paul,Zizou Bergs,Tommy Paul,1,0.6185570955276489,1,Tommy Paul
+2026-0404-36,2026-03-04,Indian Wells Masters,Hard,R64,Karen Khachanov,Joao Fonseca,Joao Fonseca,0,0.5859684944152832,1,Karen Khachanov
+2026-0404-37,2026-03-04,Indian Wells Masters,Hard,R64,Ugo Humbert,Alex Michelsen,Alex Michelsen,0,0.6297390460968018,1,Ugo Humbert
+2026-0404-38,2026-03-04,Indian Wells Masters,Hard,R64,Federico Ugo Carabelli,Brandon Nakashima,Brandon Nakashima,0,0.26320791244506836,0,Brandon Nakashima
+2026-0404-39,2026-03-04,Indian Wells Masters,Hard,R64,Adam Walton,Learner Tien,Learner Tien,0,0.26440680027008057,0,Learner Tien
+2026-0404-40,2026-03-04,Indian Wells Masters,Hard,R64,Alexander Zverev,Matteo Berrettini,Alexander Zverev,1,0.691961944103241,1,Alexander Zverev
+2026-0404-41,2026-03-04,Indian Wells Masters,Hard,R64,Reilly Opelka,Ben Shelton,Ben Shelton,0,0.2568490207195282,0,Ben Shelton
+2026-0404-42,2026-03-04,Indian Wells Masters,Hard,R64,Arthur Fils,Duje Prizmic,Arthur Fils,1,0.8727021217346191,1,Arthur Fils
+2026-0404-43,2026-03-04,Indian Wells Masters,Hard,R64,Frances Tiafoe,Jenson Brooksby,Frances Tiafoe,1,0.48270463943481445,0,Jenson Brooksby
+2026-0404-44,2026-03-04,Indian Wells Masters,Hard,R64,Miomir Kecmanovic,Flavio Cobolli,Flavio Cobolli,0,0.4994387924671173,0,Flavio Cobolli
+2026-0404-45,2026-03-04,Indian Wells Masters,Hard,R64,Gael Monfils,Felix Auger Aliassime,Felix Auger Aliassime,0,0.38852185010910034,0,Felix Auger Aliassime
+2026-0404-46,2026-03-04,Indian Wells Masters,Hard,R64,Andrey Rublev,Gabriel Diallo,Gabriel Diallo,0,0.656158447265625,1,Andrey Rublev
+2026-0404-47,2026-03-04,Indian Wells Masters,Hard,R64,Marton Fucsovics,Lorenzo Musetti,Marton Fucsovics,1,0.25715136528015137,0,Lorenzo Musetti
+2026-0404-48,2026-03-04,Indian Wells Masters,Hard,R64,Taylor Fritz,Jacob Fearnley,Taylor Fritz,1,0.782684326171875,1,Taylor Fritz
+2026-0404-49,2026-03-04,Indian Wells Masters,Hard,R64,Sebastian Baez,Jiri Lehecka,Sebastian Baez,1,0.30366531014442444,0,Jiri Lehecka
+2026-0404-50,2026-03-04,Indian Wells Masters,Hard,R64,Daniil Medvedev,Alejandro Tabilo,Daniil Medvedev,1,0.7373925447463989,1,Daniil Medvedev
+2026-0404-51,2026-03-04,Indian Wells Masters,Hard,R64,Roberto Bautista Agut,Jack Draper,Jack Draper,0,0.19772222638130188,0,Jack Draper
+2026-0404-52,2026-03-04,Indian Wells Masters,Hard,R64,Corentin Moutet,Aleksandar Kovacevic,Aleksandar Kovacevic,0,0.5566056966781616,1,Corentin Moutet
+2026-0404-53,2026-03-04,Indian Wells Masters,Hard,R64,Novak Djokovic,Kamil Majchrzak,Novak Djokovic,1,0.9042243957519531,1,Novak Djokovic
+2026-0404-54,2026-03-04,Indian Wells Masters,Hard,R64,Alex De Minaur,Sebastian Korda,Alex De Minaur,1,0.6522891521453857,1,Alex De Minaur
+2026-0404-55,2026-03-04,Indian Wells Masters,Hard,R64,Mackenzie Mcdonald,Cameron Norrie,Cameron Norrie,0,0.26558011770248413,0,Cameron Norrie
+2026-0404-56,2026-03-04,Indian Wells Masters,Hard,R64,Rinky Hijikata,Luciano Darderi,Rinky Hijikata,1,0.5150689482688904,1,Rinky Hijikata
+2026-0404-57,2026-03-04,Indian Wells Masters,Hard,R64,Alexander Bublik,Vit Kopriva,Alexander Bublik,1,0.7821210622787476,1,Alexander Bublik
+2026-0404-58,2026-03-04,Indian Wells Masters,Hard,R64,Casper Ruud,Aleksandr Shevchenko,Casper Ruud,1,0.6462936401367188,1,Casper Ruud
+2026-0404-59,2026-03-04,Indian Wells Masters,Hard,R64,Arthur Rinderknech,Elliot Vacherot,Arthur Rinderknech,1,0.5812522172927856,1,Arthur Rinderknech
+2026-0404-60,2026-03-04,Indian Wells Masters,Hard,R64,Nuno Borges,Francisco Cerundolo,Francisco Cerundolo,0,0.3393312394618988,0,Francisco Cerundolo
+2026-0404-61,2026-03-04,Indian Wells Masters,Hard,R64,Grigor Dimitrov,Carlos Alcaraz,Carlos Alcaraz,0,0.10726326704025269,0,Carlos Alcaraz
+2026-0404-15,2026-03-04,Indian Wells Masters,Hard,R32,Jannik Sinner,Brandon Nakashima,Jannik Sinner,1,0.9220964908599854,1,Jannik Sinner
+2026-0404-16,2026-03-04,Indian Wells Masters,Hard,R32,Tommy Paul,Denis Shapovalov,Tommy Paul,1,0.6729575395584106,1,Tommy Paul
+2026-0404-17,2026-03-04,Indian Wells Masters,Hard,R32,Jakub Mensik,Joao Fonseca,Jakub Mensik,1,0.6561748385429382,1,Jakub Mensik
+2026-0404-18,2026-03-04,Indian Wells Masters,Hard,R32,Alejandro Davidovich Fokina,Learner Tien,Learner Tien,0,0.5050905346870422,1,Alejandro Davidovich Fokina
+2026-0404-19,2026-03-04,Indian Wells Masters,Hard,R32,Alexander Zverev,Ben Shelton,Alexander Zverev,1,0.6931246519088745,1,Alexander Zverev
+2026-0404-20,2026-03-04,Indian Wells Masters,Hard,R32,Frances Tiafoe,Flavio Cobolli,Flavio Cobolli,0,0.5848836302757263,1,Frances Tiafoe
+2026-0404-21,2026-03-04,Indian Wells Masters,Hard,R32,Felix Auger Aliassime,Gabriel Diallo,Gabriel Diallo,0,0.7027764320373535,1,Felix Auger Aliassime
+2026-0404-22,2026-03-04,Indian Wells Masters,Hard,R32,Marton Fucsovics,Arthur Fils,Arthur Fils,0,0.24567142128944397,0,Arthur Fils
+2026-0404-23,2026-03-04,Indian Wells Masters,Hard,R32,Taylor Fritz,Alex Michelsen,Alex Michelsen,0,0.7111542820930481,1,Taylor Fritz
+2026-0404-24,2026-03-04,Indian Wells Masters,Hard,R32,Daniil Medvedev,Sebastian Baez,Daniil Medvedev,1,0.8617717027664185,1,Daniil Medvedev
+2026-0404-25,2026-03-04,Indian Wells Masters,Hard,R32,Francisco Cerundolo,Jack Draper,Francisco Cerundolo,1,0.255389928817749,0,Jack Draper
+2026-0404-26,2026-03-04,Indian Wells Masters,Hard,R32,Novak Djokovic,Aleksandar Kovacevic,Novak Djokovic,1,0.8917485475540161,1,Novak Djokovic
+2026-0404-27,2026-03-04,Indian Wells Masters,Hard,R32,Cameron Norrie,Alex De Minaur,Cameron Norrie,1,0.2780918776988983,0,Alex De Minaur
+2026-0404-28,2026-03-04,Indian Wells Masters,Hard,R32,Alexander Bublik,Rinky Hijikata,Alexander Bublik,1,0.7769426703453064,1,Alexander Bublik
+2026-0404-29,2026-03-04,Indian Wells Masters,Hard,R32,Casper Ruud,Elliot Vacherot,Elliot Vacherot,0,0.5239474177360535,1,Casper Ruud
+2026-0404-30,2026-03-04,Indian Wells Masters,Hard,R32,Arthur Rinderknech,Carlos Alcaraz,Carlos Alcaraz,0,0.08178375661373138,0,Carlos Alcaraz
+2026-0404-7,2026-03-04,Indian Wells Masters,Hard,R16,Jannik Sinner,Joao Fonseca,Jannik Sinner,1,0.8923159837722778,1,Jannik Sinner
+2026-0404-8,2026-03-04,Indian Wells Masters,Hard,R16,Alejandro Davidovich Fokina,Learner Tien,Learner Tien,0,0.4952337443828583,0,Learner Tien
+2026-0404-9,2026-03-04,Indian Wells Masters,Hard,R16,Alexander Zverev,Frances Tiafoe,Alexander Zverev,1,0.8092227578163147,1,Alexander Zverev
+2026-0404-10,2026-03-04,Indian Wells Masters,Hard,R16,Felix Auger Aliassime,Arthur Fils,Arthur Fils,0,0.601998507976532,1,Felix Auger Aliassime
+2026-0404-11,2026-03-04,Indian Wells Masters,Hard,R16,Daniil Medvedev,Alex Michelsen,Daniil Medvedev,1,0.8237616419792175,1,Daniil Medvedev
+2026-0404-12,2026-03-04,Indian Wells Masters,Hard,R16,Novak Djokovic,Jack Draper,Novak Djokovic,1,0.6619213223457336,1,Novak Djokovic
+2026-0404-13,2026-03-04,Indian Wells Masters,Hard,R16,Cameron Norrie,Rinky Hijikata,Rinky Hijikata,0,0.7560876607894897,1,Cameron Norrie
+2026-0404-14,2026-03-04,Indian Wells Masters,Hard,R16,Casper Ruud,Carlos Alcaraz,Carlos Alcaraz,0,0.09906790405511856,0,Carlos Alcaraz
+2026-0404-3,2026-03-04,Indian Wells Masters,Hard,QF,Jannik Sinner,Learner Tien,Jannik Sinner,1,0.8666682839393616,1,Jannik Sinner
+2026-0404-4,2026-03-04,Indian Wells Masters,Hard,QF,Alexander Zverev,Arthur Fils,Arthur Fils,0,0.6462573409080505,1,Alexander Zverev
+2026-0404-5,2026-03-04,Indian Wells Masters,Hard,QF,Novak Djokovic,Daniil Medvedev,Daniil Medvedev,0,0.6983983516693115,1,Novak Djokovic
+2026-0404-6,2026-03-04,Indian Wells Masters,Hard,QF,Carlos Alcaraz,Rinky Hijikata,Carlos Alcaraz,1,0.9502570629119873,1,Carlos Alcaraz
+2026-0404-1,2026-03-04,Indian Wells Masters,Hard,SF,Jannik Sinner,Arthur Fils,Jannik Sinner,1,0.8530055284500122,1,Jannik Sinner
+2026-0404-2,2026-03-04,Indian Wells Masters,Hard,SF,Daniil Medvedev,Carlos Alcaraz,Carlos Alcaraz,0,0.22411604225635529,0,Carlos Alcaraz
