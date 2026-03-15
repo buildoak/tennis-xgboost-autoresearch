@@ -96,6 +96,7 @@ PROMPT_EOF
         echo "GATE FAILED after iteration $i"
         echo "$GATE_OUTPUT" | tail -10
         git checkout -- src/ pyproject.toml
+        git clean -fd src/
         CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
 
         echo "" >> RESEARCH_LOG.md
@@ -117,6 +118,7 @@ PROMPT_EOF
     if [[ -z "$CURRENT" ]]; then
         echo "ERROR: Could not extract COMBINED_ROC_AUC from gate output"
         git checkout -- src/ pyproject.toml
+        git clean -fd src/
         CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
         continue
     fi
@@ -160,6 +162,7 @@ LOG_EOF
         DELTA=$(python3 -c "print(f'{float(\"$CURRENT\") - float(\"$BEST\"):.4f}')")
         echo "No improvement: $CURRENT <= $BEST ($DELTA)"
         git checkout -- src/ pyproject.toml
+        git clean -fd src/
         CONSECUTIVE_FAILURES=$((CONSECUTIVE_FAILURES + 1))
 
         ATP_ROC=$(echo "$GATE_OUTPUT" | grep "ATP: ROC_AUC=" | sed 's/.*ROC_AUC=//' | sed 's/ .*//')

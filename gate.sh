@@ -43,6 +43,13 @@ if [[ -n "$CLI_PY_STATUS" ]]; then
     exit 1
 fi
 
+# Verify tests/ has not been modified (immutable guard rail)
+TESTS_STATUS=$(git diff --name-only -- tests/ 2>/dev/null || echo "")
+if [[ -n "$TESTS_STATUS" ]]; then
+    echo "ERROR: tests/ has been modified. Test files are IMMUTABLE." >&2
+    exit 1
+fi
+
 # Verify evaluate.py has not been modified (immutable guard rail)
 # evaluate.py contains all scoring/metric computation. Keeping it immutable
 # prevents agents from injecting post-hoc probability adjustments that game

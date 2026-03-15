@@ -63,6 +63,25 @@ These are ideas, not assignments. Use your judgment. Try what seems most promisi
 
 **Data engineering:** Retirement/walkover filtering from rolling stats, indoor/outdoor proxy, best-of-3 vs best-of-5 flag.
 
+## Synthetic Metrics — High-Value Research Direction
+
+The biggest gains in this domain come from better signal extraction, not narrower segmentation. Invest in novel features and synthetic metrics that capture tennis dynamics the current feature set misses. Think like a domain expert who watches tennis, not like an optimizer who watches the scoreboard.
+
+**Synthetic metric ideas to explore:**
+
+- **Momentum ELO:** ELO that weighs recent matches more heavily via exponential decay. A player's rating 3 months ago matters less than their rating from the last 2 weeks. Implement as a separate ELO track with a decay half-life parameter.
+- **Fatigue-adjusted ELO:** Factor in tournament schedule density and travel distance between events. A player coming off 3 tournaments in 3 weeks on 3 continents is not the same as a rested player.
+- **Clutch ELO:** Separate rating for performance in decisive sets and tiebreaks. Some players systematically over- or under-perform in high-pressure moments. This is a real, measurable signal.
+- **Surface transition penalty:** How much a player's form drops when switching surfaces. A clay-to-grass transition is brutal for most baseliners. Measure the delta between a player's surface-specific ELO and their performance in the first N matches after a surface switch.
+- **Form volatility:** Standard deviation of recent results (win/loss, margin) as a feature. A player with volatile recent form is harder to predict — the model should know this.
+- **Serve dominance composite:** First-serve percentage, ace rate, and service game hold rate combined into a single metric. If the raw stats are available, this compresses serve-side signal.
+
+These are not exhaustive. If you see a tennis dynamic that the current features do not capture, build a metric for it.
+
+### Anti-Gaming Clause
+
+Any iteration that adds segment specialists (tournament-level, tournament-name, or narrower carve-outs) MUST also demonstrate that the global model's ROC-AUC improved, not just the blended score. If global model score drops while blended score rises, that iteration is gaming the blend weights and should be rejected. The gate enforces COMBINED_ROC_AUC as a single scalar — do not try to decompose it into segments that individually look better while the aggregate stagnates.
+
 ## Dead Ends — Do Not Retry
 
 | Approach | Why |
