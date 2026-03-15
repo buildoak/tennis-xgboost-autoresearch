@@ -185,10 +185,27 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.0,
             },
         ),
+        SegmentBlendSpec(
+            conditions=(
+                ("surface", "Clay"),
+                ("round", "R16"),
+            ),
+            global_weight=0.1,
+            params={
+                "n_estimators": 1200,
+                "max_depth": 4,
+                "learning_rate": 0.025,
+                "subsample": 0.85,
+                "colsample_bytree": 0.8,
+                "reg_lambda": 2.0,
+                "min_child_weight": 5,
+                "gamma": 0.1,
+            },
+        ),
     ),
     # The 2026 WTA slice stays hard-court dominated, but the best ranking came
     # from leaning harder on the R32 and I-level specialists within that pool,
-    # plus an extra hard-court I-level R32 override.
+    # plus explicit I-level R32 overrides layered on top of the hard-court base.
     "wta": (
         SegmentBlendSpec.single(
             column="surface",
@@ -254,6 +271,24 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "reg_lambda": 1.5,
                 "reg_alpha": 0.15,
                 "min_child_weight": 4,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec(
+            conditions=(
+                ("tourney_level", "I"),
+                ("round", "R32"),
+            ),
+            global_weight=0.5,
+            params={
+                "n_estimators": 800,
+                "max_depth": 3,
+                "learning_rate": 0.04,
+                "subsample": 0.9,
+                "colsample_bytree": 0.95,
+                "reg_lambda": 1.25,
+                "reg_alpha": 0.1,
+                "min_child_weight": 3,
                 "gamma": 0.0,
             },
         ),
