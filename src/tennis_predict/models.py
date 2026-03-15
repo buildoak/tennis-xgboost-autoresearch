@@ -78,7 +78,21 @@ ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ..
         (1.0, XGBOOST_PARAMS_BY_TOUR["atp"]),
     ),
     "wta": (
-        (1.0, XGBOOST_PARAMS_BY_TOUR["wta"]),
+        (0.65, XGBOOST_PARAMS_BY_TOUR["wta"]),
+        (
+            0.35,
+            {
+                "n_estimators": 650,
+                "max_depth": 3,
+                "learning_rate": 0.05,
+                "subsample": 0.95,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "reg_alpha": 0.2,
+                "gamma": 0.05,
+            },
+        ),
     ),
 }
 
