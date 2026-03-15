@@ -112,6 +112,11 @@ FEATURE_PREFIX_EXCLUSIONS_BY_TOUR: dict[str, tuple[str, ...]] = {
     ),
 }
 
+FEATURE_EXCLUSIONS_BY_TOUR: dict[str, tuple[str, ...]] = {
+    # Height is sparse and noisy on WTA; the prompt explicitly calls this out.
+    "wta": ("height_diff",),
+}
+
 
 @dataclass(frozen=True)
 class WeightedEstimatorSpec:
@@ -181,14 +186,14 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
             },
         ),
     ),
-    # The 2026 WTA validation slice is hard-court only. A stronger hard specialist
-    # plus lower-tier and early-round specialists improves weaker I/P and R32
-    # pockets without sacrificing the stronger PM/hard baseline.
+    # A narrower WTA blend generalizes better than the earlier four-specialist
+    # stack: keep the hard-court specialist, and only retain the tourney-level
+    # I specialist that still adds signal on the 2026 slice.
     "wta": (
         SegmentBlendSpec(
             column="surface",
             value="Hard",
-            global_weight=0.3,
+            global_weight=0.25,
             params={
                 "n_estimators": 1200,
                 "max_depth": 3,
@@ -202,40 +207,8 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
             },
         ),
         SegmentBlendSpec(
-            column="round",
-            value="R32",
-            global_weight=0.7,
-            params={
-                "n_estimators": 1000,
-                "max_depth": 3,
-                "learning_rate": 0.03,
-                "subsample": 0.9,
-                "colsample_bytree": 0.9,
-                "reg_lambda": 1.5,
-                "reg_alpha": 0.15,
-                "min_child_weight": 4,
-                "gamma": 0.0,
-            },
-        ),
-        SegmentBlendSpec(
             column="tourney_level",
             value="I",
-            global_weight=0.65,
-            params={
-                "n_estimators": 900,
-                "max_depth": 3,
-                "learning_rate": 0.035,
-                "subsample": 0.9,
-                "colsample_bytree": 0.9,
-                "reg_lambda": 1.5,
-                "reg_alpha": 0.2,
-                "min_child_weight": 4,
-                "gamma": 0.0,
-            },
-        ),
-        SegmentBlendSpec(
-            column="tourney_level",
-            value="P",
             global_weight=0.65,
             params={
                 "n_estimators": 900,
@@ -424,13 +397,13 @@ def augment_derived_features(
 def feature_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
     """Return all columns that are not meta/label columns."""
     meta = set(META_COLUMNS)
-    excluded_prefixes = FEATURE_PREFIX_EXCLUSIONS_BY_TOUR.get(
-        (tour or "").lower(),
-        (),
-    )
+    tour_key = (tour or "").lower()
+    excluded_prefixes = FEATURE_PREFIX_EXCLUSIONS_BY_TOUR.get(tour_key, ())
+    excluded_columns = set(FEATURE_EXCLUSIONS_BY_TOUR.get(tour_key, ()))
     return [
         column for column in frame.columns
         if column not in meta
+        and column not in excluded_columns
         and not any(column.startswith(prefix) for prefix in excluded_prefixes)
     ]
 
