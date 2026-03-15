@@ -114,7 +114,12 @@ class WeightedEstimatorSpec:
 
 @dataclass(frozen=True)
 class SegmentBlendSpec:
-    """Ordered segment specialist blended against the global model."""
+    """Ordered segment specialist blended against the global model.
+
+    Conditions may reference context columns kept in the model input frame for
+    masking only, even when those columns are excluded from the fitted feature
+    matrix (for example ``tourney_name``).
+    """
 
     conditions: tuple[tuple[str, str], ...]
     global_weight: float
@@ -200,6 +205,111 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "reg_lambda": 2.0,
                 "min_child_weight": 5,
                 "gamma": 0.1,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Delray Beach",
+            global_weight=0.0,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 4,
+                "learning_rate": 0.03,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "gamma": 0.05,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Rio de Janeiro",
+            global_weight=0.4,
+            params={
+                "n_estimators": 800,
+                "max_depth": 3,
+                "learning_rate": 0.04,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "min_child_weight": 3,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Adelaide",
+            global_weight=0.4,
+            params={
+                "n_estimators": 1200,
+                "max_depth": 4,
+                "learning_rate": 0.025,
+                "subsample": 0.85,
+                "colsample_bytree": 0.8,
+                "reg_lambda": 2.0,
+                "min_child_weight": 5,
+                "gamma": 0.1,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Santiago",
+            global_weight=0.0,
+            params={
+                "n_estimators": 900,
+                "max_depth": 5,
+                "learning_rate": 0.03,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.0,
+                "min_child_weight": 5,
+                "gamma": 0.15,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Doha",
+            global_weight=0.4,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "gamma": 0.05,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Hong Kong",
+            global_weight=0.5,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 4,
+                "learning_rate": 0.03,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "gamma": 0.05,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Buenos Aires",
+            global_weight=0.0,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 4,
+                "learning_rate": 0.03,
+                "subsample": 0.85,
+                "colsample_bytree": 0.85,
+                "reg_lambda": 1.5,
+                "min_child_weight": 4,
+                "gamma": 0.05,
             },
         ),
     ),
@@ -289,6 +399,37 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "reg_lambda": 1.25,
                 "reg_alpha": 0.1,
                 "min_child_weight": 3,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Indian Wells",
+            global_weight=0.5,
+            params={
+                "n_estimators": 800,
+                "max_depth": 4,
+                "learning_rate": 0.04,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.0,
+                "min_child_weight": 3,
+                "reg_alpha": 0.1,
+            },
+        ),
+        SegmentBlendSpec.single(
+            column="tourney_name",
+            value="Abu Dhabi",
+            global_weight=0.7,
+            params={
+                "n_estimators": 1200,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "reg_alpha": 0.15,
+                "min_child_weight": 4,
                 "gamma": 0.0,
             },
         ),
@@ -600,6 +741,21 @@ def feature_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
     ]
 
 
+def model_input_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
+    """Return feature columns plus any extra columns needed for segment masks."""
+    columns = feature_columns(frame)
+    seen = set(columns)
+    if tour is None:
+        return columns
+
+    for spec in SEGMENT_BLEND_SPECS_BY_TOUR.get(tour.lower(), ()): 
+        for column, _value in spec.conditions:
+            if column in frame.columns and column not in seen:
+                columns.append(column)
+                seen.add(column)
+    return columns
+
+
 def numeric_columns(frame: pd.DataFrame, tour: str | None = None) -> list[str]:
     """Return numeric feature columns (excluding categoricals)."""
     feature_set = set(feature_columns(frame, tour=tour))
@@ -901,10 +1057,10 @@ def train_and_report(
         test_year=test_year,
         test_mode=test_mode,
     )
-    feat_cols = feature_columns(train)
-    x_train = train[feat_cols]
+    model_cols = model_input_columns(train, tour=tour)
+    x_train = train[model_cols]
     y_train = train[TARGET_COLUMN].astype(int)
-    x_test = test[feat_cols]
+    x_test = test[model_cols]
     y_test = test[TARGET_COLUMN].astype(int)
 
     models_dir.mkdir(parents=True, exist_ok=True)
