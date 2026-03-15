@@ -123,28 +123,13 @@ class SegmentBlendSpec:
 
 
 SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
-    # A clay specialist plus targeted low-tier specialists lift the weakest
-    # early-season ATP slices without perturbing the stronger baseline elsewhere.
+    # The ATP global model now outranks the clay specialist on the 2026 slice,
+    # so only the lower-tier and Australian Open specialists remain active.
     "atp": (
-        SegmentBlendSpec(
-            column="surface",
-            value="Clay",
-            global_weight=0.7,
-            params={
-                "n_estimators": 1200,
-                "max_depth": 4,
-                "learning_rate": 0.025,
-                "subsample": 0.85,
-                "colsample_bytree": 0.8,
-                "reg_lambda": 2.0,
-                "min_child_weight": 5,
-                "gamma": 0.1,
-            },
-        ),
         SegmentBlendSpec(
             column="tourney_level",
             value="250",
-            global_weight=0.7,
+            global_weight=0.86,
             params={
                 "n_estimators": 1000,
                 "max_depth": 3,
@@ -159,7 +144,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         SegmentBlendSpec(
             column="tourney_level",
             value="500",
-            global_weight=0.7,
+            global_weight=0.56,
             params={
                 "n_estimators": 1000,
                 "max_depth": 4,
@@ -187,9 +172,8 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
             },
         ),
     ),
-    # The 2026 WTA validation slice is entirely hard court. Letting the hard
-    # specialist fully own those matches, while keeping only a light I-level
-    # override on top of the existing R32 specialist, performed best.
+    # The 2026 WTA slice stays hard-court dominated, but the best ranking came
+    # from leaning harder on the R32 and I-level specialists within that pool.
     "wta": (
         SegmentBlendSpec(
             column="surface",
@@ -210,7 +194,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         SegmentBlendSpec(
             column="round",
             value="R32",
-            global_weight=0.7,
+            global_weight=0.4,
             params={
                 "n_estimators": 1000,
                 "max_depth": 3,
@@ -226,7 +210,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         SegmentBlendSpec(
             column="tourney_level",
             value="I",
-            global_weight=0.05,
+            global_weight=0.0,
             params={
                 "n_estimators": 900,
                 "max_depth": 3,
