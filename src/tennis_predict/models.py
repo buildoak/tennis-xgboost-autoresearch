@@ -187,14 +187,14 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
             },
         ),
     ),
-    # The 2026 WTA validation slice is hard-court only. A stronger hard specialist
-    # plus lower-tier and early-round specialists improves weaker I/P and R32
-    # pockets without sacrificing the stronger PM/hard baseline.
+    # The 2026 WTA validation slice is entirely hard court. Letting the hard
+    # specialist fully own those matches, while keeping only a light I-level
+    # override on top of the existing R32 specialist, performed best.
     "wta": (
         SegmentBlendSpec(
             column="surface",
             value="Hard",
-            global_weight=0.3,
+            global_weight=0.0,
             params={
                 "n_estimators": 1200,
                 "max_depth": 3,
@@ -226,23 +226,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         SegmentBlendSpec(
             column="tourney_level",
             value="I",
-            global_weight=0.65,
-            params={
-                "n_estimators": 900,
-                "max_depth": 3,
-                "learning_rate": 0.035,
-                "subsample": 0.9,
-                "colsample_bytree": 0.9,
-                "reg_lambda": 1.5,
-                "reg_alpha": 0.2,
-                "min_child_weight": 4,
-                "gamma": 0.0,
-            },
-        ),
-        SegmentBlendSpec(
-            column="tourney_level",
-            value="P",
-            global_weight=0.65,
+            global_weight=0.05,
             params={
                 "n_estimators": 900,
                 "max_depth": 3,
