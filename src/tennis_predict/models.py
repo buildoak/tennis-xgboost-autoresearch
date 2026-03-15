@@ -116,17 +116,31 @@ class WeightedEstimatorSpec:
 class SegmentBlendSpec:
     """Ordered segment specialist blended against the global model."""
 
-    column: str
-    value: str
+    conditions: tuple[tuple[str, str], ...]
     global_weight: float
     params: dict[str, float | int]
+
+    @classmethod
+    def single(
+        cls,
+        column: str,
+        value: str,
+        global_weight: float,
+        params: dict[str, float | int],
+    ) -> SegmentBlendSpec:
+        """Build a specialist keyed off a single categorical condition."""
+        return cls(
+            conditions=((column, value),),
+            global_weight=global_weight,
+            params=params,
+        )
 
 
 SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
     # The ATP global model now outranks the clay specialist on the 2026 slice,
     # so only the lower-tier and Australian Open specialists remain active.
     "atp": (
-        SegmentBlendSpec(
+        SegmentBlendSpec.single(
             column="tourney_level",
             value="250",
             global_weight=0.86,
@@ -141,7 +155,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.05,
             },
         ),
-        SegmentBlendSpec(
+        SegmentBlendSpec.single(
             column="tourney_level",
             value="500",
             global_weight=0.56,
@@ -156,7 +170,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.05,
             },
         ),
-        SegmentBlendSpec(
+        SegmentBlendSpec.single(
             column="tourney_level",
             value="A",
             global_weight=0.0,
@@ -173,9 +187,10 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         ),
     ),
     # The 2026 WTA slice stays hard-court dominated, but the best ranking came
-    # from leaning harder on the R32 and I-level specialists within that pool.
+    # from leaning harder on the R32 and I-level specialists within that pool,
+    # plus an extra hard-court I-level R32 override.
     "wta": (
-        SegmentBlendSpec(
+        SegmentBlendSpec.single(
             column="surface",
             value="Hard",
             global_weight=0.0,
@@ -191,7 +206,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.0,
             },
         ),
-        SegmentBlendSpec(
+        SegmentBlendSpec.single(
             column="round",
             value="R32",
             global_weight=0.4,
@@ -207,7 +222,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.0,
             },
         ),
-        SegmentBlendSpec(
+        SegmentBlendSpec.single(
             column="tourney_level",
             value="I",
             global_weight=0.0,
@@ -219,6 +234,25 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "colsample_bytree": 0.9,
                 "reg_lambda": 1.5,
                 "reg_alpha": 0.2,
+                "min_child_weight": 4,
+                "gamma": 0.0,
+            },
+        ),
+        SegmentBlendSpec(
+            conditions=(
+                ("surface", "Hard"),
+                ("tourney_level", "I"),
+                ("round", "R32"),
+            ),
+            global_weight=0.25,
+            params={
+                "n_estimators": 1000,
+                "max_depth": 3,
+                "learning_rate": 0.03,
+                "subsample": 0.9,
+                "colsample_bytree": 0.9,
+                "reg_lambda": 1.5,
+                "reg_alpha": 0.15,
                 "min_child_weight": 4,
                 "gamma": 0.0,
             },
@@ -290,6 +324,17 @@ class SegmentBlendModel(BaseEstimator, ClassifierMixin):
         self.specs = specs
         self.random_state = random_state
 
+    @staticmethod
+    def segment_mask(
+        x: pd.DataFrame,
+        conditions: tuple[tuple[str, str], ...],
+    ) -> pd.Series:
+        """Return the rows matching all specialist conditions."""
+        mask = pd.Series(True, index=x.index)
+        for column, value in conditions:
+            mask &= x[column] == value
+        return mask
+
     def fit(self, x: pd.DataFrame, y: pd.Series) -> SegmentBlendModel:
         """Fit the shared global model plus any configured segment specialists."""
         self.global_model_ = build_global_model(
@@ -301,7 +346,7 @@ class SegmentBlendModel(BaseEstimator, ClassifierMixin):
         self.segment_models_: list[tuple[SegmentBlendSpec, Pipeline]] = []
 
         for spec in self.specs:
-            segment_mask = x[spec.column] == spec.value
+            segment_mask = self.segment_mask(x, spec.conditions)
             if not segment_mask.any():
                 continue
             segment_x = x.loc[segment_mask]
@@ -320,7 +365,7 @@ class SegmentBlendModel(BaseEstimator, ClassifierMixin):
         """Blend global probabilities with matching segment specialists."""
         probabilities = self.global_model_.predict_proba(x).astype(float, copy=True)
         for spec, model in self.segment_models_:
-            segment_mask = (x[spec.column] == spec.value).to_numpy()
+            segment_mask = self.segment_mask(x, spec.conditions).to_numpy()
             if not segment_mask.any():
                 continue
             segment_probs = model.predict_proba(x.loc[segment_mask])[:, 1].astype(float)
