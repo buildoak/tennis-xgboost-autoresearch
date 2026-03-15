@@ -1,6 +1,9 @@
-"""XGBoost model training, evaluation, and report generation.
+"""XGBoost model training and report generation.
 
 Single model type: XGBoost. No MLP, no RandomForest, no DecisionTree.
+
+Note: evaluation/scoring logic lives in evaluate.py (immutable) to prevent
+auto-research agents from gaming validation scores via post-hoc adjustments.
 """
 
 from __future__ import annotations
@@ -16,7 +19,6 @@ import pandas as pd
 from sklearn.base import BaseEstimator, ClassifierMixin, clone
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -27,6 +29,12 @@ from tennis_predict.config import (
     TARGET_COLUMN,
 )
 from tennis_predict.data import date_slice, event_slice
+from tennis_predict.evaluate import (
+    evaluate_model,
+    extract_feature_importances,
+    markdown_report,
+    per_tournament_accuracy,
+)
 
 
 DEFAULT_XGBOOST_PARAMS: dict[str, float | int] = {
@@ -975,130 +983,6 @@ def split_frame(
             f"event={test_event}, year={test_year}"
         )
     return train, test
-
-
-def evaluate_model(
-    model: Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel,
-    x_train: pd.DataFrame,
-    y_train: pd.Series,
-    x_test: pd.DataFrame,
-    y_test: pd.Series,
-) -> dict[str, float]:
-    """Fit model on train data and evaluate on test data."""
-    model.fit(x_train, y_train)
-    probabilities = model.predict_proba(x_test)[:, 1].astype(float)
-    predictions = (probabilities >= 0.5).astype(int)
-    scores = {
-        "accuracy": float(accuracy_score(y_test, predictions)),
-        "roc_auc": float(roc_auc_score(y_test, probabilities))
-        if len(np.unique(y_test)) > 1
-        else float("nan"),
-        "brier_score": float(brier_score_loss(y_test, probabilities)),
-        "log_loss": float(log_loss(y_test, probabilities, labels=[0, 1])),
-    }
-    return scores
-
-
-def extract_feature_importances(
-    model: Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel,
-) -> pd.DataFrame | None:
-    """Extract feature importance from fitted XGBoost model."""
-    if isinstance(model, SegmentBlendModel):
-        return extract_feature_importances(model.primary_model_)
-    if isinstance(model, WeightedXGBoostEnsemble):
-        estimator = model.primary_estimator_
-        preprocessor = model.preprocessor_
-    else:
-        estimator = model.named_steps["model"]
-        preprocessor = model.named_steps["preprocessor"]
-    if not hasattr(estimator, "feature_importances_"):
-        return None
-    feature_names = preprocessor.get_feature_names_out()
-    importances = estimator.feature_importances_
-    return (
-        pd.DataFrame({"feature": feature_names, "importance": importances})
-        .sort_values("importance", ascending=False)
-        .reset_index(drop=True)
-    )
-
-
-def dataframe_to_markdown(frame: pd.DataFrame) -> str:
-    """Convert DataFrame to markdown table."""
-    headers = list(frame.columns)
-    header_row = "| " + " | ".join(headers) + " |"
-    separator_row = "| " + " | ".join(["---"] * len(headers)) + " |"
-    data_rows = [
-        "| " + " | ".join(str(value) for value in row) + " |"
-        for row in frame.itertuples(index=False, name=None)
-    ]
-    return "\n".join([header_row, separator_row, *data_rows])
-
-
-def markdown_report(
-    summary: dict[str, Any],
-    scores: dict[str, float],
-    feature_importances: pd.DataFrame | None,
-    per_tournament: pd.DataFrame | None = None,
-) -> str:
-    """Generate a markdown report for a training run."""
-    tour = summary["tour"].upper()
-    test_mode = summary.get("test_mode", "event")
-    lines = [
-        f"# {tour} XGBoost Report",
-        "",
-        f"- tour: `{summary['tour']}`",
-        f"- train rows: `{summary['train_rows']}`",
-        f"- test rows: `{summary['test_rows']}`",
-        f"- cutoff date: `{summary['cutoff_date']}`",
-        f"- test mode: `{test_mode}`",
-    ]
-    if test_mode == "event":
-        lines.append(f"- test event: `{summary['test_event']}` ({summary['test_year']})")
-    else:
-        lines.append(f"- test set: all matches after cutoff ({summary.get('test_tournaments', 'N/A')} tournaments)")
-    lines.extend([
-        "",
-        "## Metrics",
-        "",
-        f"| metric | value |",
-        f"| --- | --- |",
-    ])
-    for metric, value in scores.items():
-        lines.append(f"| {metric} | {value:.4f} |")
-
-    if per_tournament is not None and not per_tournament.empty:
-        lines.extend([
-            "",
-            "## Per-Tournament Breakdown",
-            "",
-            dataframe_to_markdown(per_tournament),
-        ])
-
-    if feature_importances is not None and not feature_importances.empty:
-        lines.extend([
-            "",
-            "## Top 20 Features",
-            "",
-            dataframe_to_markdown(feature_importances.head(20)),
-        ])
-    return "\n".join(lines)
-
-
-def per_tournament_accuracy(
-    predictions_frame: pd.DataFrame,
-) -> pd.DataFrame:
-    """Compute accuracy breakdown by tournament."""
-    if "tourney_name" not in predictions_frame.columns:
-        return pd.DataFrame()
-    grouped = predictions_frame.groupby("tourney_name").apply(
-        lambda g: pd.Series({
-            "matches": len(g),
-            "correct": int((g["label"] == g["predicted_label"]).sum()),
-            "accuracy": float((g["label"] == g["predicted_label"]).mean()),
-        }),
-        include_groups=False,
-    ).reset_index()
-    return grouped.sort_values("matches", ascending=False).reset_index(drop=True)
 
 
 def train_and_report(
