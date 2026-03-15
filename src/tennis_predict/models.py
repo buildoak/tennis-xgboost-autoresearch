@@ -97,7 +97,7 @@ ENSEMBLE_SPECS_BY_TOUR: dict[str, tuple[tuple[float, dict[str, float | int]], ..
 }
 
 
-ATP_RELIABILITY_BASES: tuple[str, ...] = (
+RELIABILITY_BASES: tuple[str, ...] = (
     "career_matches",
     "surface_matches",
     "season_matches",
@@ -151,28 +151,14 @@ class SegmentBlendSpec:
 
 
 SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
-    # A clay specialist plus targeted low-tier specialists lift the weakest
-    # early-season ATP slices without perturbing the stronger baseline elsewhere.
+    # Keep the low-tier ATP specialists that still add signal; the clay
+    # specialist no longer improves the global stack once reliability features
+    # are in place.
     "atp": (
-        SegmentBlendSpec(
-            column="surface",
-            value="Clay",
-            global_weight=0.7,
-            params={
-                "n_estimators": 1200,
-                "max_depth": 4,
-                "learning_rate": 0.025,
-                "subsample": 0.85,
-                "colsample_bytree": 0.8,
-                "reg_lambda": 2.0,
-                "min_child_weight": 5,
-                "gamma": 0.1,
-            },
-        ),
         SegmentBlendSpec(
             column="tourney_level",
             value="250",
-            global_weight=0.7,
+            global_weight=0.775,
             params={
                 "n_estimators": 1000,
                 "max_depth": 3,
@@ -200,14 +186,13 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
             },
         ),
     ),
-    # A narrower WTA blend generalizes better than the earlier four-specialist
-    # stack: keep the hard-court specialist, and only retain the tourney-level
-    # I specialist that still adds signal on the 2026 slice.
+    # WTA responds best to fatigue-aware hard-court signal with only a light
+    # additional blend on the tourney-level I subset.
     "wta": (
         SegmentBlendSpec(
             column="surface",
             value="Hard",
-            global_weight=0.25,
+            global_weight=0.0,
             params={
                 "n_estimators": 1200,
                 "max_depth": 3,
@@ -223,7 +208,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         SegmentBlendSpec(
             column="tourney_level",
             value="I",
-            global_weight=0.65,
+            global_weight=0.2,
             params={
                 "n_estimators": 900,
                 "max_depth": 3,
@@ -385,26 +370,78 @@ def build_xgboost_classifier(
     )
 
 
+def recover_player_values(
+    frame: pd.DataFrame,
+    base: str,
+) -> tuple[pd.Series | None, pd.Series | None]:
+    """Reconstruct player A/B values from diff/sum feature pairs."""
+    diff_col = f"{base}_diff"
+    sum_col = f"{base}_sum"
+    if diff_col not in frame.columns or sum_col not in frame.columns:
+        return None, None
+    diff = frame[diff_col]
+    total = frame[sum_col]
+    return (total + diff) / 2.0, (total - diff) / 2.0
+
+
+def add_reliability_features(
+    frame: pd.DataFrame,
+    bases: tuple[str, ...],
+) -> None:
+    """Add min/max/imbalance features from diff/sum reliability bases."""
+    for base in bases:
+        diff_col = f"{base}_diff"
+        sum_col = f"{base}_sum"
+        if diff_col not in frame.columns or sum_col not in frame.columns:
+            continue
+        abs_diff = frame[diff_col].abs()
+        sum_abs = frame[sum_col].abs()
+        prefix = f"reliability_{base}"
+        frame[f"{prefix}_min"] = (frame[sum_col] - abs_diff) / 2.0
+        frame[f"{prefix}_max"] = (frame[sum_col] + abs_diff) / 2.0
+        frame[f"{prefix}_imbalance"] = abs_diff / (sum_abs + 1.0)
+
+
+def add_wta_fatigue_features(frame: pd.DataFrame) -> None:
+    """Add workload and surface-transition composites for WTA."""
+    rest_a, rest_b = recover_player_values(frame, "days_since_last_match")
+    if rest_a is None or rest_b is None:
+        return
+
+    for window in (14, 30):
+        matches_a, matches_b = recover_player_values(frame, f"matches_last_{window}_days")
+        minutes_a, minutes_b = recover_player_values(frame, f"minutes_last_{window}_days")
+        if matches_a is None or matches_b is None or minutes_a is None or minutes_b is None:
+            continue
+        frame[f"match_density_{window}_diff"] = (
+            matches_a / (rest_a + 3.0) - matches_b / (rest_b + 3.0)
+        )
+        frame[f"minute_density_{window}_diff"] = (
+            minutes_a / (rest_a + 3.0) - minutes_b / (rest_b + 3.0)
+        )
+
+    surface_rest_a, surface_rest_b = recover_player_values(
+        frame, "days_since_last_surface_match"
+    )
+    if surface_rest_a is None or surface_rest_b is None:
+        return
+    frame["surface_switch_gap_diff"] = (
+        (surface_rest_a - rest_a) - (surface_rest_b - rest_b)
+    )
+
+
 def augment_derived_features(
     frame: pd.DataFrame,
     tour: str | None = None,
 ) -> pd.DataFrame:
     """Add lightweight derived features that proved tour-specific on validation."""
-    if (tour or "").lower() != "atp":
-        return frame.copy()
-
     augmented = frame.copy()
-    for base in ATP_RELIABILITY_BASES:
-        diff_col = f"{base}_diff"
-        sum_col = f"{base}_sum"
-        if diff_col not in augmented.columns or sum_col not in augmented.columns:
-            continue
-        abs_diff = augmented[diff_col].abs()
-        sum_abs = augmented[sum_col].abs()
-        prefix = f"reliability_{base}"
-        augmented[f"{prefix}_min"] = (augmented[sum_col] - abs_diff) / 2.0
-        augmented[f"{prefix}_max"] = (augmented[sum_col] + abs_diff) / 2.0
-        augmented[f"{prefix}_imbalance"] = abs_diff / (sum_abs + 1.0)
+    tour_key = (tour or "").lower()
+
+    if tour_key in {"atp", "wta"}:
+        add_reliability_features(augmented, RELIABILITY_BASES)
+    if tour_key == "wta":
+        add_wta_fatigue_features(augmented)
     return augmented
 
 
