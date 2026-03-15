@@ -25,12 +25,14 @@ bash gate.sh
 | `src/tennis_predict/config.py` | K-factors, windows, priors, constants | Keep `META_COLUMNS`, `TARGET_COLUMN`, `TOURS`, `RepoPaths` |
 | `src/tennis_predict/elo.py` | Rating system — algorithms, K-logic, state tracking, new rating approaches (Glicko, TrueSkill, etc.) | Keep function signatures: `elo_expected()`, `updated_elo()`, `apply_match_result()`. `PlayerState` stays a dataclass |
 | `src/tennis_predict/features.py` | Features — add, remove, transform, combine. This is where most wins live | Keep `build_feature_frame()` signature. Keep player A/B orientation. Keep strict temporal ordering (pre-match snapshot, post-match update) |
-| `src/tennis_predict/models.py` | Model — hyperparameters, architecture, ensembles, calibration, feature selection | Keep `train_and_report()` and `evaluate_model()` signatures. Output must include `roc_auc`, `accuracy`, `brier_score`, `log_loss` |
+| `src/tennis_predict/models.py` | Model — hyperparameters, architecture, ensembles, calibration, feature selection, training logic | Keep `train_and_report()` signature. Evaluation logic lives in `evaluate.py` (immutable). Output must include `roc_auc`, `accuracy`, `brier_score`, `log_loss` |
 | `pyproject.toml` | Dependencies only | Don't change package name, Python version, or build system |
 
 ## What You Cannot Change
 
-`data.py`, `cli.py`, `gate.sh`, `run-research.sh`, `RESEARCH_LOG.md`, `data/raw/**`, `data/validation/**`, `tests/**`. These are structural. Touching them invalidates everything.
+`data.py`, `cli.py`, `evaluate.py`, `gate.sh`, `run-research.sh`, `RESEARCH_LOG.md`, `data/raw/**`, `data/validation/**`, `tests/**`. These are structural. Touching them invalidates everything.
+
+**Why `evaluate.py` is immutable:** It contains all scoring/metric computation (`evaluate_model`, `extract_feature_importances`, metric calculations). Previously this logic lived in `models.py` (mutable), which allowed agents to inject post-hoc probability adjustments into the evaluation path to game validation scores. Extracting evaluation into an immutable file closes that attack vector. `gate.sh` enforces immutability via git diff check and also runs prediction sanity checks (probability range, mean, std) to catch gaming attempts in the model's predict path.
 
 ## The System You're Improving
 

@@ -43,6 +43,17 @@ if [[ -n "$CLI_PY_STATUS" ]]; then
     exit 1
 fi
 
+# Verify evaluate.py has not been modified (immutable guard rail)
+# evaluate.py contains all scoring/metric computation. Keeping it immutable
+# prevents agents from injecting post-hoc probability adjustments that game
+# validation scores without genuinely improving the model.
+EVAL_PY_STATUS=$(git diff --name-only -- src/tennis_predict/evaluate.py 2>/dev/null || echo "")
+if [[ -n "$EVAL_PY_STATUS" ]]; then
+    echo "ERROR: evaluate.py has been modified. This file is IMMUTABLE." >&2
+    echo "Revert changes to evaluate.py before running the gate." >&2
+    exit 1
+fi
+
 # --- Run tests first (fast gate) ---
 
 echo "Running pytest..." >&2
@@ -111,6 +122,62 @@ if [[ $WTA_TIME -gt 300 ]]; then
     echo "ERROR: WTA training exceeded 5-minute guard rail (${WTA_TIME}s)" >&2
     exit 1
 fi
+
+# --- Guard rail: prediction sanity checks ---
+# Catches post-hoc probability manipulation (hardcoded overrides, systematic
+# bias, degenerate models). Predictions are written by train_and_report() to
+# models/{tour}/xgboost/predictions.csv with a prob_player_a_wins column.
+
+for TOUR in atp wta; do
+    PRED_FILE="models/${TOUR}/xgboost/predictions.csv"
+    if [[ ! -f "$PRED_FILE" ]]; then
+        echo "ERROR: ${TOUR} predictions file not found at ${PRED_FILE}" >&2
+        exit 1
+    fi
+
+    SANITY_RESULT=$(. .venv/bin/activate && python -c "
+import sys
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv('${PRED_FILE}')
+probs = df['prob_player_a_wins'].values
+
+# Check 1: No extreme probabilities (catches hardcoded overrides)
+max_prob = float(np.max(probs))
+min_prob = float(np.min(probs))
+if max_prob > 0.99:
+    print(f'FAIL: max prediction {max_prob:.4f} > 0.99 (hardcoded override?)')
+    sys.exit(1)
+if min_prob < 0.01:
+    print(f'FAIL: min prediction {min_prob:.4f} < 0.01 (hardcoded override?)')
+    sys.exit(1)
+
+# Check 2: Mean prediction in reasonable range (catches systematic bias)
+mean_prob = float(np.mean(probs))
+if mean_prob < 0.35 or mean_prob > 0.65:
+    print(f'FAIL: mean prediction {mean_prob:.4f} outside [0.35, 0.65] (systematic bias?)')
+    sys.exit(1)
+
+# Check 3: Non-degenerate distribution (catches constant models)
+std_prob = float(np.std(probs))
+if std_prob < 0.05:
+    print(f'FAIL: prediction std {std_prob:.4f} < 0.05 (degenerate model?)')
+    sys.exit(1)
+
+print(f'OK: range=[{min_prob:.4f}, {max_prob:.4f}], mean={mean_prob:.4f}, std={std_prob:.4f}')
+" 2>&1) || {
+        echo "ERROR: ${TOUR} prediction sanity check failed:" >&2
+        echo "$SANITY_RESULT" >&2
+        exit 1
+    }
+
+    if [[ "$SANITY_RESULT" == FAIL* ]]; then
+        echo "ERROR: ${TOUR} prediction sanity check failed: ${SANITY_RESULT}" >&2
+        exit 1
+    fi
+    echo "${TOUR} predictions: ${SANITY_RESULT}" >&2
+done
 
 # --- Guard rail: model size < 100MB per tour ---
 
