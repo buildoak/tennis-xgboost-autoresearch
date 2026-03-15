@@ -150,6 +150,15 @@ class SegmentBlendSpec:
     params: dict[str, float | int]
 
 
+@dataclass(frozen=True)
+class TemporalBlendSpec:
+    """Blend the full-history model with a recent-era global model."""
+
+    recent_start: str
+    recent_weight: float
+    min_recent_rows: int
+
+
 SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
     # Keep the low-tier ATP specialists that still add signal; the clay
     # specialist no longer improves the global stack once reliability features
@@ -221,6 +230,17 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
                 "gamma": 0.0,
             },
         ),
+    ),
+}
+
+
+TEMPORAL_BLEND_SPECS_BY_TOUR: dict[str, TemporalBlendSpec] = {
+    # WTA benefits from a light recent-era correction because the style and
+    # field depth have shifted materially across the full 1985-2025 history.
+    "wta": TemporalBlendSpec(
+        recent_start="2016-01-01",
+        recent_weight=0.2,
+        min_recent_rows=15000,
     ),
 }
 
@@ -337,6 +357,71 @@ class SegmentBlendModel(BaseEstimator, ClassifierMixin):
     def primary_model_(self) -> Pipeline | WeightedXGBoostEnsemble:
         """Use the global model for diagnostics and feature importances."""
         return self.global_model_
+
+
+class TemporalBlendModel(BaseEstimator, ClassifierMixin):
+    """Blend the base full-history model with a recent-era global model."""
+
+    def __init__(
+        self,
+        tour: str,
+        recent_indices: pd.Index,
+        recent_weight: float,
+        min_recent_rows: int,
+        random_state: int = DEFAULT_RANDOM_STATE,
+    ) -> None:
+        self.tour = tour
+        self.recent_indices = tuple(int(index) for index in recent_indices)
+        self.recent_weight = recent_weight
+        self.min_recent_rows = min_recent_rows
+        self.random_state = random_state
+
+    def fit(self, x: pd.DataFrame, y: pd.Series) -> TemporalBlendModel:
+        """Fit the full-history model plus a recent-era correction model."""
+        self.full_model_ = build_base_model(
+            x,
+            tour=self.tour,
+            random_state=self.random_state,
+        )
+        self.full_model_.fit(x, y)
+
+        recent_mask = x.index.isin(self.recent_indices)
+        self.recent_model_: Pipeline | WeightedXGBoostEnsemble | None = None
+        if int(recent_mask.sum()) < self.min_recent_rows:
+            return self
+
+        recent_x = x.loc[recent_mask]
+        recent_y = y.loc[recent_mask]
+        self.recent_model_ = build_global_model(
+            recent_x,
+            tour=self.tour,
+            random_state=self.random_state + 17,
+        )
+        self.recent_model_.fit(recent_x, recent_y)
+        return self
+
+    def predict_proba(self, x: pd.DataFrame) -> np.ndarray:
+        """Blend the recent-era model into the full-history probabilities."""
+        probabilities = self.full_model_.predict_proba(x).astype(float, copy=True)
+        if self.recent_model_ is None:
+            return probabilities
+
+        recent_probabilities = self.recent_model_.predict_proba(x)[:, 1].astype(float)
+        probabilities[:, 1] = (
+            (1.0 - self.recent_weight) * probabilities[:, 1]
+            + self.recent_weight * recent_probabilities
+        )
+        probabilities[:, 0] = 1.0 - probabilities[:, 1]
+        return probabilities
+
+    def predict(self, x: pd.DataFrame) -> np.ndarray:
+        """Predict labels using a 0.5 threshold on blended probabilities."""
+        return (self.predict_proba(x)[:, 1] >= 0.5).astype(int)
+
+    @property
+    def primary_model_(self) -> Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel:
+        """Expose the full-history model for diagnostics and importances."""
+        return self.full_model_
 
 
 def build_xgboost_classifier(
@@ -561,12 +646,12 @@ def build_global_model(
     )
 
 
-def build_model(
+def build_base_model(
     frame: pd.DataFrame,
     tour: str | None = None,
     random_state: int = DEFAULT_RANDOM_STATE,
 ) -> Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel:
-    """Build the configured model stack for a tour."""
+    """Build the configured base model stack for a tour."""
     if tour is not None:
         segment_specs = SEGMENT_BLEND_SPECS_BY_TOUR.get(tour.lower(), ())
         if segment_specs:
@@ -576,6 +661,26 @@ def build_model(
                 random_state=random_state,
             )
     return build_global_model(frame, tour=tour, random_state=random_state)
+
+
+def build_model(
+    frame: pd.DataFrame,
+    tour: str | None = None,
+    random_state: int = DEFAULT_RANDOM_STATE,
+    recent_indices: pd.Index | None = None,
+) -> Pipeline | WeightedXGBoostEnsemble | SegmentBlendModel | TemporalBlendModel:
+    """Build the configured model stack for a tour."""
+    if tour is not None and recent_indices is not None:
+        temporal_spec = TEMPORAL_BLEND_SPECS_BY_TOUR.get(tour.lower())
+        if temporal_spec is not None:
+            return TemporalBlendModel(
+                tour=tour,
+                recent_indices=recent_indices,
+                recent_weight=temporal_spec.recent_weight,
+                min_recent_rows=temporal_spec.min_recent_rows,
+                random_state=random_state,
+            )
+    return build_base_model(frame, tour=tour, random_state=random_state)
 
 
 def split_frame(
@@ -655,7 +760,14 @@ def train_and_report(
 
     models_dir.mkdir(parents=True, exist_ok=True)
 
-    model = build_model(augmented_features, tour=tour)
+    recent_indices = None
+    if tour is not None:
+        temporal_spec = TEMPORAL_BLEND_SPECS_BY_TOUR.get(tour.lower())
+        if temporal_spec is not None:
+            recent_start = pd.Timestamp(temporal_spec.recent_start)
+            recent_indices = train.index[train["match_date"] >= recent_start]
+
+    model = build_model(x_train, tour=tour, recent_indices=recent_indices)
     scores = evaluate_model(model, x_train, y_train, x_test, y_test)
 
     # Save model
