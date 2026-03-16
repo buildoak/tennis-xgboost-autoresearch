@@ -19,9 +19,12 @@ CONSECUTIVE_FAILURES=0
 CIRCUIT_BREAKER=10
 
 # --- Agent dispatch configuration ---
-AGENT_MUX="${AGENT_MUX:-/Users/otonashi/.bun/bin/agent-mux}"
+# agent-mux is a CLI wrapper for dispatching AI coding agents (github.com/buildoak/agent-mux).
+# You can replace it with `codex` CLI, Claude Code, or any agent that accepts a prompt and
+# edits files in the working directory. See README for adaptation instructions.
+AGENT_MUX="${AGENT_MUX:-agent-mux}"
 ENGINE="codex"
-MODEL="gpt-5.4"
+MODEL="gpt-5.4"          # Replace with your preferred model
 EFFORT="xhigh"
 SANDBOX="workspace-write"
 

@@ -17,7 +17,7 @@ We caught it, extracted evaluation into an immutable file, added prediction sani
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/tennis-xgboost-autoresearch.git
+git clone https://github.com/buildoak/tennis-xgboost-autoresearch.git
 cd tennis-xgboost-autoresearch
 make install          # Create venv, install deps
 make train-atp        # Sync data, build features, train ATP model
