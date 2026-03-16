@@ -59,12 +59,19 @@ if [[ -n "$EVAL_PY_STATUS" ]]; then
     exit 1
 fi
 
-# Verify models.py has not been modified (FROZEN — hyperparameters exhausted)
-MODELS_PY_STATUS=$(git diff --name-only -- src/tennis_predict/models.py 2>/dev/null || echo "")
-if [[ -n "$MODELS_PY_STATUS" ]]; then
-    echo "ERROR: models.py has been modified. This file is FROZEN." >&2
-    echo "Hyperparameters are exhausted after 17+ iterations of tuning." >&2
-    echo "Focus changes on elo.py and features.py instead." >&2
+# Require at least one change in elo.py or features.py (where untapped value lives)
+# models.py changes are allowed ONLY when accompanied by elo.py or features.py changes
+ELO_CHANGED=$(git diff --name-only -- src/tennis_predict/elo.py 2>/dev/null || echo "")
+FEATURES_CHANGED=$(git diff --name-only -- src/tennis_predict/features.py 2>/dev/null || echo "")
+MODELS_CHANGED=$(git diff --name-only -- src/tennis_predict/models.py 2>/dev/null || echo "")
+if [[ -z "$ELO_CHANGED" && -z "$FEATURES_CHANGED" ]]; then
+    if [[ -n "$MODELS_CHANGED" ]]; then
+        echo "ERROR: models.py changed without elo.py or features.py changes." >&2
+        echo "Hyperparameters alone are exhausted. Add new signals first." >&2
+    else
+        echo "ERROR: No changes to elo.py or features.py detected." >&2
+        echo "Every iteration must introduce new signals via elo.py or features.py." >&2
+    fi
     exit 1
 fi
 
