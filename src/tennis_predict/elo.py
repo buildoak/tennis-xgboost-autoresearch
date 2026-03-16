@@ -113,6 +113,12 @@ class MatchStats:
     opponent_surface_elo: float
     serve_elo_score: float
     surface_serve_elo_score: float
+    sets_played: float
+    tiebreaks_played: float
+    tiebreaks_won: float
+    was_retirement: int
+    straight_set_win: int
+    game_margin: float
 
 
 @dataclass

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+import re
 from typing import Any
 
 import numpy as np
@@ -131,6 +132,28 @@ def std_attribute(records: list[MatchStats], attr: str) -> float:
     return float(np.std(values)) if len(values) >= 2 else np.nan
 
 
+def ratio_of_sums(
+    records: list[MatchStats],
+    numerator_attr: str,
+    denominator_attr: str,
+) -> float:
+    """Ratio of summed attributes across records, ignoring missing values."""
+    numerator = 0.0
+    denominator = 0.0
+    has_value = False
+    for item in records:
+        numerator_value = getattr(item, numerator_attr)
+        denominator_value = getattr(item, denominator_attr)
+        if pd.isna(numerator_value) or pd.isna(denominator_value):
+            continue
+        numerator += float(numerator_value)
+        denominator += float(denominator_value)
+        has_value = True
+    if not has_value or denominator <= 0:
+        return np.nan
+    return float(numerator / denominator)
+
+
 ROUND_STEPS_FROM_FINAL: dict[str, float] = {
     "F": 0.0,
     "BR": 0.0,
@@ -194,6 +217,137 @@ SERVICE_POINT_WIN_RATE_PRIOR = 0.60
 SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 200.0
 SURFACE_SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 100.0
 SERVICE_POINT_ELO_SCORE_SPREAD = 0.30
+SCORE_TOKEN_RE = re.compile(
+    r"^(?P<winner_games>\d+)-(?P<loser_games>\d+)(?:\(\d+\)|\[\d+(?:-\d+)?\])?$"
+)
+SCORE_RETIREMENT_MARKERS = (
+    "RET",
+    "W/O",
+    "WALKOVER",
+    "DEF",
+    "DEFAULT",
+    "ABD",
+    "ABANDONED",
+    "UNF",
+    "UNFINISHED",
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ParsedScore:
+    """Winner-oriented match score summary parsed from the raw score string."""
+
+    sets_played: float
+    tiebreaks_played: float
+    winner_tiebreaks_won: float
+    loser_tiebreaks_won: float
+    was_retirement: bool
+    winner_straight_set_win: int
+    loser_straight_set_win: int
+    winner_game_margin: float
+    loser_game_margin: float
+
+
+def empty_parsed_score() -> ParsedScore:
+    """Return an empty parsed score payload for missing score strings."""
+    return ParsedScore(
+        sets_played=np.nan,
+        tiebreaks_played=0.0,
+        winner_tiebreaks_won=0.0,
+        loser_tiebreaks_won=0.0,
+        was_retirement=False,
+        winner_straight_set_win=0,
+        loser_straight_set_win=0,
+        winner_game_margin=np.nan,
+        loser_game_margin=np.nan,
+    )
+
+
+def parse_score(score: Any) -> ParsedScore:
+    """Parse a winner-oriented tennis score string into match-level features."""
+    if score is None or pd.isna(score):
+        return empty_parsed_score()
+
+    normalized_score = str(score).strip().upper()
+    if not normalized_score:
+        return empty_parsed_score()
+
+    was_retirement = any(marker in normalized_score for marker in SCORE_RETIREMENT_MARKERS)
+    winner_sets = 0
+    loser_sets = 0
+    winner_games_total = 0
+    loser_games_total = 0
+    tiebreaks_played = 0
+    winner_tiebreaks_won = 0
+    loser_tiebreaks_won = 0
+
+    for raw_token in normalized_score.replace(",", " ").split():
+        token = raw_token.strip().rstrip(".")
+        if not token:
+            continue
+        match = SCORE_TOKEN_RE.fullmatch(token)
+        if match is None:
+            continue
+        winner_games = int(match.group("winner_games"))
+        loser_games = int(match.group("loser_games"))
+        winner_games_total += winner_games
+        loser_games_total += loser_games
+        if winner_games > loser_games:
+            winner_sets += 1
+        elif loser_games > winner_games:
+            loser_sets += 1
+        if "(" in token:
+            tiebreaks_played += 1
+            if winner_games > loser_games:
+                winner_tiebreaks_won += 1
+            elif loser_games > winner_games:
+                loser_tiebreaks_won += 1
+
+    sets_played = float(winner_sets + loser_sets) if (winner_sets + loser_sets) > 0 else np.nan
+    winner_game_margin = (
+        float(winner_games_total - loser_games_total)
+        if (winner_sets + loser_sets) > 0
+        else np.nan
+    )
+    loser_game_margin = -winner_game_margin if pd.notna(winner_game_margin) else np.nan
+    winner_straight_set_win = int(
+        not was_retirement and winner_sets > 0 and loser_sets == 0
+    )
+
+    return ParsedScore(
+        sets_played=sets_played,
+        tiebreaks_played=float(tiebreaks_played),
+        winner_tiebreaks_won=float(winner_tiebreaks_won),
+        loser_tiebreaks_won=float(loser_tiebreaks_won),
+        was_retirement=was_retirement,
+        winner_straight_set_win=winner_straight_set_win,
+        loser_straight_set_win=0,
+        winner_game_margin=winner_game_margin,
+        loser_game_margin=loser_game_margin,
+    )
+
+
+def score_features_for_role(parsed_score: ParsedScore, role: str) -> dict[str, float | int]:
+    """Convert a parsed winner-oriented score into player-oriented features."""
+    if role == "winner":
+        return {
+            "sets_played": parsed_score.sets_played,
+            "tiebreaks_played": parsed_score.tiebreaks_played,
+            "tiebreaks_won": parsed_score.winner_tiebreaks_won,
+            "was_retirement": int(parsed_score.was_retirement),
+            "straight_set_win": parsed_score.winner_straight_set_win,
+            "game_margin": parsed_score.winner_game_margin,
+        }
+    if role == "loser":
+        return {
+            "sets_played": parsed_score.sets_played,
+            "tiebreaks_played": parsed_score.tiebreaks_played,
+            "tiebreaks_won": parsed_score.loser_tiebreaks_won,
+            "was_retirement": int(parsed_score.was_retirement),
+            "straight_set_win": parsed_score.loser_straight_set_win,
+            "game_margin": parsed_score.loser_game_margin,
+        }
+    raise ValueError(f"Unknown role: {role}")
 
 
 def service_point_win_rate_baseline(
@@ -325,6 +479,7 @@ def stats_from_row(
     opponent_surface_elo: float,
     serve_elo_score: float,
     surface_serve_elo_score: float,
+    score_features: dict[str, float | int],
 ) -> MatchStats:
     """Extract per-player match statistics from a raw match row."""
     if role not in {"winner", "loser"}:
@@ -403,6 +558,12 @@ def stats_from_row(
         opponent_surface_elo=opponent_surface_elo,
         serve_elo_score=serve_elo_score,
         surface_serve_elo_score=surface_serve_elo_score,
+        sets_played=float(score_features["sets_played"]),
+        tiebreaks_played=float(score_features["tiebreaks_played"]),
+        tiebreaks_won=float(score_features["tiebreaks_won"]),
+        was_retirement=int(score_features["was_retirement"]),
+        straight_set_win=int(score_features["straight_set_win"]),
+        game_margin=float(score_features["game_margin"]),
     )
 
 
@@ -428,6 +589,7 @@ def history_snapshot(state: PlayerState) -> dict[str, float]:
     snapshot: dict[str, float] = {}
     for window in ROLLING_WINDOWS:
         sample = state.recent_history(window)
+        score_sample = [record for record in sample if not record.was_retirement]
         if not sample:
             for metric in (
                 "win_rate", "ace_rate", "df_rate", "first_in_rate",
@@ -439,6 +601,8 @@ def history_snapshot(state: PlayerState) -> dict[str, float]:
                 "quality_weighted_win_rate", "quality_weighted_point_win_rate",
                 "quality_weighted_performance_vs_expectation",
                 "point_win_rate_std", "performance_vs_expectation_std",
+                "avg_sets_played", "tiebreak_win_rate",
+                "game_margin_avg", "straight_set_win_pct",
             ):
                 snapshot[f"{metric}_last_{window}"] = np.nan
             continue
@@ -489,6 +653,18 @@ def history_snapshot(state: PlayerState) -> dict[str, float]:
         snapshot[f"performance_vs_expectation_std_last_{window}"] = std_attribute(
             sample, "performance_vs_expectation"
         )
+        snapshot[f"avg_sets_played_last_{window}"] = mean_attribute(
+            score_sample, "sets_played"
+        )
+        snapshot[f"tiebreak_win_rate_last_{window}"] = ratio_of_sums(
+            score_sample, "tiebreaks_won", "tiebreaks_played"
+        )
+        snapshot[f"game_margin_avg_last_{window}"] = mean_attribute(
+            score_sample, "game_margin"
+        )
+        snapshot[f"straight_set_win_pct_last_{window}"] = mean_attribute(
+            score_sample, "straight_set_win"
+        )
     return snapshot
 
 
@@ -499,11 +675,14 @@ def surface_form_snapshot(state: PlayerState, surface: str) -> dict[str, float]:
 
     for window in SURFACE_FORM_WINDOWS:
         sample = surface_history[-window:]
+        score_sample = [record for record in sample if not record.was_retirement]
         if not sample:
             for metric in (
                 "surface_win_rate", "surface_service_points_won_rate",
                 "surface_return_points_won_rate", "surface_point_win_rate",
                 "surface_performance_vs_expectation", "surface_minutes_avg",
+                "surface_avg_sets_played", "surface_tiebreak_win_rate",
+                "surface_game_margin_avg", "surface_straight_set_win_pct",
             ):
                 snapshot[f"{metric}_last_{window}"] = np.nan
             continue
@@ -522,6 +701,18 @@ def surface_form_snapshot(state: PlayerState, surface: str) -> dict[str, float]:
             sample, "performance_vs_expectation"
         )
         snapshot[f"surface_minutes_avg_last_{window}"] = mean_attribute(sample, "minutes")
+        snapshot[f"surface_avg_sets_played_last_{window}"] = mean_attribute(
+            score_sample, "sets_played"
+        )
+        snapshot[f"surface_tiebreak_win_rate_last_{window}"] = ratio_of_sums(
+            score_sample, "tiebreaks_won", "tiebreaks_played"
+        )
+        snapshot[f"surface_game_margin_avg_last_{window}"] = mean_attribute(
+            score_sample, "game_margin"
+        )
+        snapshot[f"surface_straight_set_win_pct_last_{window}"] = mean_attribute(
+            score_sample, "straight_set_win"
+        )
     return snapshot
 
 
@@ -959,6 +1150,7 @@ def build_feature_frame(
         loser_service_point_win_rate = service_points_won_rate_from_row(
             series, "loser"
         )
+        parsed_score = parse_score(series.get("score"))
 
         # Compute ELO deltas for history stats
         winner_pre = winner_state.elo
@@ -988,6 +1180,7 @@ def build_feature_frame(
             surface_serve_elo_score=service_point_elo_score(
                 winner_service_point_win_rate, surface_service_baseline
             ),
+            score_features=score_features_for_role(parsed_score, "winner"),
         )
         loser_stats = stats_from_row(
             series, "loser",
@@ -1003,6 +1196,7 @@ def build_feature_frame(
             surface_serve_elo_score=service_point_elo_score(
                 loser_service_point_win_rate, surface_service_baseline
             ),
+            score_features=score_features_for_role(parsed_score, "loser"),
         )
 
         apply_match_result(
