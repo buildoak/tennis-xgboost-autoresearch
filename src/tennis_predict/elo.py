@@ -73,6 +73,19 @@ def surface_base_k_factor(surface: str) -> float:
     return SURFACE_K_FACTORS.get(surface, DEFAULT_ELO_K)
 
 
+def shrunk_rating(
+    overall_rating: float,
+    surface_rating: float,
+    observation_count: int,
+    prior_observations: float,
+) -> float:
+    """Blend a sparse specialist rating back toward the player's global level."""
+    if prior_observations <= 0:
+        return surface_rating
+    blend = min(observation_count / prior_observations, 1.0)
+    return overall_rating + (surface_rating - overall_rating) * blend
+
+
 @dataclass(slots=True)
 class MatchStats:
     """Per-match statistics stored in player history for rolling window features."""
@@ -131,9 +144,13 @@ def shrunk_surface_elo(state: PlayerState, surface: str) -> float:
     When surface_count == 0, returns overall ELO.
     """
     surface_count = state.surface_matches.get(surface, 0)
-    blend = min(surface_count / SURFACE_PRIOR_MATCHES, 1.0)
     surface_rating = state.current_surface_elo(surface)
-    return state.elo + (surface_rating - state.elo) * blend
+    return shrunk_rating(
+        state.elo,
+        surface_rating,
+        surface_count,
+        SURFACE_PRIOR_MATCHES,
+    )
 
 
 def apply_match_result(

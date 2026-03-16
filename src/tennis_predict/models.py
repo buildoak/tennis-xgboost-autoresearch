@@ -238,8 +238,8 @@ TEMPORAL_BLEND_SPECS_BY_TOUR: dict[str, TemporalBlendSpec] = {
     # WTA benefits from a light recent-era correction because the style and
     # field depth have shifted materially across the full 1985-2025 history.
     "wta": TemporalBlendSpec(
-        recent_start="2016-01-01",
-        recent_weight=0.2,
+        recent_start="2017-01-01",
+        recent_weight=0.25,
         min_recent_rows=15000,
     ),
 }
