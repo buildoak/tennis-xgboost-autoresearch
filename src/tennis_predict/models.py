@@ -195,13 +195,14 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
             },
         ),
     ),
-    # WTA responds best to fatigue-aware hard-court signal with only a light
-    # additional blend on the tourney-level I subset.
+    # WTA responds best to a mostly hard-court specialist with a small amount
+    # of global context retained, plus only a light blend on the tourney-level
+    # I subset.
     "wta": (
         SegmentBlendSpec(
             column="surface",
             value="Hard",
-            global_weight=0.0,
+            global_weight=0.1,
             params={
                 "n_estimators": 900,
                 "max_depth": 4,
@@ -217,7 +218,7 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
         SegmentBlendSpec(
             column="tourney_level",
             value="I",
-            global_weight=0.2,
+            global_weight=0.1,
             params={
                 "n_estimators": 900,
                 "max_depth": 3,
@@ -239,7 +240,7 @@ TEMPORAL_BLEND_SPECS_BY_TOUR: dict[str, TemporalBlendSpec] = {
     # field depth have shifted materially across the full 1985-2025 history.
     "wta": TemporalBlendSpec(
         recent_start="2017-01-01",
-        recent_weight=0.25,
+        recent_weight=0.35,
         min_recent_rows=15000,
     ),
 }
