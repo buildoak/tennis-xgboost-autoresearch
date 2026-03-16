@@ -7,3 +7,4 @@ __pycache__/
 workbench/branch-*
 .ruff_cache/
 *.log
+scripts/generate_publication_plots.py

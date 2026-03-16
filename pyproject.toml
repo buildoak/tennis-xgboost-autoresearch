@@ -9,7 +9,7 @@ description = "ATP/WTA match prediction with ELO features and XGBoost, designed 
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
-  { name = "Nikita + R. Jenkins" }
+  { name = "Nikita Okoneshnikov" }
 ]
 dependencies = [
   "joblib>=1.4.2",
