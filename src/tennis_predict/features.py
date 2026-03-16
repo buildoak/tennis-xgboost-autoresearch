@@ -30,6 +30,8 @@ from tennis_predict.elo import (
     elo_expected,
     surface_base_k_factor,
     shrunk_surface_elo,
+    shrunk_surface_return_elo,
+    shrunk_surface_serve_elo,
     updated_elo,
 )
 
@@ -102,6 +104,33 @@ def mean_attribute(records: list[MatchStats], attr: str) -> float:
     return float(np.mean(values)) if values else np.nan
 
 
+def weighted_mean_attribute(
+    records: list[MatchStats],
+    attr: str,
+    weight_attr: str,
+) -> float:
+    """Weighted mean of a MatchStats attribute, ignoring missing values."""
+    values: list[float] = []
+    weights: list[float] = []
+    for item in records:
+        value = getattr(item, attr)
+        raw_weight = getattr(item, weight_attr)
+        if pd.isna(value) or pd.isna(raw_weight):
+            continue
+        weight = float(raw_weight) / 1500.0
+        if weight <= 0:
+            continue
+        values.append(float(value))
+        weights.append(weight)
+    return float(np.average(values, weights=weights)) if weights else np.nan
+
+
+def std_attribute(records: list[MatchStats], attr: str) -> float:
+    """Standard deviation of a MatchStats attribute, ignoring NaN."""
+    values = [getattr(item, attr) for item in records if not pd.isna(getattr(item, attr))]
+    return float(np.std(values)) if len(values) >= 2 else np.nan
+
+
 ROUND_STEPS_FROM_FINAL: dict[str, float] = {
     "F": 0.0,
     "BR": 0.0,
@@ -159,6 +188,51 @@ def tournament_snapshot(
             tournament_last_dates.get(key), match_date
         ),
     }
+
+
+SERVICE_POINT_WIN_RATE_PRIOR = 0.60
+SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 200.0
+SURFACE_SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 100.0
+SERVICE_POINT_ELO_SCORE_SPREAD = 0.30
+
+
+def service_point_win_rate_baseline(
+    observed_sum: float,
+    observed_count: int,
+) -> float:
+    """Historical overall service-point win baseline with a weak prior."""
+    numerator = (
+        SERVICE_POINT_WIN_RATE_PRIOR * SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS
+        + observed_sum
+    )
+    denominator = SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS + observed_count
+    return float(numerator / denominator)
+
+
+def surface_service_point_win_rate_baseline(
+    surface: str,
+    overall_baseline: float,
+    surface_sums: dict[str, float],
+    surface_counts: dict[str, int],
+) -> float:
+    """Surface-specific service-point baseline, shrunk toward the overall rate."""
+    numerator = (
+        overall_baseline * SURFACE_SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS
+        + surface_sums[surface]
+    )
+    denominator = (
+        SURFACE_SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS
+        + surface_counts[surface]
+    )
+    return float(numerator / denominator)
+
+
+def service_point_elo_score(rate: float, baseline: float) -> float:
+    """Map service-point win rate onto a centered 0-1 ELO score."""
+    if pd.isna(rate):
+        return np.nan
+    centered_score = 0.5 + ((float(rate) - baseline) / SERVICE_POINT_ELO_SCORE_SPREAD)
+    return float(np.clip(centered_score, 0.0, 1.0))
 
 
 # ---------------------------------------------------------------------------
@@ -249,6 +323,8 @@ def stats_from_row(
     expected_win_prob: float,
     opponent_elo: float,
     opponent_surface_elo: float,
+    serve_elo_score: float,
+    surface_serve_elo_score: float,
 ) -> MatchStats:
     """Extract per-player match statistics from a raw match row."""
     if role not in {"winner", "loser"}:
@@ -325,7 +401,22 @@ def stats_from_row(
         performance_vs_expectation=won - expected_win_prob,
         opponent_elo=opponent_elo,
         opponent_surface_elo=opponent_surface_elo,
+        serve_elo_score=serve_elo_score,
+        surface_serve_elo_score=surface_serve_elo_score,
     )
+
+
+def service_points_won_rate_from_row(row: pd.Series, role: str) -> float:
+    """Compute service-point win rate for a winner/loser row role."""
+    if role not in {"winner", "loser"}:
+        raise ValueError(f"Unknown role: {role}")
+    prefix = "w" if role == "winner" else "l"
+    service_points = row[f"{prefix}_svpt"]
+    first_won = row[f"{prefix}_1stWon"]
+    second_won = row[f"{prefix}_2ndWon"]
+    if pd.isna(service_points) or pd.isna(first_won) or pd.isna(second_won):
+        return np.nan
+    return safe_ratio(first_won + second_won, service_points)
 
 
 # ---------------------------------------------------------------------------
@@ -345,6 +436,9 @@ def history_snapshot(state: PlayerState) -> dict[str, float]:
                 "break_conversion_rate", "minutes_avg", "elo_delta_avg",
                 "surface_elo_delta_avg", "performance_vs_expectation",
                 "opponent_elo_avg", "opponent_surface_elo_avg",
+                "quality_weighted_win_rate", "quality_weighted_point_win_rate",
+                "quality_weighted_performance_vs_expectation",
+                "point_win_rate_std", "performance_vs_expectation_std",
             ):
                 snapshot[f"{metric}_last_{window}"] = np.nan
             continue
@@ -377,6 +471,23 @@ def history_snapshot(state: PlayerState) -> dict[str, float]:
         snapshot[f"opponent_elo_avg_last_{window}"] = mean_attribute(sample, "opponent_elo")
         snapshot[f"opponent_surface_elo_avg_last_{window}"] = mean_attribute(
             sample, "opponent_surface_elo"
+        )
+        snapshot[f"quality_weighted_win_rate_last_{window}"] = weighted_mean_attribute(
+            sample, "won", "opponent_elo"
+        )
+        snapshot[f"quality_weighted_point_win_rate_last_{window}"] = (
+            weighted_mean_attribute(sample, "point_win_rate", "opponent_elo")
+        )
+        snapshot[f"quality_weighted_performance_vs_expectation_last_{window}"] = (
+            weighted_mean_attribute(
+                sample, "performance_vs_expectation", "opponent_elo"
+            )
+        )
+        snapshot[f"point_win_rate_std_last_{window}"] = std_attribute(
+            sample, "point_win_rate"
+        )
+        snapshot[f"performance_vs_expectation_std_last_{window}"] = std_attribute(
+            sample, "performance_vs_expectation"
         )
     return snapshot
 
@@ -555,11 +666,25 @@ def player_snapshot(
     surface_wins = state.surface_wins.get(surface, 0)
     surface_elo_value = state.current_surface_elo(surface)
     surface_elo_shrunk = shrunk_surface_elo(state, surface)
+    surface_serve_elo_value = state.current_surface_serve_elo(surface)
+    surface_return_elo_value = state.current_surface_return_elo(surface)
+    surface_serve_elo_shrunk = shrunk_surface_serve_elo(state, surface)
+    surface_return_elo_shrunk = shrunk_surface_return_elo(state, surface)
     snapshot = {
         "elo": state.elo,
         "surface_elo": surface_elo_value,
         "surface_elo_shrunk": surface_elo_shrunk,
         "surface_elo_gap": surface_elo_value - state.elo,
+        "serve_elo": state.serve_elo,
+        "return_elo": state.return_elo,
+        "serve_return_gap": state.serve_elo - state.return_elo,
+        "surface_serve_elo": surface_serve_elo_value,
+        "surface_return_elo": surface_return_elo_value,
+        "surface_serve_elo_shrunk": surface_serve_elo_shrunk,
+        "surface_return_elo_shrunk": surface_return_elo_shrunk,
+        "surface_serve_return_gap": (
+            surface_serve_elo_shrunk - surface_return_elo_shrunk
+        ),
         "career_matches": float(state.total_matches),
         "career_win_rate": safe_ratio(state.total_wins, state.total_matches),
         "surface_matches": float(surface_matches),
@@ -654,6 +779,10 @@ def build_feature_frame(
     tournament_matches: dict[tuple[int, str], int] = defaultdict(int)
     tournament_wins: dict[tuple[int, str], int] = defaultdict(int)
     tournament_last_dates: dict[tuple[int, str], pd.Timestamp] = {}
+    service_point_win_rate_sum = 0.0
+    service_point_win_rate_count = 0
+    surface_service_point_win_rate_sums: dict[str, float] = defaultdict(float)
+    surface_service_point_win_rate_counts: dict[str, int] = defaultdict(int)
     rows: list[dict[str, Any]] = []
     latest_match_date = pd.Timestamp(matches["match_date"].max())
 
@@ -814,6 +943,22 @@ def build_feature_frame(
         match_k_factor = effective_k_factor(
             base_k_factor, match_date, latest_match_date
         )
+        overall_service_baseline = service_point_win_rate_baseline(
+            service_point_win_rate_sum,
+            service_point_win_rate_count,
+        )
+        surface_service_baseline = surface_service_point_win_rate_baseline(
+            surface,
+            overall_service_baseline,
+            surface_service_point_win_rate_sums,
+            surface_service_point_win_rate_counts,
+        )
+        winner_service_point_win_rate = service_points_won_rate_from_row(
+            series, "winner"
+        )
+        loser_service_point_win_rate = service_points_won_rate_from_row(
+            series, "loser"
+        )
 
         # Compute ELO deltas for history stats
         winner_pre = winner_state.elo
@@ -837,6 +982,12 @@ def build_feature_frame(
             expected_win_prob=winner_expected,
             opponent_elo=loser_pre,
             opponent_surface_elo=loser_surface_pre,
+            serve_elo_score=service_point_elo_score(
+                winner_service_point_win_rate, overall_service_baseline
+            ),
+            surface_serve_elo_score=service_point_elo_score(
+                winner_service_point_win_rate, surface_service_baseline
+            ),
         )
         loser_stats = stats_from_row(
             series, "loser",
@@ -846,12 +997,30 @@ def build_feature_frame(
             expected_win_prob=loser_expected,
             opponent_elo=winner_pre,
             opponent_surface_elo=winner_surface_pre,
+            serve_elo_score=service_point_elo_score(
+                loser_service_point_win_rate, overall_service_baseline
+            ),
+            surface_serve_elo_score=service_point_elo_score(
+                loser_service_point_win_rate, surface_service_baseline
+            ),
         )
 
         apply_match_result(
             winner_state, loser_state, surface, match_date,
             winner_stats, loser_stats, match_k_factor,
         )
+        for service_point_win_rate in (
+            winner_service_point_win_rate,
+            loser_service_point_win_rate,
+        ):
+            if pd.isna(service_point_win_rate):
+                continue
+            service_point_win_rate_sum += float(service_point_win_rate)
+            service_point_win_rate_count += 1
+            surface_service_point_win_rate_sums[surface] += float(
+                service_point_win_rate
+            )
+            surface_service_point_win_rate_counts[surface] += 1
         winner_tourney_key = (winner_id, tourney_name)
         loser_tourney_key = (loser_id, tourney_name)
         tournament_matches[winner_tourney_key] += 1

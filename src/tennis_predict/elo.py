@@ -111,6 +111,8 @@ class MatchStats:
     performance_vs_expectation: float
     opponent_elo: float
     opponent_surface_elo: float
+    serve_elo_score: float
+    surface_serve_elo_score: float
 
 
 @dataclass
@@ -119,10 +121,22 @@ class PlayerState:
 
     elo: float = ELO_START
     surface_elo: dict[str, float] = field(default_factory=dict)
+    serve_elo: float = ELO_START
+    return_elo: float = ELO_START
+    surface_serve_elo: dict[str, float] = field(default_factory=dict)
+    surface_return_elo: dict[str, float] = field(default_factory=dict)
     total_matches: int = 0
     total_wins: int = 0
+    serve_matches: int = 0
+    return_matches: int = 0
     surface_matches: dict[str, int] = field(default_factory=lambda: defaultdict(int))
     surface_wins: dict[str, int] = field(default_factory=lambda: defaultdict(int))
+    surface_serve_matches: dict[str, int] = field(
+        default_factory=lambda: defaultdict(int)
+    )
+    surface_return_matches: dict[str, int] = field(
+        default_factory=lambda: defaultdict(int)
+    )
     last_match_date: pd.Timestamp | None = None
     last_surface_date: dict[str, pd.Timestamp] = field(default_factory=dict)
     history: list[MatchStats] = field(default_factory=list)
@@ -130,6 +144,14 @@ class PlayerState:
     def current_surface_elo(self, surface: str) -> float:
         """Get surface ELO, defaulting to ELO_START if no surface matches yet."""
         return self.surface_elo.get(surface, ELO_START)
+
+    def current_surface_serve_elo(self, surface: str) -> float:
+        """Get surface serve ELO, defaulting to ELO_START if absent."""
+        return self.surface_serve_elo.get(surface, ELO_START)
+
+    def current_surface_return_elo(self, surface: str) -> float:
+        """Get surface return ELO, defaulting to ELO_START if absent."""
+        return self.surface_return_elo.get(surface, ELO_START)
 
     def recent_history(self, n: int) -> list[MatchStats]:
         """Get last n matches from history."""
@@ -151,6 +173,43 @@ def shrunk_surface_elo(state: PlayerState, surface: str) -> float:
         surface_count,
         SURFACE_PRIOR_MATCHES,
     )
+
+
+def shrunk_surface_serve_elo(state: PlayerState, surface: str) -> float:
+    """Surface serve ELO blended back toward overall serve ELO."""
+    surface_count = state.surface_serve_matches.get(surface, 0)
+    surface_rating = state.current_surface_serve_elo(surface)
+    return shrunk_rating(
+        state.serve_elo,
+        surface_rating,
+        surface_count,
+        SURFACE_PRIOR_MATCHES,
+    )
+
+
+def shrunk_surface_return_elo(state: PlayerState, surface: str) -> float:
+    """Surface return ELO blended back toward overall return ELO."""
+    surface_count = state.surface_return_matches.get(surface, 0)
+    surface_rating = state.current_surface_return_elo(surface)
+    return shrunk_rating(
+        state.return_elo,
+        surface_rating,
+        surface_count,
+        SURFACE_PRIOR_MATCHES,
+    )
+
+
+def updated_observed_elo(
+    rating_a: float,
+    rating_b: float,
+    observed_score_a: float,
+    k_factor: float,
+) -> tuple[float, float]:
+    """Update a paired rating track when the observed score is continuous."""
+    if pd.isna(observed_score_a):
+        return rating_a, rating_b
+    bounded_score = float(np.clip(observed_score_a, 0.0, 1.0))
+    return updated_elo(rating_a, rating_b, bounded_score, k_factor)
 
 
 def apply_match_result(
@@ -176,12 +235,44 @@ def apply_match_result(
         1.0,
         k_factor,
     )
+    winner_serve_post, loser_return_post = updated_observed_elo(
+        winner_state.serve_elo,
+        loser_state.return_elo,
+        winner_stats.serve_elo_score,
+        k_factor,
+    )
+    loser_serve_post, winner_return_post = updated_observed_elo(
+        loser_state.serve_elo,
+        winner_state.return_elo,
+        loser_stats.serve_elo_score,
+        k_factor,
+    )
+    winner_surface_serve_post, loser_surface_return_post = updated_observed_elo(
+        winner_state.current_surface_serve_elo(surface),
+        loser_state.current_surface_return_elo(surface),
+        winner_stats.surface_serve_elo_score,
+        k_factor,
+    )
+    loser_surface_serve_post, winner_surface_return_post = updated_observed_elo(
+        loser_state.current_surface_serve_elo(surface),
+        winner_state.current_surface_return_elo(surface),
+        loser_stats.surface_serve_elo_score,
+        k_factor,
+    )
 
     # Update ELO
     winner_state.elo = winner_post
     loser_state.elo = loser_post
     winner_state.surface_elo[surface] = winner_surface_post
     loser_state.surface_elo[surface] = loser_surface_post
+    winner_state.serve_elo = winner_serve_post
+    loser_state.serve_elo = loser_serve_post
+    winner_state.return_elo = winner_return_post
+    loser_state.return_elo = loser_return_post
+    winner_state.surface_serve_elo[surface] = winner_surface_serve_post
+    loser_state.surface_serve_elo[surface] = loser_surface_serve_post
+    winner_state.surface_return_elo[surface] = winner_surface_return_post
+    loser_state.surface_return_elo[surface] = loser_surface_return_post
 
     # Update match counts
     winner_state.total_matches += 1
@@ -191,6 +282,18 @@ def apply_match_result(
     winner_state.surface_matches[surface] += 1
     winner_state.surface_wins[surface] += 1
     loser_state.surface_matches[surface] += 1
+    if not pd.isna(winner_stats.serve_elo_score):
+        winner_state.serve_matches += 1
+        loser_state.return_matches += 1
+    if not pd.isna(loser_stats.serve_elo_score):
+        loser_state.serve_matches += 1
+        winner_state.return_matches += 1
+    if not pd.isna(winner_stats.surface_serve_elo_score):
+        winner_state.surface_serve_matches[surface] += 1
+        loser_state.surface_return_matches[surface] += 1
+    if not pd.isna(loser_stats.surface_serve_elo_score):
+        loser_state.surface_serve_matches[surface] += 1
+        winner_state.surface_return_matches[surface] += 1
 
     # Update dates
     winner_state.last_match_date = match_date
