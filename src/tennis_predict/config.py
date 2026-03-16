@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -60,6 +61,129 @@ META_COLUMNS = (
     "label",
 )
 TARGET_COLUMN = "label"
+
+# --- Tournament → host-country IOC code mapping ---
+# Regular ATP/WTA tournaments, alphabetically sorted.
+# Davis Cup ties are handled by tourney_country() below — the first IOC code
+# in the tie name (e.g. "Davis Cup QLS R1: FRA vs BRA" → "FRA") is the home team.
+TOURNEY_COUNTRY: dict[str, str] = {
+    "'s-Hertogenbosch": "NED",
+    "ATP Finals": "ITA",               # Turin since 2021
+    "Abu Dhabi": "UAE",
+    "Acapulco": "MEX",
+    "Adelaide": "AUS",
+    "Almaty": "KAZ",
+    "Athens": "GRE",
+    "Auckland": "NZL",
+    "Austin": "USA",
+    "Australian Open": "AUS",
+    "Bad Homburg": "GER",
+    "Barcelona": "ESP",
+    "Basel": "SUI",
+    "Bastad": "SWE",
+    "Beijing": "CHN",
+    "Berlin": "GER",
+    "Bogota": "COL",
+    "Brisbane": "AUS",
+    "Brussels": "BEL",
+    "Bucharest": "ROU",
+    "Buenos Aires": "ARG",
+    "Canada Masters": "CAN",            # alternates Montreal/Toronto
+    "Charleston": "USA",
+    "Chengdu": "CHN",
+    "Chennai": "IND",
+    "Cincinnati": "USA",
+    "Cincinnati Masters": "USA",
+    "Cleveland": "USA",
+    "Dallas": "USA",
+    "Delray Beach": "USA",
+    "Doha": "QAT",
+    "Dubai": "UAE",
+    "Eastbourne": "GBR",
+    "Geneva": "SUI",
+    "Gstaad": "SUI",
+    "Guadalajara": "MEX",
+    "Guangzhou": "CHN",
+    "Halle": "GER",
+    "Hamburg": "GER",
+    "Hangzhou": "CHN",
+    "Hobart": "AUS",
+    "Hong Kong": "HKG",
+    "Houston": "USA",
+    "Iasi": "ROU",
+    "Indian Wells": "USA",
+    "Indian Wells Masters": "USA",
+    "Jiujiang": "CHN",
+    "Kitzbuhel": "AUT",
+    "Laver Cup": "USA",                 # rotates; 2025 San Francisco
+    "Linz": "AUT",
+    "Los Cabos": "MEX",
+    "Madrid": "ESP",
+    "Madrid Masters": "ESP",
+    "Mallorca": "ESP",
+    "Marrakech": "MAR",
+    "Marseille": "FRA",
+    "Merida": "MEX",
+    "Metz": "FRA",
+    "Miami": "USA",
+    "Miami Masters": "USA",
+    "Monte Carlo Masters": "MON",
+    "Monterrey": "MEX",
+    "Montpellier": "FRA",
+    "Munich": "GER",
+    "Next Gen ATP Finals": "KSA",       # Jeddah since 2023
+    "Ningbo": "CHN",
+    "Nottingham": "GBR",
+    "Pan Pacific Open": "JPN",
+    "Paris Masters": "FRA",
+    "Prague": "CZE",
+    "Queen's Club": "GBR",
+    "Rabat": "MAR",
+    "Rio de Janeiro": "BRA",
+    "Riyadh Finals": "KSA",
+    "Roland Garros": "FRA",
+    "Rome": "ITA",
+    "Rome Masters": "ITA",
+    "Rotterdam": "NED",
+    "Rouen": "FRA",
+    "Santiago": "CHI",
+    "Sao Paulo": "BRA",
+    "Seoul": "KOR",
+    "Shanghai": "CHN",
+    "Singapore": "SGP",
+    "Stockholm": "SWE",
+    "Strasbourg": "FRA",
+    "Stuttgart": "GER",
+    "Tokyo": "JPN",
+    "Toronto": "CAN",
+    "US Open": "USA",
+    "Umag": "CRO",
+    "United Cup": "AUS",               # Sydney since 2023
+    "Us Open": "USA",                   # alternate casing in some data files
+    "Vienna": "AUT",
+    "Washington": "USA",
+    "Wimbledon": "GBR",
+    "Winston-Salem": "USA",
+    "Wuhan": "CHN",
+}
+
+# Regex for Davis Cup tie names: "Davis Cup ... : XXX vs YYY"
+_DC_HOME_RE = re.compile(r"Davis Cup .+: (\w{2,3}) vs ")
+
+
+def tourney_country(tourney_name: str) -> str | None:
+    """Return 3-letter IOC code for a tournament, or None if unknown.
+
+    Handles both static TOURNEY_COUNTRY entries and dynamic Davis Cup ties
+    where the home team IOC code is embedded in the name.
+    """
+    if tourney_name in TOURNEY_COUNTRY:
+        return TOURNEY_COUNTRY[tourney_name]
+    m = _DC_HOME_RE.match(tourney_name)
+    if m:
+        return m.group(1)
+    return None
+
 
 # --- Tour definitions ---
 TOURS = ("atp", "wta")
