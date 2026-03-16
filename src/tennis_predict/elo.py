@@ -133,6 +133,10 @@ class PlayerState:
     surface_return_elo: dict[str, float] = field(default_factory=dict)
     total_matches: int = 0
     total_wins: int = 0
+    best_of_3_matches: int = 0
+    best_of_3_wins: int = 0
+    best_of_5_matches: int = 0
+    best_of_5_wins: int = 0
     serve_matches: int = 0
     return_matches: int = 0
     surface_matches: dict[str, int] = field(default_factory=lambda: defaultdict(int))

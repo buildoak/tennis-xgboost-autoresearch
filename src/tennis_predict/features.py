@@ -154,6 +154,22 @@ def ratio_of_sums(
     return float(numerator / denominator)
 
 
+def shrunk_binary_rate(
+    successes: int,
+    observations: int,
+    fallback_rate: float,
+    prior_observations: float,
+) -> float:
+    """Shrink sparse binary rates back toward a more stable fallback rate."""
+    if pd.isna(fallback_rate):
+        fallback_rate = 0.5
+    if observations <= 0:
+        return float(fallback_rate)
+    numerator = float(fallback_rate) * prior_observations + float(successes)
+    denominator = prior_observations + float(observations)
+    return float(numerator / denominator)
+
+
 ROUND_STEPS_FROM_FINAL: dict[str, float] = {
     "F": 0.0,
     "BR": 0.0,
@@ -217,6 +233,7 @@ SERVICE_POINT_WIN_RATE_PRIOR = 0.60
 SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 200.0
 SURFACE_SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 100.0
 SERVICE_POINT_ELO_SCORE_SPREAD = 0.30
+FORMAT_WIN_RATE_PRIOR_MATCHES = 12.0
 SCORE_TOKEN_RE = re.compile(
     r"^(?P<winner_games>\d+)-(?P<loser_games>\d+)(?:\(\d+\)|\[\d+(?:-\d+)?\])?$"
 )
@@ -844,6 +861,45 @@ def hand_matchup_snapshot(
     }
 
 
+def format_snapshot(state: PlayerState, best_of: float) -> dict[str, float]:
+    """Summarize prior player performance by match format."""
+    career_win_rate = safe_ratio(state.total_wins, state.total_matches)
+    bo5_win_rate = shrunk_binary_rate(
+        state.best_of_5_wins,
+        state.best_of_5_matches,
+        career_win_rate,
+        FORMAT_WIN_RATE_PRIOR_MATCHES,
+    )
+    bo3_win_rate = shrunk_binary_rate(
+        state.best_of_3_wins,
+        state.best_of_3_matches,
+        career_win_rate,
+        FORMAT_WIN_RATE_PRIOR_MATCHES,
+    )
+    if pd.isna(best_of):
+        format_matches = np.nan
+        format_win_rate = np.nan
+        format_win_rate_gap = np.nan
+    elif best_of >= 5.0:
+        format_matches = float(state.best_of_5_matches)
+        format_win_rate = bo5_win_rate
+        format_win_rate_gap = bo5_win_rate - bo3_win_rate
+    else:
+        format_matches = float(state.best_of_3_matches)
+        format_win_rate = bo3_win_rate
+        format_win_rate_gap = bo3_win_rate - bo5_win_rate
+    return {
+        "best_of_5_matches": float(state.best_of_5_matches),
+        "best_of_5_win_rate": bo5_win_rate,
+        "best_of_3_matches": float(state.best_of_3_matches),
+        "best_of_3_win_rate": bo3_win_rate,
+        "best_of_5_win_rate_gap": bo5_win_rate - bo3_win_rate,
+        "format_matches": format_matches,
+        "format_win_rate": format_win_rate,
+        "format_win_rate_gap": format_win_rate_gap,
+    }
+
+
 def player_snapshot(
     state: PlayerState,
     player_id: int,
@@ -851,6 +907,7 @@ def player_snapshot(
     match_date: pd.Timestamp,
     rankings: RankingsIndex,
     opponent_hand: str | None,
+    best_of: float,
 ) -> dict[str, float]:
     """Build complete feature snapshot for a player before a match."""
     surface_matches = state.surface_matches.get(surface, 0)
@@ -891,6 +948,7 @@ def player_snapshot(
     snapshot.update(season_snapshot(state, surface, match_date))
     snapshot.update(streak_snapshot(state, surface))
     snapshot.update(hand_matchup_snapshot(state, surface, opponent_hand))
+    snapshot.update(format_snapshot(state, best_of))
     snapshot.update(rankings.snapshot(player_id, match_date))
     return snapshot
 
@@ -987,6 +1045,7 @@ def build_feature_frame(
 
         winner_state = states[winner_id]
         loser_state = states[loser_id]
+        best_of = numeric_or_nan(series.get("best_of"))
 
         # Deterministic orientation: player A/B assignment
         player_a_role, player_b_role = oriented_players(series)
@@ -1018,6 +1077,7 @@ def build_feature_frame(
             match_date,
             rankings_index,
             player_b_hand,
+            best_of,
         )
         player_b_snapshot = player_snapshot(
             player_b_state,
@@ -1026,6 +1086,7 @@ def build_feature_frame(
             match_date,
             rankings_index,
             player_a_hand,
+            best_of,
         )
         player_a_tourney_snapshot = tournament_snapshot(
             player_a_id,
@@ -1050,7 +1111,6 @@ def build_feature_frame(
         surface_h2h_a = surface_head_to_head[(player_a_id, player_b_id, surface)]
         surface_h2h_b = surface_head_to_head[(player_b_id, player_a_id, surface)]
         draw_size = numeric_or_nan(series.get("draw_size"))
-        best_of = numeric_or_nan(series.get("best_of"))
         round_name = str(series["round"])
 
         # Build row
@@ -1203,6 +1263,15 @@ def build_feature_frame(
             winner_state, loser_state, surface, match_date,
             winner_stats, loser_stats, match_k_factor,
         )
+        if pd.notna(best_of):
+            if best_of >= 5.0:
+                winner_state.best_of_5_matches += 1
+                winner_state.best_of_5_wins += 1
+                loser_state.best_of_5_matches += 1
+            else:
+                winner_state.best_of_3_matches += 1
+                winner_state.best_of_3_wins += 1
+                loser_state.best_of_3_matches += 1
         for service_point_win_rate in (
             winner_service_point_win_rate,
             loser_service_point_win_rate,
