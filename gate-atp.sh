@@ -28,6 +28,11 @@ if [[ ! -d ".venv" ]]; then
     exit 1
 fi
 
+# --- Log what the agent changed (diagnostic, survives rollback) ---
+echo "--- Agent diff ---" >&2
+git diff --stat 2>/dev/null >&2 || true
+echo "--- End diff ---" >&2
+
 # Verify data.py has not been modified (immutable guard rail)
 DATA_PY_STATUS=$(git diff --name-only -- src/tennis_predict/data.py 2>/dev/null || echo "")
 if [[ -n "$DATA_PY_STATUS" ]]; then
