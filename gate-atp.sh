@@ -59,6 +59,15 @@ if [[ -n "$EVAL_PY_STATUS" ]]; then
     exit 1
 fi
 
+# Verify models.py has not been modified (FROZEN — hyperparameters exhausted)
+MODELS_PY_STATUS=$(git diff --name-only -- src/tennis_predict/models.py 2>/dev/null || echo "")
+if [[ -n "$MODELS_PY_STATUS" ]]; then
+    echo "ERROR: models.py has been modified. This file is FROZEN." >&2
+    echo "Hyperparameters are exhausted after 17+ iterations of tuning." >&2
+    echo "Focus changes on elo.py and features.py instead." >&2
+    exit 1
+fi
+
 # --- Run tests first (fast gate) ---
 
 echo "Running pytest..." >&2
