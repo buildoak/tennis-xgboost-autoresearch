@@ -86,19 +86,8 @@ Implementation sketch:
 
 Why: nationality correlates with playing style (ESP → clay baseline, USA/AUS → serve-heavy), travel/timezone effects, and crowd dynamics. The data is already there — just wire it through.
 
-### Directive 5: Home-Court Advantage (features.py + config.py) -- HIGH PRIORITY
-
-Tournament country is NOT in the CSVs but can be derived. Build a static lookup dict mapping `tourney_name → country_ioc` in `config.py`. ~200 modern ATP tournaments — names are unambiguous (e.g., "Roland Garros" → "FRA", "Wimbledon" → "GBR", "Australian Open" → "AUS", "Indian Wells" → "USA", "Rome" → "ITA").
-
-Implementation sketch:
-- Create `TOURNEY_COUNTRY: dict[str, str]` in `config.py` mapping tournament names to IOC codes
-- Cover all tournament names that appear in the last 10 years of data (run `df['tourney_name'].unique()`)
-- Feature: `is_home_court = (player_ioc == tourney_country)` boolean
-- Feature: rolling `home_court_win_rate` and `away_win_rate` per player
-- Feature: `home_court_diff` (player A home advantage minus player B)
-- Use `.get(tourney_name, None)` — unknown tournaments get NaN, which XGBoost handles natively
-
-Why: home-court advantage is one of the strongest effects in sports prediction. ATP players from the host country get crowd support, familiar conditions, no jet lag. This signal exists nowhere in the current model.
+### Directive 5: Home-Court Advantage -- DEFERRED
+Being built and verified externally. Will be wired in once stable. Do not attempt.
 
 ### Directive 6: Retirement/Injury Proxy Features (features.py)
 
