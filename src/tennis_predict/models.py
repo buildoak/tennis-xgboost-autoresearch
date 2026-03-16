@@ -236,6 +236,13 @@ SEGMENT_BLEND_SPECS_BY_TOUR: dict[str, tuple[SegmentBlendSpec, ...]] = {
 
 
 TEMPORAL_BLEND_SPECS_BY_TOUR: dict[str, TemporalBlendSpec] = {
+    # ATP gets a small lift from a recent-era correction once the tour's
+    # faster post-2019 landscape is separated from the full 1985-2025 history.
+    "atp": TemporalBlendSpec(
+        recent_start="2019-01-01",
+        recent_weight=0.2,
+        min_recent_rows=15000,
+    ),
     # WTA benefits from a light recent-era correction because the style and
     # field depth have shifted materially across the full 1985-2025 history.
     "wta": TemporalBlendSpec(
