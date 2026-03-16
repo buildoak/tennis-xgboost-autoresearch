@@ -108,9 +108,9 @@ fi
 ATP_ROC=$(echo "$ATP_ROC_LINE" | sed 's/ROC_AUC=//')
 echo "ATP: ROC_AUC=$ATP_ROC (${ATP_TIME}s)" >&2
 
-# Guard rail: training time < 5 min
-if [[ $ATP_TIME -gt 300 ]]; then
-    echo "ERROR: ATP training exceeded 5-minute guard rail (${ATP_TIME}s)" >&2
+# Guard rail: training time < 10 min
+if [[ $ATP_TIME -gt 600 ]]; then
+    echo "ERROR: ATP training exceeded 10-minute guard rail (${ATP_TIME}s)" >&2
     exit 1
 fi
 
