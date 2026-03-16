@@ -92,6 +92,14 @@ def normalize_hand(hand: Any) -> str | None:
     return None
 
 
+def normalize_ioc(ioc: Any) -> str | None:
+    """Normalize IOC country codes, returning None when absent."""
+    if ioc is None or pd.isna(ioc):
+        return None
+    normalized = str(ioc).strip().upper()
+    return normalized or None
+
+
 def days_since(previous_date: pd.Timestamp | None, current_date: pd.Timestamp) -> float:
     """Days between two dates, NaN if previous_date is None."""
     if previous_date is None:
@@ -170,6 +178,14 @@ def shrunk_binary_rate(
     return float(numerator / denominator)
 
 
+def matchup_fallback_rate(*rates: float) -> float:
+    """Return the first non-missing fallback rate, defaulting to 0.5."""
+    for rate in rates:
+        if pd.notna(rate):
+            return float(rate)
+    return 0.5
+
+
 ROUND_STEPS_FROM_FINAL: dict[str, float] = {
     "F": 0.0,
     "BR": 0.0,
@@ -234,6 +250,8 @@ SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 200.0
 SURFACE_SERVICE_POINT_WIN_RATE_PRIOR_OBSERVATIONS = 100.0
 SERVICE_POINT_ELO_SCORE_SPREAD = 0.30
 FORMAT_WIN_RATE_PRIOR_MATCHES = 12.0
+IOC_BUCKET_COUNT = 10
+IOC_MATCHUP_PRIOR_MATCHES = 8.0
 SCORE_TOKEN_RE = re.compile(
     r"^(?P<winner_games>\d+)-(?P<loser_games>\d+)(?:\(\d+\)|\[\d+(?:-\d+)?\])?$"
 )
@@ -248,6 +266,26 @@ SCORE_RETIREMENT_MARKERS = (
     "UNF",
     "UNFINISHED",
 )
+
+
+def tracked_ioc_buckets(matches: pd.DataFrame) -> tuple[str, ...]:
+    """Return the most common IOC codes in the provided match frame."""
+    if "winner_ioc" not in matches.columns or "loser_ioc" not in matches.columns:
+        return ()
+    all_iocs = pd.concat(
+        [matches["winner_ioc"], matches["loser_ioc"]],
+        ignore_index=True,
+    )
+    normalized = all_iocs.map(normalize_ioc)
+    counts = normalized.dropna().value_counts()
+    return tuple(counts.head(IOC_BUCKET_COUNT).index.tolist())
+
+
+def ioc_bucket(ioc: str | None, tracked_buckets: tuple[str, ...]) -> str | None:
+    """Collapse IOC codes into tracked buckets plus OTHER."""
+    if ioc is None:
+        return None
+    return ioc if ioc in tracked_buckets else "OTHER"
 
 
 @dataclass(frozen=True, slots=True)
@@ -900,6 +938,76 @@ def format_snapshot(state: PlayerState, best_of: float) -> dict[str, float]:
     }
 
 
+def ioc_matchup_snapshot(
+    player_id: int,
+    state: PlayerState,
+    surface: str,
+    opponent_ioc_bucket: str | None,
+    same_nationality_matches: dict[int, int],
+    same_nationality_wins: dict[int, int],
+    ioc_bucket_matches: dict[tuple[int, str], int],
+    ioc_bucket_wins: dict[tuple[int, str], int],
+    surface_ioc_bucket_matches: dict[tuple[int, str, str], int],
+    surface_ioc_bucket_wins: dict[tuple[int, str, str], int],
+) -> dict[str, float]:
+    """Summarize prior performance against the opponent's nationality bucket."""
+    career_win_rate = safe_ratio(state.total_wins, state.total_matches)
+    surface_matches = state.surface_matches.get(surface, 0)
+    surface_win_rate = safe_ratio(state.surface_wins.get(surface, 0), surface_matches)
+    same_matches = same_nationality_matches[player_id]
+    same_rate = shrunk_binary_rate(
+        same_nationality_wins[player_id],
+        same_matches,
+        career_win_rate,
+        IOC_MATCHUP_PRIOR_MATCHES,
+    )
+    snapshot = {
+        "same_nationality_matches": float(same_matches),
+        "same_nationality_win_rate": same_rate,
+        "same_nationality_win_rate_gap": same_rate - career_win_rate,
+    }
+    if opponent_ioc_bucket is None:
+        snapshot.update(
+            {
+                "vs_opp_ioc_matches": np.nan,
+                "vs_opp_ioc_win_rate": np.nan,
+                "vs_opp_ioc_win_rate_gap": np.nan,
+                "surface_vs_opp_ioc_matches": np.nan,
+                "surface_vs_opp_ioc_win_rate": np.nan,
+                "surface_vs_opp_ioc_win_rate_gap": np.nan,
+            }
+        )
+        return snapshot
+
+    matchup_matches = ioc_bucket_matches[(player_id, opponent_ioc_bucket)]
+    matchup_rate = shrunk_binary_rate(
+        ioc_bucket_wins[(player_id, opponent_ioc_bucket)],
+        matchup_matches,
+        career_win_rate,
+        IOC_MATCHUP_PRIOR_MATCHES,
+    )
+    surface_matchup_matches = surface_ioc_bucket_matches[
+        (player_id, surface, opponent_ioc_bucket)
+    ]
+    surface_matchup_rate = shrunk_binary_rate(
+        surface_ioc_bucket_wins[(player_id, surface, opponent_ioc_bucket)],
+        surface_matchup_matches,
+        matchup_fallback_rate(matchup_rate, surface_win_rate, career_win_rate),
+        IOC_MATCHUP_PRIOR_MATCHES,
+    )
+    snapshot.update(
+        {
+            "vs_opp_ioc_matches": float(matchup_matches),
+            "vs_opp_ioc_win_rate": matchup_rate,
+            "vs_opp_ioc_win_rate_gap": matchup_rate - career_win_rate,
+            "surface_vs_opp_ioc_matches": float(surface_matchup_matches),
+            "surface_vs_opp_ioc_win_rate": surface_matchup_rate,
+            "surface_vs_opp_ioc_win_rate_gap": surface_matchup_rate - surface_win_rate,
+        }
+    )
+    return snapshot
+
+
 def player_snapshot(
     state: PlayerState,
     player_id: int,
@@ -908,6 +1016,13 @@ def player_snapshot(
     rankings: RankingsIndex,
     opponent_hand: str | None,
     best_of: float,
+    opponent_ioc_bucket: str | None,
+    same_nationality_matches: dict[int, int],
+    same_nationality_wins: dict[int, int],
+    ioc_bucket_matches: dict[tuple[int, str], int],
+    ioc_bucket_wins: dict[tuple[int, str], int],
+    surface_ioc_bucket_matches: dict[tuple[int, str, str], int],
+    surface_ioc_bucket_wins: dict[tuple[int, str, str], int],
 ) -> dict[str, float]:
     """Build complete feature snapshot for a player before a match."""
     surface_matches = state.surface_matches.get(surface, 0)
@@ -949,6 +1064,20 @@ def player_snapshot(
     snapshot.update(streak_snapshot(state, surface))
     snapshot.update(hand_matchup_snapshot(state, surface, opponent_hand))
     snapshot.update(format_snapshot(state, best_of))
+    snapshot.update(
+        ioc_matchup_snapshot(
+            player_id,
+            state,
+            surface,
+            opponent_ioc_bucket,
+            same_nationality_matches,
+            same_nationality_wins,
+            ioc_bucket_matches,
+            ioc_bucket_wins,
+            surface_ioc_bucket_matches,
+            surface_ioc_bucket_wins,
+        )
+    )
     snapshot.update(rankings.snapshot(player_id, match_date))
     return snapshot
 
@@ -1025,6 +1154,13 @@ def build_feature_frame(
     rankings_index = RankingsIndex.from_frame(rankings)
     head_to_head: dict[tuple[int, int], int] = defaultdict(int)
     surface_head_to_head: dict[tuple[int, int, str], int] = defaultdict(int)
+    ioc_buckets = tracked_ioc_buckets(matches)
+    same_nationality_matches: dict[int, int] = defaultdict(int)
+    same_nationality_wins: dict[int, int] = defaultdict(int)
+    ioc_bucket_matches: dict[tuple[int, str], int] = defaultdict(int)
+    ioc_bucket_wins: dict[tuple[int, str], int] = defaultdict(int)
+    surface_ioc_bucket_matches: dict[tuple[int, str, str], int] = defaultdict(int)
+    surface_ioc_bucket_wins: dict[tuple[int, str, str], int] = defaultdict(int)
     tournament_matches: dict[tuple[int, str], int] = defaultdict(int)
     tournament_wins: dict[tuple[int, str], int] = defaultdict(int)
     tournament_last_dates: dict[tuple[int, str], pd.Timestamp] = {}
@@ -1065,6 +1201,15 @@ def build_feature_frame(
         player_b_entry = normalize_entry(
             optional_role_field(series, player_b_role, "entry")
         )
+        player_a_ioc = normalize_ioc(optional_role_field(series, player_a_role, "ioc"))
+        player_b_ioc = normalize_ioc(optional_role_field(series, player_b_role, "ioc"))
+        player_a_opp_ioc_bucket = ioc_bucket(player_b_ioc, ioc_buckets)
+        player_b_opp_ioc_bucket = ioc_bucket(player_a_ioc, ioc_buckets)
+        same_nationality = (
+            player_a_ioc is not None
+            and player_b_ioc is not None
+            and player_a_ioc == player_b_ioc
+        )
         label = 1 if player_a_role == "winner" else 0
 
         # Snapshot PRE-MATCH state (strict: no leakage)
@@ -1078,6 +1223,13 @@ def build_feature_frame(
             rankings_index,
             player_b_hand,
             best_of,
+            player_a_opp_ioc_bucket,
+            same_nationality_matches,
+            same_nationality_wins,
+            ioc_bucket_matches,
+            ioc_bucket_wins,
+            surface_ioc_bucket_matches,
+            surface_ioc_bucket_wins,
         )
         player_b_snapshot = player_snapshot(
             player_b_state,
@@ -1087,6 +1239,13 @@ def build_feature_frame(
             rankings_index,
             player_a_hand,
             best_of,
+            player_b_opp_ioc_bucket,
+            same_nationality_matches,
+            same_nationality_wins,
+            ioc_bucket_matches,
+            ioc_bucket_wins,
+            surface_ioc_bucket_matches,
+            surface_ioc_bucket_wins,
         )
         player_a_tourney_snapshot = tournament_snapshot(
             player_a_id,
@@ -1156,6 +1315,7 @@ def build_feature_frame(
             "hand_left_diff": float(player_a_hand == "L") - float(player_b_hand == "L"),
             "hand_left_sum": float(player_a_hand == "L") + float(player_b_hand == "L"),
             "hand_unknown_sum": float(player_a_hand is None) + float(player_b_hand is None),
+            "same_nationality": float(same_nationality),
             "hand_same_known": float(
                 player_a_hand is not None
                 and player_b_hand is not None
@@ -1263,6 +1423,22 @@ def build_feature_frame(
             winner_state, loser_state, surface, match_date,
             winner_stats, loser_stats, match_k_factor,
         )
+        winner_ioc = normalize_ioc(series.get("winner_ioc"))
+        loser_ioc = normalize_ioc(series.get("loser_ioc"))
+        winner_opp_ioc_bucket = ioc_bucket(loser_ioc, ioc_buckets)
+        loser_opp_ioc_bucket = ioc_bucket(winner_ioc, ioc_buckets)
+        if same_nationality:
+            same_nationality_matches[winner_id] += 1
+            same_nationality_matches[loser_id] += 1
+            same_nationality_wins[winner_id] += 1
+        if winner_opp_ioc_bucket is not None:
+            ioc_bucket_matches[(winner_id, winner_opp_ioc_bucket)] += 1
+            ioc_bucket_wins[(winner_id, winner_opp_ioc_bucket)] += 1
+            surface_ioc_bucket_matches[(winner_id, surface, winner_opp_ioc_bucket)] += 1
+            surface_ioc_bucket_wins[(winner_id, surface, winner_opp_ioc_bucket)] += 1
+        if loser_opp_ioc_bucket is not None:
+            ioc_bucket_matches[(loser_id, loser_opp_ioc_bucket)] += 1
+            surface_ioc_bucket_matches[(loser_id, surface, loser_opp_ioc_bucket)] += 1
         if pd.notna(best_of):
             if best_of >= 5.0:
                 winner_state.best_of_5_matches += 1
