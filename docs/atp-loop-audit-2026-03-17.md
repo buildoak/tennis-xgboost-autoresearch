@@ -1,4 +1,4 @@
-# Tennis XGBoost Autoresearch -- Full Audit (2026-03-16)
+# Tennis XGBoost Autoresearch -- Full Audit (2026-03-17)
 
 ## Current State
 
@@ -202,11 +202,15 @@ ATP frozen at 0.7594 for 19 consecutive iterations. All improvement was WTA-side
 
 ## Unrealized Directives
 
-### Directive 5: Home-Court Advantage -- NEVER IMPLEMENTED
+### Directive 5: Home-Court Advantage -- PARTIALLY TESTED, 2-FEATURE ISOLATION UNTRIED
 
-`program-atp.md` explicitly calls this "HIGH PRIORITY" with a complete implementation sketch. The `tourney_country()` function is already built in `config.py` with 98 static entries and 100% coverage. An earlier uncommitted research iteration showed `is_home_court_diff` ranking 19th by importance. The infrastructure is 100% ready -- only a few lines of wiring in `features.py` are needed.
+`program-atp.md` explicitly calls this "HIGH PRIORITY" with a complete implementation sketch. The `tourney_country()` function is already built in `config.py` with 98 static entries + Davis Cup regex and 100% coverage. An earlier uncommitted research iteration implemented home-court features and showed `is_home_court_diff` ranking 19th by importance (0.004349).
 
-**Why it hasn't landed:** The research loop agent (Codex/gpt-5.4) repeatedly failed to implement feature changes, defaulting to models.py edits instead. Of 14 non-committed iterations in Phase 3, 8 were gate failures for "no changes to elo.py or features.py detected."
+**Critical finding:** That uncommitted run bundled 8+ derived rolling features alongside the core signal (home_court_win_rate, away_win_rate, home_region_win_rate, context_court_win_rate, home_away_win_rate_gap, and their _sum/_diff variants). These rolling derivatives were mostly noise -- their individual importances were low and they diluted the model. The overall iteration did not beat the gate.
+
+**The untested experiment:** A clean 2-feature version (`is_home_court_diff` + `is_home_court_sum` only, no rolling derivatives) has never been tested in isolation. Given that `is_home_court_diff` alone ranked 19th in the polluted feature set, the isolated version is the highest-priority next experiment. Expected gain: +0.001 to +0.002.
+
+**Why it hasn't landed cleanly:** The research loop agent (Codex/gpt-5.4) repeatedly failed to implement isolated feature changes, defaulting to models.py edits or adding too many features at once. Of 14 non-committed iterations in Phase 3, 8 were gate failures for "no changes to elo.py or features.py detected."
 
 ### Directive 6: Retirement/Injury Proxy Features -- NEVER IMPLEMENTED
 
@@ -223,14 +227,15 @@ ATP frozen at 0.7594 for 19 consecutive iterations. All improvement was WTA-side
 
 ## Unexploited Signal
 
-### 1. Home-Court Advantage (zero engineering effort, high expected value)
+### 1. Home-Court 2-Feature Isolation (zero engineering effort, highest expected value)
 
-Infrastructure exists. The `tourney_country()` function maps 98 tournaments + Davis Cup ties to IOC codes. Player IOC is in `winner_ioc`/`loser_ioc`. The only missing piece is:
-- `is_home_court = (player_ioc == tourney_country(tourney_name))` per player
-- `home_court_diff` (A home minus B home)
-- Rolling: `home_court_win_rate`, `away_court_win_rate`, `home_away_gap`
+Infrastructure exists. The `tourney_country()` function maps 98 tournaments + Davis Cup ties to IOC codes. Player IOC is in `winner_ioc`/`loser_ioc`. The directive is to add ONLY:
+- `is_home_court_diff` (player A home minus player B home, values: -1, 0, +1)
+- `is_home_court_sum` (whether either player is home)
 
-An earlier uncommitted run showed `is_home_court_diff` at rank 19 (importance 0.004349), suggesting this is a real signal. Expected AUC gain: +0.001 to +0.003.
+Do NOT add rolling derivatives (home_court_win_rate, away_win_rate, home_region_win_rate). An earlier uncommitted run bundled 8+ rolling features with the core signal and failed to beat the gate. The rolling features were noise that diluted the core `is_home_court_diff` signal (which ranked 19th at importance 0.004349 even in the polluted feature set).
+
+Expected AUC gain: +0.001 to +0.002.
 
 ### 2. Retirement/Injury Proxy Features (moderate effort, moderate expected value)
 
@@ -303,15 +308,15 @@ The model performs near-random at United Cup (team event with unusual dynamics) 
 
 Ranked by expected impact, with evidence.
 
-### 1. Implement Home-Court Features (Priority: CRITICAL)
+### 1. Home-Court 2-Feature Isolation (Priority: CRITICAL)
 
-**What:** Import `tourney_country` from config.py, compute `is_home_court` per player, add diff/sum features + rolling home/away win rates.
+**What:** Import `tourney_country` from config.py, compute `is_home_court` per player, add ONLY `is_home_court_diff` and `is_home_court_sum`. No rolling derivatives.
 
-**Why it should work:** The infrastructure is 100% ready. An uncommitted research run showed `is_home_court_diff` at rank 19 (importance 0.004349). Home advantage is one of the strongest effects in sports prediction. The data is already loaded (player IOC + tournament name). This is 15-30 lines of code.
+**Why it should work:** The infrastructure is 100% ready. An uncommitted research run showed `is_home_court_diff` at rank 19 (importance 0.004349) even when polluted by 8 noise features. The clean 2-feature version has never been tested. Home advantage is one of the strongest effects in sports prediction. This is 10-15 lines of code.
 
-**Evidence:** Rank 19 importance in prior uncommitted run; `tourney_country()` has 100% tournament coverage; home advantage is well-established in sports analytics literature.
+**Evidence:** Rank 19 importance in prior uncommitted run; `tourney_country()` has 100% tournament coverage; the 8-feature bundle failed the gate, but the core signal ranked high.
 
-**Expected gain:** +0.001 to +0.003 AUC
+**Expected gain:** +0.001 to +0.002 AUC
 
 ### 2. Implement Retirement/Injury Proxy Features (Priority: HIGH)
 
