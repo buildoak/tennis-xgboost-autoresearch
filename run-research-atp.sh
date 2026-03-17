@@ -31,7 +31,24 @@ MODEL="gpt-5.4"          # Replace with your preferred model
 EFFORT="xhigh"
 SANDBOX="workspace-write"
 
-echo "=== ATP Auto-Research Loop (v3 — ATP-only, models.py frozen) ==="
+# --- Directive rotation (round-robin from program-atp.md active directives) ---
+# Order follows program-atp.md "Directive order for the next ATP loop" (lines 332-342).
+# D5 already landed as a win; included so the agent can build on it or skip if exhausted.
+# D6/D11 merged into one slot since program-atp.md groups them.
+DIRECTIVES=(15 6 11 10 12 13 14 8 9)
+DIRECTIVE_TITLES=(
+    "D15: Feature Pruning -- Zero-Importance Removal"
+    "D6: ATP Fatigue Composites"
+    "D11: Scheduling Density Features"
+    "D10: Surface-Transition Performance"
+    "D12: Head-to-Head Enrichment"
+    "D13: Rank Momentum Enhancement"
+    "D14: Upset Propensity"
+    "D8: Glicko-2 Rating Deviation"
+    "D9: Indoor/Outdoor Proxy for Hard Courts"
+)
+
+echo "=== ATP Auto-Research Loop (v4 — directive rotation + anti-repeat) ==="
 echo "Max iterations: $MAX_ITERS"
 echo "Engine: $ENGINE / $MODEL / $EFFORT"
 echo "Repo: $SCRIPT_DIR"
@@ -53,6 +70,12 @@ for i in $(seq 1 "$MAX_ITERS"); do
     # Snapshot current state for rollback
     SNAPSHOT_SHA=$(git rev-parse HEAD)
 
+    # --- Directive rotation: pick the directive for this iteration ---
+    DIRECTIVE_IDX=$(( (i - 1) % ${#DIRECTIVES[@]} ))
+    DIRECTIVE_NUM=${DIRECTIVES[$DIRECTIVE_IDX]}
+    DIRECTIVE_TITLE="${DIRECTIVE_TITLES[$DIRECTIVE_IDX]}"
+    echo "Assigned directive: $DIRECTIVE_TITLE (index $DIRECTIVE_IDX, D$DIRECTIVE_NUM)"
+
     # --- Write prompt to temp file (avoids shell quoting issues with embedded docs) ---
     PROMPT_FILE=$(mktemp /tmp/tennis-atp-prompt-XXXXXX.md)
     cat > "$PROMPT_FILE" <<PROMPT_EOF
@@ -62,27 +85,35 @@ You are an ML researcher optimizing an ATP tennis match prediction pipeline.
 Maximize ATP_ROC_AUC on 2026 validation data.
 Current best: $BEST. Baseline: $BASELINE_VALUE. This is iteration $i of $MAX_ITERS.
 
+## This iteration: implement $DIRECTIVE_TITLE
+Focus exclusively on Directive $DIRECTIVE_NUM. See program-atp.md for the full specification and pseudocode.
+You have freedom in HOW to implement, but WHAT to try is locked to this directive.
+
+## Anti-Repeat Protocol
+- Read COMBAT_LOG.md BEFORE starting. Do NOT retry any approach already documented there.
+- Do NOT create features by recombining or reparameterizing existing features -- XGBoost already learns those splits from raw values. Your directive specifies a genuinely new signal axis. Implement it as specified.
+- If your assigned directive ($DIRECTIVE_TITLE) has already been tried and failed (check COMBAT_LOG.md), document WHY you believe the previous attempt failed and propose a meaningfully different implementation angle. If no different angle exists, skip to the next untried directive and document the skip in COMBAT_LOG.md.
+
 ## How to work
 1. Read COMBAT_LOG.md FIRST -- it contains the full history of 40+ iterations across 3 loops. What was tried, what worked, what failed, what is exhausted. Do NOT repeat exhausted strategies.
 2. Read program-atp.md -- it defines what you can change, what is off limits, priority directives, and dead ends.
 3. Read the source files you plan to modify. Understand what is there before changing anything.
-4. Form your own hypothesis about what will improve ATP ROC-AUC. You decide what to try.
-5. Implement ONE change. Isolate variables. Do not combine multiple hypotheses.
-6. models.py is FROZEN. Do not modify it. Focus on elo.py and features.py for new signal.
-7. Run pytest to verify tests pass.
-8. Do NOT modify immutable files: data.py, cli.py, evaluate.py, gate-atp.sh, run-research-atp.sh, data/raw/**, data/validation/**, tests/**
-9. COMBAT LOG PROTOCOL: If your experiment regresses or produces no improvement, BEFORE reverting your code changes, append a detailed entry to COMBAT_LOG.md documenting:
-   - What hypothesis you tested and why
+4. Implement ONE change aligned with your assigned directive. Isolate variables. Do not combine multiple hypotheses.
+5. models.py is FROZEN. Do not modify it. Focus on elo.py and features.py for new signal.
+6. Run pytest to verify tests pass.
+7. Do NOT modify immutable files: data.py, cli.py, evaluate.py, gate-atp.sh, run-research-atp.sh, data/raw/**, data/validation/**, tests/**
+8. COMBAT LOG PROTOCOL: If your experiment regresses or produces no improvement, BEFORE reverting your code changes, append a detailed entry to COMBAT_LOG.md documenting:
+   - What hypothesis you tested and why (referencing $DIRECTIVE_TITLE)
    - The exact score result (ATP_ROC_AUC achieved)
    - Why you think it regressed or failed to improve
    - Implications and lessons for future attempts
    Combat log entries must be substantive analysis, not just "tried X, failed."
-10. After writing the combat log entry, THEN revert your code changes to elo.py/features.py. The combat log entry should survive the revert.
+9. After writing the combat log entry, THEN revert your code changes to elo.py/features.py. The combat log entry should survive the revert.
 PROMPT_EOF
     AGENT_PROMPT=$(cat "$PROMPT_FILE")
     rm -f "$PROMPT_FILE"
 
-    echo "Dispatching agent for iteration $i..."
+    echo "Dispatching agent for iteration $i (directive: D$DIRECTIVE_NUM)..."
 
     # --- Dispatch via agent-mux ---
     AGENT_OUTPUT=$("$AGENT_MUX" \
