@@ -53,7 +53,7 @@ Research-loop scoring rules:
 
 ## What You Cannot Change
 
-`data.py`, `cli.py`, `evaluate.py`, `gate-atp.sh`, `run-research-atp.sh`, `COMBAT_LOG.md`, `data/raw/**`, `data/validation/**`, `tests/**`.
+`data.py`, `cli.py`, `evaluate.py`, `gate-atp.sh`, `run-research-atp.sh`, `data/raw/**`, `data/validation/**`, `tests/**`.
 
 These are structural. Touching them invalidates comparisons.
 
@@ -97,12 +97,10 @@ Feature-importance evidence from iter 10 (`324` features) should guide the next 
 - Bottom `143` features, about `31%` of the set, sit below `0.0015` importance and are mostly `_sum` variants
 - Near-perfect correlation pairs already exist: `point_win_rate_last_10_diff` vs quality-weighted version (`r=0.998`), `opponent_elo_avg_last_100_diff` vs `opponent_elo_avg_last_50_diff` (`r=0.955`)
 
-Home-court evidence is the clearest untouched ATP lead:
-- `tourney_country()` already exists in `config.py`
-- Coverage is effectively complete: `98` static entries plus Davis Cup regex handling
-- An earlier uncommitted run showed `is_home_court_diff` at rank `19` with importance `0.004349`
-- That run was polluted by 8 derived rolling home/away features that were mostly noise
-- The clean 2-feature version has never been tested in isolation
+Home-court isolation is no longer a live ATP lead:
+- the 2-feature isolation was tested 5 times across 2 loop runs
+- it consistently regressed by roughly `-0.004` to around `0.7570`
+- the signal appears to already be absorbed by the rolling nationality features
 
 Do not prune proven winners just because they are not in the top 10. Do prune proven dead weight. Keep each change scoped enough that you can attribute the result honestly.
 
@@ -152,24 +150,7 @@ Important nuance:
 - `same_nationality` showed zero importance
 - the rolling nationality features carried the actual signal
 
-### Directive 5: Home-Court 2-Feature Isolation -- HIGHEST PRIORITY
-
-This is the clearest next experiment.
-
-Implement only:
-- `is_home_court_diff`
-- `is_home_court_sum`
-
-Do **not** add in the same iteration:
-- `home_court_win_rate`
-- `away_win_rate`
-- `home_region_win_rate`
-- home/away rolling derivatives
-- broader geography bundles
-
-Expected gain: roughly `+0.0010` to `+0.0020`
-
-### Directive 6: Retirement/Injury Proxy Features
+### Directive 5: Retirement/Injury Proxy Features
 
 This is the lowest-effort fresh signal source.
 
@@ -184,31 +165,7 @@ Keep the first pass minimal. Do not bundle:
 
 Expected gain: roughly `+0.0005` to `+0.0020`
 
-### Directive 7: Feature Pruning
-
-Prune the proven dead weight first.
-
-Start with the iter-10 zero-importance set:
-- `tourney_level_250`
-- `tourney_level_F`
-- `tourney_level_O`
-- `surface_Unknown`
-- `round_R128`
-- `round_F`
-- `round_ER`
-- `round_BR`
-- `same_nationality`
-
-Why this is low risk:
-- the zero-importance list is direct evidence, not guesswork
-- nationality signal already survives through the rolling nationality rates
-- feature-count and correlation bloat are now real concerns
-
-Do not combine this with a large correlation-pruning sweep in the same iteration. The first pass should be surgical.
-
-Expected gain: `0.0000` to `+0.0010`
-
-### Directive 8: ATP Fatigue Composites
+### Directive 6: ATP Fatigue Composites
 
 ATP still lacks the validated WTA-style fatigue derivation path in the ATP feature loop.
 
@@ -220,7 +177,11 @@ Bring over the ATP equivalents if they are absent from the ATP path. Keep them a
 
 Expected gain: roughly `+0.0005` to `+0.0015`
 
-### Directive 9: Glicko-2 Rating Deviation
+### Directive 7: Reserved
+
+The original pruning directive has been moved to Directive 15 so zero-importance removal stays isolated from the feature-expansion queue. Do not implement work against stale references to Directive 7.
+
+### Directive 8: Glicko-2 Rating Deviation
 
 Higher effort. Exploratory, but defensible.
 
@@ -230,11 +191,99 @@ Goal:
 
 This is different from dead-end `ELO_START` tuning and different from failed momentum/decay experiments. Keep the implementation isolated from K retuning and form interactions.
 
-### Directive 10: Indoor/Outdoor Proxy for Hard Courts
+### Directive 9: Indoor/Outdoor Proxy for Hard Courts
 
 Moderate effort. Uncertain, but still viable.
 
 Hard courts mix materially different conditions. If a robust indoor/outdoor proxy can be derived without fragile heuristics, it may create useful structure. Do not let this expand into a large metadata project or a broad geography feature bundle.
+
+### Directive 10: Surface-Transition Performance
+
+Players perform differently when switching surfaces. A clay specialist moving to hard court in the same month has measurably different form.
+
+Already available in `features.py`: surface tracking per match, `days_since_last_surface_match`.
+
+Implementation:
+- In `_snapshot_player()`, track the player's previous match surface in `PlayerHistory`
+- Add `surface_transition` binary: `1` if current surface != previous match surface, `0` otherwise
+- Add `surface_streak`: count of consecutive matches on current surface
+- Add `surface_win_rate_current_streak`: win rate during the current surface streak only
+- Expose as `_diff` and `_sum` in the match feature row
+
+Expected gain: `+0.0005` to `+0.0015`
+Do NOT add rolling surface-transition composites or surface-pair interaction matrices.
+
+### Directive 11: Scheduling Density Features
+
+Already exists: `matches_last_7_days`, `matches_last_14_days`, `matches_last_30_days`, `days_since_last_match`.
+Missing: minute-level density and fatigue composites validated on WTA.
+
+Implementation:
+- In `_snapshot_player()`, compute `match_density_7d`: `matches_last_7_days / 7.0`
+- Compute `minute_density_14d`: total minutes played in last 14 days (from stored match minutes in history records)
+- Compute `minutes_per_match_last_10`: average match duration from last 10 matches
+- Expose as `_diff` and `_sum`
+
+Expected gain: `+0.0005` to `+0.0015`
+Keep to 3 new features maximum. Do not expand into a fatigue interaction family.
+
+### Directive 12: Head-to-Head Enrichment
+
+Already exists: `h2h_diff`, `h2h_total`, `surface_h2h_diff`, `surface_h2h_total`.
+Missing: recent H2H form (last 3 meetings weight more than meetings 5 years ago).
+
+Implementation:
+- In `build_feature_frame()`, alongside the existing `head_to_head` dict, maintain a `recent_h2h` dict keyed by `(player_a_id, player_b_id)` that stores only meetings from last 3 years (`1095` days)
+- Add `recent_h2h_diff` and `recent_h2h_total` (last 3 years only)
+- Add `h2h_recency_ratio`: `recent_h2h_total / h2h_total` (how much of H2H history is recent)
+- Expose as features in the match row
+
+Expected gain: `+0.0005` to `+0.0010`
+Do NOT add H2H surface interaction terms or H2H-conditioned win rates.
+
+### Directive 13: Rank Momentum Enhancement
+
+Already exists: `rank_change_30_days`, `rank_change_90_days`, `rank_change_365_days` (in `features.py` lines `493-523`).
+Missing: momentum direction signal and rank volatility.
+
+Implementation:
+- In `_snapshot_player()`, add `rank_rising`: `1` if `rank_change_90_days > 0` (rank improved), `0` otherwise
+- Add `rank_volatility_90d`: `abs(max_rank - min_rank)` over last 90 days from rank history
+- Expose as `_diff` and `_sum`
+
+Expected gain: `+0.0003` to `+0.0010`
+Keep to 2 new features. Do not add rank trajectory polynomials or rank interaction terms.
+
+### Directive 14: Upset Propensity
+
+Not currently tracked. Some players consistently beat higher-ranked opponents while others consistently lose to lower-ranked ones.
+
+Implementation:
+- In `PlayerHistory`, when recording a match, also record whether the opponent's rank was higher or lower
+- Track `upset_wins`: count of wins against opponents ranked higher (by at least 20 positions)
+- Track `upset_losses`: count of losses to opponents ranked lower (by at least 20 positions)
+- Compute `upset_rate_last_20`: `upset_wins / total_matches_vs_higher_ranked` (last 20 relevant matches)
+- Compute `loss_to_lower_rate_last_20`: `upset_losses / total_matches_vs_lower_ranked` (last 20 relevant matches)
+- Expose as `_diff`
+
+Expected gain: `+0.0005` to `+0.0015`
+Keep strictly to 2 features. Do not add rank-gap-weighted variants.
+
+### Directive 15: Feature Pruning -- Zero-Importance Removal
+
+This is the original Directive 7 (now renumbered). Prune the 9 zero-importance features from iter-10 SHAP audit:
+- `tourney_level_250`, `tourney_level_F`, `tourney_level_O`
+- `surface_Unknown`
+- `round_R128`, `round_F`, `round_ER`, `round_BR`
+- `same_nationality`
+
+These are one-hot encoded categorical values. Pruning means either:
+(a) dropping them in `features.py` before returning the feature frame, or
+(b) adding them to a `DROP_FEATURES` list in `config.py` that `build_feature_frame()` filters out
+
+Option (b) is cleaner -- add a `ZERO_IMPORTANCE_FEATURES` list to `config.py`, then filter in `build_feature_frame()` right before return.
+
+Expected gain: `0.0000` to `+0.0010`
 
 ## Dead Ends
 
@@ -256,6 +305,7 @@ Hard courts mix materially different conditions. If a robust indoor/outdoor prox
 | Rating-form interaction features | Roughly `-0.0045` |
 | Best-of interaction features | Roughly `-0.0034` |
 | Serve/return probability transforms | ELO win-prob transforms regressed roughly `-0.001` |
+| Home-court 2-feature isolation (`is_home_court_diff`, `is_home_court_sum`) | Tested 5 times across 2 loop runs. Consistent `-0.004` regression to `~0.7570`. The signal is already captured by nationality rolling features |
 | Bundled home-court rolling derivatives | The 8-feature home/away bundle added noise and obscured the core signal. Do not retry the bundle. Test the 2-feature core only |
 
 ## Guard Rails
@@ -280,12 +330,15 @@ Known ATP wins to preserve:
 - Iter 10: IOC nationality `+0.0019`
 
 Directive order for the next ATP loop:
-1. Home-court 2-feature isolation
-2. Retirement/injury proxy features
-3. Surgical pruning of zero-importance features
-4. ATP fatigue composites
-5. Glicko-2 rating deviation
-6. Indoor/outdoor hard-court proxy
+1. Retirement/injury proxy features (D5)
+2. Surgical pruning of zero-importance features (D15)
+3. ATP fatigue composites / scheduling density (D6/D11)
+4. Surface-transition performance (D10)
+5. H2H enrichment (D12)
+6. Rank momentum enhancement (D13)
+7. Upset propensity (D14)
+8. Glicko-2 rating deviation (D8)
+9. Indoor/outdoor hard-court proxy (D9)
 
 Every ATP iteration log entry should record:
 - the single hypothesis tested

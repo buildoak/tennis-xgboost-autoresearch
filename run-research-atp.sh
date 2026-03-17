@@ -15,8 +15,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-MAX_ITERS=${1:-50}
+MAX_ITERS=${1:-30}
 CONSECUTIVE_FAILURES=0
+CONSECUTIVE_KNOWLEDGE=0
+KNOWLEDGE_CAP=5
 CIRCUIT_BREAKER=10
 
 # --- Agent dispatch configuration ---
@@ -68,7 +70,14 @@ Current best: $BEST. Baseline: $BASELINE_VALUE. This is iteration $i of $MAX_ITE
 5. Implement ONE change. Isolate variables. Do not combine multiple hypotheses.
 6. models.py is FROZEN. Do not modify it. Focus on elo.py and features.py for new signal.
 7. Run pytest to verify tests pass.
-8. Do NOT modify immutable files: data.py, cli.py, evaluate.py, gate-atp.sh, run-research-atp.sh, COMBAT_LOG.md, data/raw/**, data/validation/**, tests/**
+8. Do NOT modify immutable files: data.py, cli.py, evaluate.py, gate-atp.sh, run-research-atp.sh, data/raw/**, data/validation/**, tests/**
+9. COMBAT LOG PROTOCOL: If your experiment regresses or produces no improvement, BEFORE reverting your code changes, append a detailed entry to COMBAT_LOG.md documenting:
+   - What hypothesis you tested and why
+   - The exact score result (ATP_ROC_AUC achieved)
+   - Why you think it regressed or failed to improve
+   - Implications and lessons for future attempts
+   Combat log entries must be substantive analysis, not just "tried X, failed."
+10. After writing the combat log entry, THEN revert your code changes to elo.py/features.py. The combat log entry should survive the revert.
 PROMPT_EOF
     AGENT_PROMPT=$(cat "$PROMPT_FILE")
     rm -f "$PROMPT_FILE"
@@ -117,6 +126,34 @@ PROMPT_EOF
         continue
     }
 
+    # --- Check for knowledge-only iteration ---
+    if echo "$GATE_OUTPUT" | grep -q "KNOWLEDGE_ITERATION"; then
+        echo "KNOWLEDGE ITERATION: Combat log updated, no code landed. See COMBAT_LOG.md."
+        git add COMBAT_LOG.md
+        git commit -m "$(cat <<EOF
+atp-research iter $i: knowledge iteration (combat log only)
+
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+EOF
+        )"
+        CONSECUTIVE_KNOWLEDGE=$((CONSECUTIVE_KNOWLEDGE + 1))
+        CONSECUTIVE_FAILURES=0
+
+        cat >> RESEARCH_LOG.md <<LOG_EOF
+
+## ATP Iteration $i -- KNOWLEDGE_ITERATION
+- **Change:** Combat log entry only (experiment regressed or failed, knowledge preserved)
+- **Committed:** yes (combat log only)
+- **Consecutive knowledge iterations:** $CONSECUTIVE_KNOWLEDGE / $KNOWLEDGE_CAP
+LOG_EOF
+
+        if [[ $CONSECUTIVE_KNOWLEDGE -ge $KNOWLEDGE_CAP ]]; then
+            echo "LOOP STOPPED: $KNOWLEDGE_CAP consecutive knowledge-only iterations. Hypothesis space may be exhausted. Review COMBAT_LOG.md for accumulated findings."
+            break
+        fi
+        continue
+    fi
+
     # --- Extract ATP ROC-AUC ---
     CURRENT=$(echo "$GATE_OUTPUT" | grep "ATP_ROC_AUC=" | sed 's/ATP_ROC_AUC=//')
 
@@ -137,6 +174,7 @@ PROMPT_EOF
         PREV_BEST=$BEST
         BEST=$CURRENT
         CONSECUTIVE_FAILURES=0
+        CONSECUTIVE_KNOWLEDGE=0
 
         ATP_ROC=$(echo "$GATE_OUTPUT" | grep "ATP: ROC_AUC=" | sed 's/.*ROC_AUC=//' | sed 's/ .*//')
         ATP_ACC=$(echo "$GATE_OUTPUT" | grep "Accuracy:" | sed 's/.*ATP=//' | sed 's/,.*//')
