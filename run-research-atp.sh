@@ -39,7 +39,7 @@ echo ""
 
 # --- Establish baseline ---
 echo "--- Establishing baseline ---"
-BASELINE=$(bash gate-atp.sh)
+BASELINE=$(BASELINE_MODE=1 bash gate-atp.sh)
 BASELINE_VALUE=$(echo "$BASELINE" | grep "ATP_ROC_AUC=" | sed 's/ATP_ROC_AUC=//')
 echo "Baseline: ATP_ROC_AUC=$BASELINE_VALUE"
 BEST=$BASELINE_VALUE
