@@ -8,10 +8,29 @@ What was tried, what worked, what failed. Read this before every iteration.
 **Reset**: Evaluation extracted to immutable evaluate.py. Per-tour temporal splits added. Honest peak recalibrated.
 **Loop 1** (iters 1-11): Post-reset. Gaming-proof evaluation. Feature engineering + model architecture. Ended at COMBINED 0.7609 (dishonest -- pre-immutability commits were gaming).
 **Loop 2** (iters 3-14): Post-immutability. Honest evaluation. models.py tuning only. ATP frozen at 0.7594 from iter 5 onward. Ended at COMBINED 0.7467.
+**ATP-Only Loop** (iter 1+): feature-engineering against the 2026 ATP date split after the IOC nationality win. Current best ATP ROC-AUC: 0.7611147327.
 
 ---
 
 ## Committed (worked)
+
+### ATP-Only Loop -- 2026 ATP Validation
+
+| Iter | Change | ATP ROC-AUC | Delta vs 0.7611 | Status | Notes |
+|------|--------|-------------|-----------------|--------|-------|
+| 1 | elo.py + features.py: retirement durability proxies (`retirement_count_last_25`, `matches_since_last_retirement`) | 0.7611147327 | +0.0000147 | kept | Role-aware loser retirement flag only; +4 columns after diff/sum; ATP feature count 421 |
+
+### ATP-Only Loop -- Rolled Back
+
+| Iter | Change | ATP ROC-AUC | Delta vs 0.7611 | Status | Notes |
+|------|--------|-------------|-----------------|--------|-------|
+| 2 | features.py: ATP fatigue composites (`match_density_14`, `minute_density_14`) | 0.7600717080 | -0.0010430 | reverted | Rest-adjusted 14-day workload densities added as +4 diff/sum columns; gate runtime 404s, ATP feature count 421 |
+
+**Iter 2 analysis:** The hypothesis was that ATP validation would benefit from a compact fatigue signal that combines recent workload with recovery time, using existing strict pre-match state only. The implementation touched `src/tennis_predict/features.py` and derived `match_density_14` plus `minute_density_14` from `matches_last_14_days`, `minutes_last_14_days`, and `days_since_last_match`, with the usual `+3` rest-day stabilizer used in prior WTA work.
+
+The result regressed to **`ATP_ROC_AUC=0.760071707953064`**, missing the live `0.7611` gate by about `0.00104`. The likely reason is that this formulation was too derivative of signal the ATP model already had: raw 14-day match counts, raw 14-day minutes, and days-since-last-match were already available as separate features, so the new composites mostly re-parameterized existing workload information instead of adding a new axis. In ATP specifically, that compression may have been worse than neutral because the model already sees best-of-5 history, score-derived match length proxies, and nationality/context features; folding counts and rest into a single ratio probably threw away useful separability between "played a lot" and "played recently."
+
+**Implication for future attempts:** simple rest-adjusted density ratios built directly from existing ATP activity features are not enough. If fatigue gets revisited, it should be through a genuinely new state variable rather than a transformation of already-exposed counts, for example tournament-round carryover, previous-match minutes on the same event path, or a surface-transition-specific recovery signal. Do not retry the bare `matches_last_14_days / (days_since_last_match + 3)` and `minutes_last_14_days / (days_since_last_match + 3)` formulation.
 
 ### Loop 0 -- ELO/Config Tuning (pre-reset, old evaluation)
 
